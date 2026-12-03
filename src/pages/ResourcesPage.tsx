@@ -30,11 +30,19 @@ export function ResourcesPage() {
 
       <section className="bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-8 text-sm font-semibold sm:text-base">
-            <Link to="/el-nino-storm-preparation" className="text-inferno-600 hover:text-inferno-700">
-              El Niño storm preparation
+          <article className="mb-8 rounded-xl border border-gray-200 bg-gray-50 p-6">
+            <h2 className="text-xl font-bold text-navy-900">El Niño storm preparation</h2>
+            <p className="mt-2 text-sm leading-relaxed text-gray-700 sm:text-base">
+              Prepare windows and doors before a Pacific storm, then review shutter operation and
+              installation.
+            </p>
+            <Link
+              to="/el-nino-storm-preparation"
+              className="mt-4 inline-flex text-sm font-semibold text-inferno-600 underline hover:text-inferno-700"
+            >
+              Read the guide
             </Link>
-          </p>
+          </article>
           <div className="space-y-3">
           <GuideAccordionItem
             title="Seasonal Maintenance Guide for your shutters:"

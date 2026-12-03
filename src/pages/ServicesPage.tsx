@@ -34,6 +34,21 @@ export function ServicesPage() {
       </section>
       <InstallationServiceSection />
       <InstallationProofSection />
+      <section className="bg-white py-10 lg:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl">Pre-storm shutter inspection</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-700 sm:text-base">
+            Step 2 of the El Niño guide is checking shutter operation before a storm. Review wear,
+            corrosion, and alignment so the shutters close when you need them.
+          </p>
+          <Link
+            to="/el-nino-storm-preparation"
+            className="mt-4 inline-flex text-sm font-semibold text-inferno-600 underline hover:text-inferno-700"
+          >
+            Read the El Niño guide
+          </Link>
+        </div>
+      </section>
       <RepairMaintenanceSection />
       <CommercialSolutionsSection />
     </main>

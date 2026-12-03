@@ -1,7 +1,61 @@
+import { existsSync, readFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { resolve } from 'node:path'
 import { defineConfig, type Plugin, type ViteDevServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+
+const NEWSLETTER_DEV_ENV_KEYS = [
+  'NEWSLETTER_CONFIRM_SECRET',
+  'RESEND_API_KEY',
+  'NEWSLETTER_FROM_EMAIL',
+] as const
+
+/** Reads .env.local for the dev server only. Does not override variables already set in the shell. */
+export function applyNewsletterLocalEnv(fileContents: string, env: NodeJS.ProcessEnv): void {
+  const parsed = parseEnvFile(fileContents)
+  for (const key of NEWSLETTER_DEV_ENV_KEYS) {
+    if (env[key]?.trim()) {
+      continue
+    }
+    const value = parsed[key]?.trim()
+    if (value) {
+      env[key] = value
+    }
+  }
+}
+
+function parseEnvFile(contents: string): Record<string, string> {
+  const parsed: Record<string, string> = {}
+  for (const line of contents.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith('#')) {
+      continue
+    }
+    const separator = trimmed.indexOf('=')
+    if (separator <= 0) {
+      continue
+    }
+    const key = trimmed.slice(0, separator).trim()
+    let value = trimmed.slice(separator + 1).trim()
+    if (
+      (value.startsWith('"') && value.endsWith('"') && value.length >= 2) ||
+      (value.startsWith("'") && value.endsWith("'") && value.length >= 2)
+    ) {
+      value = value.slice(1, -1)
+    }
+    parsed[key] = value
+  }
+  return parsed
+}
+
+function loadNewsletterLocalEnv(root: string): void {
+  const filePath = resolve(root, '.env.local')
+  if (!existsSync(filePath)) {
+    return
+  }
+  applyNewsletterLocalEnv(readFileSync(filePath, 'utf8'), process.env)
+}
 
 function readRequestBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -23,6 +77,7 @@ function newsletterDevApi(): Plugin {
   return {
     name: 'newsletter-dev-api',
     configureServer(server) {
+      loadNewsletterLocalEnv(server.config.root)
       server.middlewares.use(async (req, res, next) => {
         const request = req as IncomingMessage
         const response = res as ServerResponse

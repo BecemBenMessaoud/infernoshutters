@@ -104,6 +104,16 @@ export function ProductDetailPage() {
         <p className="mx-auto mt-6 max-w-3xl text-sm leading-relaxed text-gray-200 sm:text-base">
           {content.description}
         </p>
+        {slug === 'hurricane-storm' ? (
+          <p className="mt-6">
+            <Link
+              to="/el-nino-storm-preparation"
+              className="text-sm font-semibold text-inferno-400 underline hover:text-inferno-300 sm:text-base"
+            >
+              Coastal California? Get ready for this winter’s El Niño →
+            </Link>
+          </p>
+        ) : null}
       </div>
 
       <div
@@ -174,14 +184,6 @@ export function ProductDetailPage() {
             ))}
           </ul>
           <div className="mt-6 flex flex-col items-center gap-3">
-            {slug === 'hurricane-storm' ? (
-              <Link
-                to="/el-nino-storm-preparation"
-                className="inline-flex rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
-              >
-                Read the El Niño Guide
-              </Link>
-            ) : null}
             <Link
               to="/quote"
               className="inline-block rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"

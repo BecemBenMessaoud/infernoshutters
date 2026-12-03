@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu as MenuIcon, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { NAV_LINKS, PRODUCT_MENU_ITEMS } from '../../data/site'
+import { isElNinoSeason } from '../../lib/elNinoSeason'
 
 type DropdownNavLabel = 'Products'
 
@@ -99,6 +100,14 @@ export function Header() {
 
   const closeMobileMenu = () => setMobileMenuOpen(false)
 
+  const navLinks: { label: string; href: string }[] = []
+  for (const link of NAV_LINKS) {
+    navLinks.push(link)
+    if (link.label === 'Resources' && isElNinoSeason()) {
+      navLinks.push({ label: 'El Niño Guide', href: '/el-nino-storm-preparation' })
+    }
+  }
+
   return (
     <header className="w-full border-b border-gray-100 bg-white shadow-sm">
       <div className="mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
@@ -114,7 +123,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-end gap-4 lg:flex lg:gap-5 xl:gap-6">
-          {NAV_LINKS.map((link) =>
+          {navLinks.map((link) =>
             isDropdownNavLabel(link.label) ? (() => {
               const dropdownLabel = link.label
               return (
@@ -211,7 +220,7 @@ export function Header() {
             </div>
 
             <ul className="space-y-1">
-              {NAV_LINKS.map((link) =>
+              {navLinks.map((link) =>
                 isDropdownNavLabel(link.label) ? (
                   <li key={link.label}>
                     <Link

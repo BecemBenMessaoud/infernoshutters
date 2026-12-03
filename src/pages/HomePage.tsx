@@ -1,3 +1,4 @@
+import { ElNinoSeasonBanner } from '../components/home/ElNinoSeasonBanner'
 import { Hero } from '../components/home/Hero'
 import { LazySection } from '../components/ui/LazyWhenVisible'
 import { WildfireZones } from '../components/home/WildfireZones'
@@ -6,6 +7,7 @@ export function HomePage() {
   return (
     <main>
       <Hero />
+      <ElNinoSeasonBanner />
       <WildfireZones />
       <LazySection
         loader={() => import('../components/home/WhyChoose').then((m) => ({ default: m.WhyChoose }))}

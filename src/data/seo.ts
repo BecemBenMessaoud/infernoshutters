@@ -114,7 +114,7 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/resources': {
-    title: `Resources | Wildfire & Shutter Guides | ${SITE_NAME_SHORT}`,
+    title: `Resources | Wildfire, Storm & Shutter Guides | ${SITE_NAME_SHORT}`,
     description:
       'Downloadable guides and resources on wildfire home hardening, roll shutter selection, installation best practices, and building code compliance.',
     keywords: `${BASE_KEYWORDS}, wildfire resources, shutter guides, home hardening checklist`,
