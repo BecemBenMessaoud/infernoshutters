@@ -7,7 +7,7 @@ This site sends **all form leads** to **Formspree** (email notifications) and **
 After a successful form submit:
 
 1. **Formspree** receives the submission (unchanged).
-2. **HubSpot** creates or updates a **contact** by email and adds a **note** with the full form fields and form type (quote, contact, dealer, newsletter, etc.).
+2. **HubSpot** creates or updates a **contact** by email and adds a **note** with the full form fields and form type (quote, contact, dealer, and so on).
 
 Forms covered:
 
@@ -16,7 +16,7 @@ Forms covered:
 - Become a Dealer
 - Reservation
 - Installation assessment / service call / wholesale (service modals)
-- Footer newsletter (no reCAPTCHA; still synced to HubSpot)
+- Footer newsletter is not synced here. It is sent to Formspree and HubSpot only after the person clicks the confirmation email.
 
 ## Required: Vercel environment variable
 
@@ -31,7 +31,15 @@ Existing variables still required for protected forms:
 - `RECAPTCHA_SECRET_KEY`
 - `VITE_RECAPTCHA_SITE_KEY`
 
-After adding `HUBSPOT_PRIVATE_APP_TOKEN`, **redeploy** the Vercel project.
+Newsletter confirmation also needs these server-only Production variables. Mail will not send until Resend has verified the domain `infernoshutters.com`.
+
+| Variable | Description |
+|----------|-------------|
+| `NEWSLETTER_CONFIRM_SECRET` | Long random string that signs the confirmation link |
+| `RESEND_API_KEY` | Resend API key |
+| `NEWSLETTER_FROM_EMAIL` | `Inferno-Roll Shutters <info@infernoshutters.com>` |
+
+After adding any of these variables, **redeploy** the Vercel project.
 
 ---
 
@@ -62,7 +70,7 @@ After adding `HUBSPOT_PRIVATE_APP_TOKEN`, **redeploy** the Vercel project.
 1. Submit a **test quote** on the live site with a test email you control.
 2. In HubSpot → **CRM** → **Contacts**, search for that email.
 3. Open the contact → **Activity** / **Notes** — you should see a note titled with the form type and all field values.
-4. Repeat for **newsletter** (footer) and **contact** form.
+4. Repeat for the **contact** form. For the footer newsletter, confirm the email first. Only the confirmed address should appear in HubSpot.
 
 ### 4. Sales & notifications (recommended)
 

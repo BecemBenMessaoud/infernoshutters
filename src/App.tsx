@@ -48,6 +48,9 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ de
 const TermsConditionsPage = lazy(() =>
   import('./pages/TermsConditionsPage').then((m) => ({ default: m.TermsConditionsPage })),
 )
+const NewsletterStatusPage = lazy(() =>
+  import('./pages/NewsletterStatusPage').then((m) => ({ default: m.NewsletterStatusPage })),
+)
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
 
 function RouteFallback() {
@@ -83,6 +86,11 @@ function App() {
             <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
             <Route path="/quote" element={<QuotePage />} />
             <Route path="/quote/received" element={<QuoteReceivedPage />} />
+            <Route path="/newsletter/confirmed" element={<NewsletterStatusPage variant="confirmed" />} />
+            <Route
+              path="/newsletter/confirm-failed"
+              element={<NewsletterStatusPage variant="failed" />}
+            />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

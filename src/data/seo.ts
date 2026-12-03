@@ -231,6 +231,24 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
       { name: 'Quote Received', path: '/quote/received' },
     ],
   },
+  '/newsletter/confirmed': {
+    title: `Newsletter Confirmed | ${SITE_NAME_SHORT}`,
+    description: 'Your Inferno-Roll newsletter subscription is confirmed.',
+    noindex: true,
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Newsletter confirmed', path: '/newsletter/confirmed' },
+    ],
+  },
+  '/newsletter/confirm-failed': {
+    title: `Newsletter Confirmation Failed | ${SITE_NAME_SHORT}`,
+    description: 'This Inferno-Roll newsletter confirmation link is invalid or has expired.',
+    noindex: true,
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Newsletter confirmation', path: '/newsletter/confirm-failed' },
+    ],
+  },
 }
 
 const PRODUCT_SEO_OVERRIDES: Record<

@@ -7,12 +7,13 @@ const FORM_ENDPOINTS = {
   'service-call': 'https://formspree.io/f/mzdnvolv',
   wholesale: 'https://formspree.io/f/mgogzdjp',
   reservation: 'https://formspree.io/f/xwvgqrqe',
-  newsletter: 'https://formspree.io/f/xzdnvonv',
 } as const
 
 type ProtectedFormType = keyof typeof FORM_ENDPOINTS
 
-const FORMS_WITHOUT_RECAPTCHA: ProtectedFormType[] = ['newsletter']
+const NEWSLETTER_FORMSPREE_URL = 'https://formspree.io/f/xzdnvonv'
+
+type CrmFormName = ProtectedFormType | 'newsletter'
 
 function isProtectedFormType(value: unknown): value is ProtectedFormType {
   return typeof value === 'string' && value in FORM_ENDPOINTS
@@ -64,10 +65,7 @@ function splitName(fullName?: string): { firstname?: string; lastname?: string }
   return { firstname: parts[0], lastname: parts.slice(1).join(' ') }
 }
 
-function buildContactProperties(
-  form: ProtectedFormType,
-  payload: Record<string, string>,
-): Record<string, string> {
+function buildContactProperties(payload: Record<string, string>): Record<string, string> {
   const { firstname, lastname } = splitName(payload.name)
   const properties: Record<string, string> = {}
 
@@ -105,7 +103,7 @@ function buildContactProperties(
   return properties
 }
 
-function formatNoteBody(form: ProtectedFormType, payload: Record<string, string>): string {
+function formatNoteBody(form: CrmFormName, payload: Record<string, string>): string {
   const lines = [
     `Inferno Shutters website — ${form} form submission`,
     `Submitted: ${new Date().toISOString()}`,
@@ -192,7 +190,7 @@ async function attachHubSpotNote(contactId: string, body: string): Promise<boole
 }
 
 async function syncLeadToHubSpot(
-  form: ProtectedFormType,
+  form: CrmFormName,
   payload: Record<string, string>,
 ): Promise<HubSpotSyncResult> {
   if (!hubspotToken()) {
@@ -204,7 +202,7 @@ async function syncLeadToHubSpot(
     return { ok: false, error: 'Email is required for CRM sync' }
   }
 
-  const properties = buildContactProperties(form, payload)
+  const properties = buildContactProperties(payload)
 
   const contactId = await upsertHubSpotContact(properties)
   if (!contactId) {
@@ -217,6 +215,36 @@ async function syncLeadToHubSpot(
   }
 
   return { ok: true }
+}
+
+/** Formspree and HubSpot run only after the newsletter confirmation link is clicked. */
+export async function deliverConfirmedNewsletter(
+  email: string,
+): Promise<{ ok: true; hubspot: 'skipped' | 'synced' } | { ok: false; error: string }> {
+  const payload = { email }
+
+  const formspreeResponse = await fetch(NEWSLETTER_FORMSPREE_URL, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  })
+
+  if (!formspreeResponse.ok) {
+    return { ok: false, error: 'Unable to deliver your subscription. Please try again.' }
+  }
+
+  const hubspotResult = await syncLeadToHubSpot('newsletter', payload)
+  if (!hubspotResult.ok) {
+    return {
+      ok: false,
+      error: hubspotResult.error ?? 'Your subscription was received but CRM sync failed.',
+    }
+  }
+
+  return { ok: true, hubspot: hubspotResult.skipped ? 'skipped' : 'synced' }
 }
 
 async function verifyRecaptcha(token: string): Promise<boolean> {
@@ -272,21 +300,17 @@ export default async function handler(
     return res.status(400).json({ error: 'Invalid form payload' })
   }
 
-  const requiresRecaptcha = !FORMS_WITHOUT_RECAPTCHA.includes(form)
+  if (typeof recaptchaToken !== 'string' || !recaptchaToken.trim()) {
+    return res.status(400).json({ error: 'Missing reCAPTCHA token' })
+  }
 
-  if (requiresRecaptcha) {
-    if (typeof recaptchaToken !== 'string' || !recaptchaToken.trim()) {
-      return res.status(400).json({ error: 'Missing reCAPTCHA token' })
-    }
+  if (!process.env.RECAPTCHA_SECRET_KEY) {
+    return res.status(503).json({ error: 'reCAPTCHA is not configured on the server' })
+  }
 
-    if (!process.env.RECAPTCHA_SECRET_KEY) {
-      return res.status(503).json({ error: 'reCAPTCHA is not configured on the server' })
-    }
-
-    const isHuman = await verifyRecaptcha(recaptchaToken.trim())
-    if (!isHuman) {
-      return res.status(400).json({ error: 'reCAPTCHA verification failed. Please try again.' })
-    }
+  const isHuman = await verifyRecaptcha(recaptchaToken.trim())
+  if (!isHuman) {
+    return res.status(400).json({ error: 'reCAPTCHA verification failed. Please try again.' })
   }
 
   const formspreeResponse = await fetch(FORM_ENDPOINTS[form], {

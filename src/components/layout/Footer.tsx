@@ -307,7 +307,7 @@ export function Footer({ withOverlapSpacing = false }: FooterProps) {
 
               <p className="mt-2 text-xs font-medium text-green-700">
 
-                Thanks for subscribing!
+                Check your email and click the link to confirm your subscription.
 
               </p>
 

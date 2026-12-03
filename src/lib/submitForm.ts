@@ -9,7 +9,6 @@ export type ProtectedFormType =
   | 'service-call'
   | 'wholesale'
   | 'reservation'
-  | 'newsletter'
 
 export function formDataToRecord(formData: FormData): Record<string, string> {
   const record: Record<string, string> = {}
@@ -56,17 +55,13 @@ export async function submitProtectedForm(
 export const RECAPTCHA_VALIDATION_ERROR = 'Please complete the reCAPTCHA check.'
 
 export async function submitNewsletterForm(email: string): Promise<void> {
-  const response = await fetch('/api/submit-form', {
+  const response = await fetch('/api/newsletter-subscribe', {
     method: 'POST',
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      form: 'newsletter',
-      payload: { email },
-      recaptchaToken: '',
-    }),
+    body: JSON.stringify({ email }),
   })
 
   if (!response.ok) {
