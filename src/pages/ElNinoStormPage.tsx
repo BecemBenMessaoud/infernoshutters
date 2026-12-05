@@ -1,25 +1,18 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { EL_NINO_FAQ } from '../data/el-nino'
-
-const STEPS = [
-  {
-    title: 'Assess your openings',
-    body: 'Review window and door dimensions, existing protection, and mounting conditions with Inferno-Roll to select a shutter configuration suited to your installation.',
-  },
-  {
-    title: 'Check shutter operation',
-    body: 'Arrange an inspection for wear, corrosion, and alignment. Review your system’s operating instructions and any manual operation procedure before you need to close your shutters.',
-  },
-  {
-    title: 'Plan your installation',
-    body: 'Request measurements and a free quote for your property. Discuss fabrication, installation scheduling, and available financing options with the Inferno-Roll team.',
-  },
-] as const
+import {
+  EL_NINO_FAQ,
+  EL_NINO_FEATURES,
+  EL_NINO_MODELS,
+  EL_NINO_PROOF_POINTS,
+  EL_NINO_RELATED_LINKS,
+  EL_NINO_STEPS,
+  EL_NINO_THREATS,
+} from '../data/el-nino'
 
 export function ElNinoStormPage() {
-  const [openItems, setOpenItems] = useState<Set<number>>(new Set())
+  const [openItems, setOpenItems] = useState<Set<number>>(new Set([0]))
 
   const toggleItem = (index: number) => {
     setOpenItems((current) => {
@@ -35,85 +28,248 @@ export function ElNinoStormPage() {
 
   return (
     <main>
-      <section className="bg-navy-900 py-10 lg:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl">
-            Prepare your home for El Niño storm conditions
+      <section className="relative overflow-hidden bg-navy-900">
+        <img
+          src="/images/inferno-roll-winter.png"
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-navy-900/75" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-400">
+            Winter 2026-27 · California Coast &amp; Bay Area
+          </p>
+          <h1 className="mt-4 max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+            El Niño storm preparation for California homes
           </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-300 sm:text-base">
-            Plan protection for your windows and doors with Inferno-Roll roll shutters. Include
-            opening measurements, mounting conditions, and shutter operation in your storm
-            preparedness plan.
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-gray-200 sm:text-base">
+            NOAA forecasters expect a very strong El Niño this winter. Inferno-Roll storm shutters seal
+            your windows and doors against wind-driven rain, flying debris and storm surge, and deploy
+            at the push of a button.
           </p>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-300 sm:text-base">
-            Financing options are available. Ask about current terms and eligibility when you
-            request your free quote.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/quote"
               className="inline-flex rounded-lg bg-inferno-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-inferno-600"
             >
-              Request a Free Quote
+              Get a Free Quote
             </Link>
-            <Link
-              to="/products/hurricane-storm"
+            <a
+              href="tel:8889998809"
               className="inline-flex rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:border-white"
             >
-              View hurricane and storm shutters
+              Call (888) 999-8809
+            </a>
+          </div>
+          <Link
+            to="/quote"
+            className="mt-4 inline-flex text-sm font-semibold text-inferno-400 underline hover:text-inferno-300"
+          >
+            No time for a visit? Send photos and window sizes for preliminary pricing →
+          </Link>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {EL_NINO_PROOF_POINTS.map((point) => (
+              <li
+                key={point}
+                className="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-white py-12 lg:py-16">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-start lg:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-500">Why it matters</p>
+            <h2 className="mt-3 text-2xl font-bold text-navy-900 sm:text-3xl">
+              Why this El Niño winter matters for California homes
+            </h2>
+            <img
+              src="/images/el-nino/why-this-winter.png"
+              alt="Coastal California home facing strong storm winds"
+              width={750}
+              height={423}
+              loading="lazy"
+              decoding="async"
+              className="mt-6 h-56 w-full rounded-xl object-cover sm:h-72"
+            />
+          </div>
+          <div className="space-y-4 text-sm leading-relaxed text-gray-700 sm:text-base">
+            <p>
+              El Niño is a warming of the Pacific Ocean that shifts the storm track toward California.
+              This year&apos;s event is no ordinary one. NOAA&apos;s Climate Prediction Center put the
+              odds of a very strong El Niño this fall and winter at more than 90%, and forecasters said
+              it could be the strongest since at least 1950.
+            </p>
+            <p>
+              NOAA&apos;s winter outlook calls for more storms from Southern California across the
+              southern U.S. On the coast, that means stacked atmospheric rivers, hurricane-force gusts,
+              high surf and storm surge. Inland, heavy rain on dry ground can trigger flash floods and
+              mudslides.
+            </p>
+            <p>
+              The January 2023 atmospheric rivers showed what happens when coastal homes and businesses
+              wait. The time to protect your openings is before the first big storm, not during it.
+            </p>
+            <div className="grid gap-4 pt-2 sm:grid-cols-3">
+              {EL_NINO_THREATS.map((threat) => (
+                <article key={threat.title} className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+                  <h3 className="text-base font-bold text-navy-900">{threat.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{threat.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-navy-900 py-12 lg:py-14">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            Storm season is here. Is your home ready?
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
+            Get preliminary pricing from your photos and window sizes. Financing available.
+          </p>
+          <Link
+            to="/quote"
+            className="mt-6 inline-flex rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
+          >
+            Get My Free Quote
+          </Link>
+          <p className="mt-4 text-sm text-gray-300">
+            or call{' '}
+            <a href="tel:8889998809" className="font-semibold text-inferno-400 underline hover:text-inferno-300">
+              (888) 999-8809
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-500">The plan</p>
+          <h2 className="mt-3 text-2xl font-bold text-navy-900 sm:text-3xl">
+            Your 3-step El Niño storm preparation plan
+          </h2>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-gray-700 sm:text-base">
+            Most storm damage starts at a window or door. Work through these three steps now, while
+            installers still have openings in the schedule.
+          </p>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {EL_NINO_STEPS.map((step, index) => (
+              <article key={step.title} className="rounded-xl border border-gray-200 bg-gray-50 p-6">
+                <p className="text-sm font-semibold text-inferno-500">{index + 1}</p>
+                <h3 className="mt-2 text-xl font-bold text-navy-900">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-gray-700 sm:text-base">{step.intro}</p>
+                <ul className="mt-4 list-disc space-y-2 ps-5 text-sm leading-relaxed text-gray-700">
+                  {step.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">{step.closing}</p>
+                <Link
+                  to={step.cta.href}
+                  className="mt-5 inline-flex text-sm font-semibold text-inferno-600 underline hover:text-inferno-700"
+                >
+                  {step.cta.label}
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-navy-900 py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-400">Built for the coast</p>
+          <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">Built for West Coast storms</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {EL_NINO_FEATURES.map((feature) => (
+              <article key={feature.title} className="rounded-xl border border-white/10 bg-white/5 p-5">
+                <h3 className="text-base font-bold text-white">{feature.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-300">{feature.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2">
+            {EL_NINO_MODELS.map((model) => (
+              <article
+                key={model.model}
+                className="flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-white/5"
+              >
+                <div className="aspect-[842/742] w-full overflow-hidden bg-white">
+                  <img
+                    src={model.image}
+                    alt={model.alt}
+                    width={842}
+                    height={742}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain object-center"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-white">{model.model}</h3>
+                  <p className="mt-1 text-sm text-gray-300">{model.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              to="/products/hurricane-storm"
+              className="inline-flex rounded-lg border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-white"
+            >
+              Compare Storm Shutter Models
             </Link>
           </div>
         </div>
       </section>
 
       <section className="bg-white py-12 lg:py-16">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
-          {STEPS.map((step, index) => (
-            <article key={step.title} className="rounded-xl border border-gray-200 bg-gray-50 p-6">
-              <p className="text-sm font-semibold text-inferno-500">Step {index + 1}</p>
-              <h2 className="mt-2 text-xl font-bold text-navy-900">{step.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-gray-700 sm:text-base">{step.body}</p>
-              {index === 1 ? (
-                <Link
-                  to="/service"
-                  className="mt-4 inline-flex text-sm font-semibold text-inferno-600 underline hover:text-inferno-700"
-                >
-                  Schedule a shutter inspection
-                </Link>
-              ) : null}
-              {index === 2 ? (
-                <Link
-                  to="/quote"
-                  className="mt-4 inline-flex text-sm font-semibold text-inferno-600 underline hover:text-inferno-700"
-                >
-                  Request a free quote
-                </Link>
-              ) : null}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-navy-900 py-12 lg:py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">
-              <Link to="/products/hurricane-storm" className="hover:text-inferno-400">
-                Roll shutter protection for your windows.
-              </Link>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-500">Case study</p>
+            <h2 className="mt-3 text-2xl font-bold text-navy-900 sm:text-3xl">
+              Proof on the sand: Zelda&apos;s on the Beach, Capitola
             </h2>
-            <p className="mt-4 text-base font-semibold text-gray-200 sm:text-lg">
-              <Link
-                to="/blog/when-the-pacific-comes-for-your-home"
-                className="underline hover:text-inferno-400"
-              >
-                A shutter system fitted to your property.
-              </Link>
+            <p className="mt-4 text-sm leading-relaxed text-gray-700 sm:text-base">
+              Zelda&apos;s sits right on the Capitola Esplanade, where winter waves hit the front of the
+              building. Inferno-Roll storm shutters protect its ocean-facing openings, with stainless
+              hardware built for daily salt spray.
             </p>
+            <Link
+              to="/blog/when-the-pacific-comes-for-your-home"
+              className="mt-4 inline-flex text-sm font-semibold text-inferno-600 underline hover:text-inferno-700"
+            >
+              Read the full story →
+            </Link>
+            <p className="mt-6 text-sm font-semibold text-navy-900">
+              Own a coastal home or business? Get the same protection Zelda&apos;s has.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                to="/quote"
+                className="inline-flex rounded-lg bg-inferno-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-inferno-600"
+              >
+                Get a Free Quote
+              </Link>
+              <Link
+                to="/quote"
+                className="inline-flex rounded-lg border border-navy-900/20 px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-navy-900"
+              >
+                Request a Commercial Assessment
+              </Link>
+            </div>
           </div>
           <img
-            src="/images/products/overview-hurricane-storm.png"
-            alt="Inferno-Roll hurricane and storm roll shutter protecting a home's windows and doors"
+            src="/images/el-nino/zeldas-capitola.jpg"
+            alt="Inferno-Roll storm shutters protecting Zelda's on the Beach in Capitola"
             width={640}
             height={480}
             loading="lazy"
@@ -125,8 +281,9 @@ export function ElNinoStormPage() {
 
       <section className="bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl">
-            Your storm shutter questions, answered
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-500">FAQ</p>
+          <h2 className="mt-3 text-2xl font-bold text-navy-900 sm:text-3xl">
+            El Niño storm shutter questions, answered
           </h2>
           <div className="mt-8 space-y-3">
             {EL_NINO_FAQ.map((item, index) => {
@@ -159,26 +316,78 @@ export function ElNinoStormPage() {
               )
             })}
           </div>
+          <div className="mt-8 rounded-xl border border-gray-200 bg-gray-50 p-6 text-center">
+            <p className="text-sm font-semibold text-navy-900 sm:text-base">
+              Still have questions? Talk to a shutter specialist.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <a
+                href="tel:8889998809"
+                className="inline-flex rounded-lg border border-navy-900/20 px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-navy-900"
+              >
+                Call (888) 999-8809
+              </a>
+              <a
+                href="mailto:info@infernoshutters.com"
+                className="inline-flex rounded-lg border border-navy-900/20 px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-navy-900"
+              >
+                Email Us
+              </a>
+              <Link
+                to="/quote"
+                className="inline-flex rounded-lg bg-inferno-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-inferno-600"
+              >
+                Get a Free Quote
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="bg-navy-900 py-14 lg:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">Request a free quote</h2>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-400">Free quote</p>
+          <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+            Don&apos;t wait for the first atmospheric river
+          </h2>
           <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
-            Tell Inferno-Roll about the windows and doors you want to protect and your installation
-            plans. Financing options are available. Ask our team about current terms and eligibility.
+            Tell us about your windows and doors. We&apos;ll send preliminary pricing and a plan to get
+            you protected this winter. Financing available.
+          </p>
+          <p className="mt-3 text-sm text-gray-300">
+            Prefer to talk? Call{' '}
+            <a href="tel:8889998809" className="font-semibold text-inferno-400 underline hover:text-inferno-300">
+              (888) 999-8809
+            </a>
           </p>
           <Link
             to="/quote"
             className="mt-6 inline-flex rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
           >
-            Request a Free Quote
+            Get a Free Quote
           </Link>
-          <p className="mx-auto mt-6 max-w-2xl text-xs leading-relaxed text-gray-400 sm:text-sm">
-            Storm performance depends on the selected shutter system, documented ratings, and
+        </div>
+      </section>
+
+      <section className="bg-white py-10 lg:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {EL_NINO_RELATED_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  className="block rounded-xl border border-gray-200 bg-gray-50 px-5 py-4 transition hover:border-inferno-500"
+                >
+                  <span className="block text-sm font-bold text-navy-900">{item.label}</span>
+                  <span className="mt-1 block text-sm text-gray-600">{item.detail}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-gray-500 sm:text-sm">
+            Storm performance depends on the shutter system selected, its documented ratings and proper
             installation. Roll shutters do not replace emergency instructions or evacuation orders.
-            Follow local weather alerts and official guidance.
+            Always follow guidance from local officials.
           </p>
         </div>
       </section>

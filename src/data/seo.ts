@@ -126,13 +126,13 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/el-nino-storm-preparation': {
-    title: 'El Niño Storm Preparation and Shutters | Inferno-Roll',
+    title: 'El Niño Storm Prep for California Homes | Inferno-Roll',
     description:
-      'Prepare windows and doors for El Niño storm conditions with Inferno-Roll roll shutters. Review openings, shutter operation, and installation, then request a free quote.',
-    keywords: `${BASE_KEYWORDS}, El Niño storm preparation, storm shutters, hurricane shutters`,
+      'NOAA expects a very strong El Niño this winter. Protect California windows and doors with Inferno-Roll storm shutters: 2x4 at 120 MPH impact rating, stainless coastal hardware, and financing available.',
+    keywords: `${BASE_KEYWORDS}, El Niño storm preparation, California storm shutters, atmospheric river, hurricane shutters`,
     ogImage: OG_IMAGES.hurricaneStorm,
     aiSummary:
-      'Prepare windows and doors for El Niño storm conditions with Inferno-Roll roll shutters. Review openings, shutter operation, and installation, then request a free quote.',
+      'El Niño storm preparation guide for California homes. Covers NOAA winter outlook, a 3-step prep plan, West Coast storm shutter features, the Zelda’s Capitola case study, FAQ, and a free quote CTA.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'El Niño Storm Preparation', path: '/el-nino-storm-preparation' },
