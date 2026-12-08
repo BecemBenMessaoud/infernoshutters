@@ -189,6 +189,11 @@ for (const file of [
 // 9. Verify favicon and manifest exist
 for (const file of [
   'public/favicon.svg',
+  'public/favicon.ico',
+  'public/favicon-48.png',
+  'public/apple-touch-icon.png',
+  'public/icon-192.png',
+  'public/icon-512.png',
   'public/site.webmanifest',
   'public/robots.txt',
   'public/sitemap.xml',
@@ -197,6 +202,13 @@ for (const file of [
   if (!existsSync(join(root, file))) {
     errors.push(`Missing ${file}`)
   }
+}
+
+if (!indexHtml.includes('href="/favicon-48.png"') || !indexHtml.includes('sizes="48x48"')) {
+  errors.push('index.html must link a square 48x48 PNG favicon for Google results')
+}
+if (redirects.some((redirect) => redirect.source === '/favicon.ico')) {
+  errors.push('vercel.json must not redirect /favicon.ico (Google needs the real square icon file)')
 }
 
 // 10. Prerender output checks (when prerender completed)
