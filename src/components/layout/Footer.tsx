@@ -18,8 +18,6 @@ import {
 
   PHONE,
 
-  POWERED_BY,
-
   SOCIAL_LINKS,
 
 } from '../../data/site'
@@ -198,8 +196,6 @@ export function Footer({ withOverlapSpacing = false }: FooterProps) {
               className="h-16 w-auto object-contain"
 
             />
-
-            <p className="mt-2 text-sm text-gray-600">Powered by {POWERED_BY}</p>
 
             <p className="mt-6 text-sm font-semibold text-navy-900">Phone Number:</p>
 

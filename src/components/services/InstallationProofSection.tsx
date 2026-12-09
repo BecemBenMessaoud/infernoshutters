@@ -5,7 +5,7 @@ import { InstallationAssessmentModal } from './InstallationAssessmentModal'
 import { ServiceImagePlaceholder } from './ServiceImagePlaceholder'
 
 const PROOF_IMAGE_SIZE =
-  'h-[140px] w-full max-w-[190px] shrink-0 sm:h-[148px] sm:w-[210px] lg:h-[152px] lg:w-[230px]'
+  'h-[220px] w-full max-w-[340px] shrink-0 md:h-[224px] md:w-[320px] md:max-w-none xl:h-[230px] xl:w-[348px]'
 
 function TrustBadge({ label }: { label: string }) {
   return (
@@ -39,8 +39,8 @@ export function InstallationProofSection() {
       <section className="bg-white py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-8 lg:gap-10">
-            <div className="flex w-full flex-col items-center gap-6 lg:flex-row lg:items-center lg:justify-center lg:gap-8 xl:gap-10">
-              <div className="flex w-full flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
+            <div className="flex w-full flex-col items-center gap-6 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-center xl:gap-6">
+              <div className="flex w-full flex-col items-center justify-center gap-4 md:w-auto md:flex-row md:gap-5">
                 <ServiceImagePlaceholder
                   src="/images/shutter-installation.png"
                   alt="Roller shutter installation"
@@ -55,7 +55,7 @@ export function InstallationProofSection() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 xl:flex-nowrap">
                 {INSTALLATION_TRUST_BADGES.map((badge) => (
                   <TrustBadge key={badge} label={badge} />
                 ))}

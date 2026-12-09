@@ -18,7 +18,6 @@ const inner = source.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '
 // Place it centered in a 512 square with a little padding.
 const squareSvg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#0b1d3d"/>
   <svg x="70" y="20" width="372" height="472" viewBox="-16 0 524 620">
 ${inner}
   </svg>

@@ -33,13 +33,21 @@ export function ElNinoStormPage() {
           src="/images/inferno-roll-winter.png"
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-navy-900/75" aria-hidden />
+        <div
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,26,61,0.88)_0%,rgba(0,26,61,0.62)_46%,rgba(0,26,61,0.28)_100%)]"
+          aria-hidden
+        />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-400">
-            Winter 2026-27 · California Coast &amp; Bay Area
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-inferno-400">
+              Winter 2026-27 · California Coast &amp; Bay Area
+            </p>
+            <p className="inline-flex rounded-full border border-inferno-400/80 bg-inferno-500/15 px-3 py-1 text-xs font-semibold text-white">
+              Financing available
+            </p>
+          </div>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
             El Niño storm preparation for California homes
           </h1>

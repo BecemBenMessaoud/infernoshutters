@@ -38,7 +38,7 @@ export const FOOTER_LINKS_TERTIARY = [
 
 export const PHONE = '(888) 999-8809'
 export const EMAIL = 'info@infernoshutters.com'
-export const POWERED_BY = 'Sun & Security'
+export const POWERED_BY = 'INFERNO-ROLL'
 
 export const BUSINESS_ADDRESS = {
   streetAddress: '57 Ocean Pines Lane',

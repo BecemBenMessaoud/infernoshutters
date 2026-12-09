@@ -32,7 +32,7 @@ export function SeoHead() {
       {seo.aiSummary ? <meta name="summary" content={seo.aiSummary} /> : null}
       <link rel="canonical" href={canonical} />
 
-      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:site_name" content={SITE_NAME_SHORT} />
       <meta property="og:title" content={seo.title} />
       <meta property="og:description" content={seo.description} />
       <meta property="og:type" content={seo.ogType ?? 'website'} />
