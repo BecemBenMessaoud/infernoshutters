@@ -11,7 +11,7 @@ export function ProductsOverviewPage() {
       <section className="relative min-h-[420px] overflow-hidden sm:min-h-[480px] lg:min-h-[540px]">
         <OptimizedImage
           src="/images/products-hero.png"
-          alt="Modern home with Inferno-Roll fire-resistant roll shutters installed on windows and doors"
+          alt="Modern home with Inferno-Roll wildfire-resistant roll shutters installed on windows and doors"
           width={1920}
           height={1080}
           priority
@@ -28,12 +28,17 @@ export function ProductsOverviewPage() {
               wildfire, severe weather, intrusions, and more. Explore our full range of systems
               designed for reliability, performance, and long-term peace of mind.
             </p>
-            <Link
-              to="/quote"
-              className="mt-8 inline-block rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
-            >
-              Request a Quote
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                to="/quote"
+                className="inline-block rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
+              >
+                Request a Quote
+              </Link>
+              <Link to="/service-areas" className="text-sm font-semibold text-white underline">
+                Bay Area service areas
+              </Link>
+            </div>
           </div>
         </div>
       </section>

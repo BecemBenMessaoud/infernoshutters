@@ -1,6 +1,14 @@
 import { getBlogArticle } from '../../data/blog'
 import { EL_NINO_FAQ } from '../../data/el-nino'
-import { CONTACT_FAQ_ITEMS, EMAIL, PHONE, SOCIAL_LINKS, BUSINESS_ADDRESS, LEGAL_ENTITY_NAME } from '../../data/site'
+import { getServiceAreaPage } from '../../data/service-areas'
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_GEO,
+  EMAIL,
+  PHONE,
+  SOCIAL_LINKS,
+  CONTACT_FAQ_ITEMS,
+} from '../../data/site'
 import { CURTAIN_SERIES_ARTICLES } from '../../data/curtain-series'
 import { PRODUCT_DETAIL_CONTENT } from '../../data/product-details'
 import { PRODUCT_OVERVIEW_CARDS, PRODUCT_IMAGES, type ProductDetailSlug } from '../../data/products'
@@ -10,7 +18,6 @@ import {
   LOGO_URL,
   OG_IMAGES,
   SITE_NAME,
-  SITE_NAME_SHORT,
   SITE_URL,
   absoluteUrl,
   canonicalUrl,
@@ -42,69 +49,85 @@ function webPage(pathname: string, seo: PageSeoConfig): JsonLd {
     name: seo.title,
     description: seo.description,
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    about: { '@id': `${SITE_URL}/#organization` },
+    about: { '@id': `${SITE_URL}/#localbusiness` },
     inLanguage: 'en-US',
     ...(seo.aiSummary ? { abstract: seo.aiSummary } : {}),
   }
 }
 
-export function organizationSchema(): JsonLd {
+const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`
+
+const BAY_AREA_COUNTIES = [
+  'Sonoma County, California',
+  'Napa County, California',
+  'Solano County, California',
+  'Marin County, California',
+  'San Francisco City and County, California',
+  'San Mateo County, California',
+  'Contra Costa County, California',
+  'Alameda County, California',
+  'Santa Clara County, California',
+] as const
+
+const BAY_AREA_CITIES = ['Richmond', 'Oakland', 'Berkeley', 'San Francisco', 'San Jose'] as const
+
+function postalAddress(): JsonLd {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
-    name: SITE_NAME,
-    legalName: LEGAL_ENTITY_NAME,
-    alternateName: SITE_NAME_SHORT,
-    url: SITE_URL,
-    logo: LOGO_URL,
-    description: COMPANY.description,
-    email: EMAIL,
-    telephone: PHONE,
-    foundingDate: COMPANY.foundingDate,
-    areaServed: COMPANY.areaServed,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: BUSINESS_ADDRESS.streetAddress,
-      addressLocality: BUSINESS_ADDRESS.addressLocality,
-      addressRegion: BUSINESS_ADDRESS.addressRegion,
-      postalCode: BUSINESS_ADDRESS.postalCode,
-      addressCountry: BUSINESS_ADDRESS.addressCountry,
-    },
-    sameAs: SOCIAL_LINKS.map((link) => link.href),
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS_ADDRESS.streetAddress,
+    addressLocality: BUSINESS_ADDRESS.addressLocality,
+    addressRegion: BUSINESS_ADDRESS.addressRegion,
+    postalCode: BUSINESS_ADDRESS.postalCode,
+    addressCountry: BUSINESS_ADDRESS.addressCountry,
   }
+}
+
+function bayAreaServed(): JsonLd[] {
+  return [
+    ...BAY_AREA_COUNTIES.map((name) => ({
+      '@type': 'AdministrativeArea',
+      name,
+    })),
+    ...BAY_AREA_CITIES.map((name) => ({
+      '@type': 'City',
+      name,
+      containedInPlace: {
+        '@type': 'State',
+        name: 'California',
+      },
+    })),
+  ]
 }
 
 export function localBusinessSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#localbusiness`,
+    '@type': 'HomeAndConstructionBusiness',
+    '@id': LOCAL_BUSINESS_ID,
     name: SITE_NAME,
-    image: LOGO_URL,
     url: SITE_URL,
+    logo: LOGO_URL,
+    image: LOGO_URL,
+    description: COMPANY.description,
     telephone: PHONE,
     email: EMAIL,
-    description: COMPANY.description,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: BUSINESS_ADDRESS.streetAddress,
-      addressLocality: BUSINESS_ADDRESS.addressLocality,
-      addressRegion: BUSINESS_ADDRESS.addressRegion,
-      postalCode: BUSINESS_ADDRESS.postalCode,
-      addressCountry: BUSINESS_ADDRESS.addressCountry,
-    },
+    address: postalAddress(),
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 36.5665,
-      longitude: -121.9486,
+      latitude: BUSINESS_GEO.latitude,
+      longitude: BUSINESS_GEO.longitude,
     },
-    areaServed: {
-      '@type': 'Country',
-      name: 'United States',
-    },
-    priceRange: '$$$',
-    parentOrganization: { '@id': `${SITE_URL}/#organization` },
+    openingHours: 'Mo-Sa 08:00-18:00',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '08:00',
+        closes: '18:00',
+      },
+    ],
+    areaServed: bayAreaServed(),
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
   }
 }
 
@@ -116,7 +139,7 @@ export function websiteSchema(): JsonLd {
     url: SITE_URL,
     name: SITE_NAME,
     description: COMPANY.description,
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': LOCAL_BUSINESS_ID },
     inLanguage: 'en-US',
   }
 }
@@ -159,11 +182,8 @@ export function servicePageSchema(): JsonLd {
     name: 'Roll Shutter Installation, Repair & Maintenance',
     description:
       'Professional roll shutter installation, repair, and maintenance services by Inferno-Roll certified technicians for residential and commercial properties.',
-    provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: {
-      '@type': 'Country',
-      name: 'United States',
-    },
+    provider: { '@id': LOCAL_BUSINESS_ID },
+    areaServed: bayAreaServed(),
     url: absoluteUrl('/service'),
   }
 }
@@ -182,9 +202,9 @@ export function productSchema(slug: ProductDetailSlug): JsonLd | null {
     image: absoluteUrl(PRODUCT_IMAGES[slug]),
     brand: {
       '@type': 'Brand',
-      name: SITE_NAME_SHORT,
+      name: SITE_NAME,
     },
-    manufacturer: { '@id': `${SITE_URL}/#organization` },
+    manufacturer: { '@id': LOCAL_BUSINESS_ID },
     url: absoluteUrl(`/products/${slug}`),
     category: 'Roll Shutters',
     offers: {
@@ -192,7 +212,7 @@ export function productSchema(slug: ProductDetailSlug): JsonLd | null {
       url: absoluteUrl('/quote'),
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      seller: { '@id': `${SITE_URL}/#organization` },
+      seller: { '@id': LOCAL_BUSINESS_ID },
     },
   }
 }
@@ -202,7 +222,8 @@ export function productListSchema(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Inferno-Roll Shutter Products',
-    description: 'Complete catalog of fire-resistant, hurricane, security, and heavy-duty roll shutter systems.',
+    description:
+      'Catalog of wildfire-resistant, hurricane and storm, standard security, and heavy-duty roll shutters.',
     numberOfItems: PRODUCT_OVERVIEW_CARDS.length,
     itemListElement: PRODUCT_OVERVIEW_CARDS.map((product, index) => ({
       '@type': 'ListItem',
@@ -242,9 +263,9 @@ function blogArticleSchema(pathname: string, seo: PageSeoConfig): JsonLd | null 
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: article.title,
-    description: article.seoDescription,
-    author: { '@id': `${SITE_URL}/#organization` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    description: seo.description,
+    author: { '@id': LOCAL_BUSINESS_ID },
+    publisher: { '@id': LOCAL_BUSINESS_ID },
     mainEntityOfPage: canonicalUrl(pathname),
     url: canonicalUrl(pathname),
     image: article.featured ? OG_IMAGES.blogFeatured : DEFAULT_OG_IMAGE,
@@ -255,14 +276,70 @@ function blogArticleSchema(pathname: string, seo: PageSeoConfig): JsonLd | null 
   }
 }
 
+function faqEntities(items: ReadonlyArray<{ question: string; answer: string }>): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  }
+}
+
+function serviceAreaSchema(pathname: string): JsonLd | null {
+  const page = getServiceAreaPage(pathname)
+  if (!page) return null
+
+  const pageUrl = canonicalUrl(pathname)
+  if (page.schemaType === 'CollectionPage') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: page.schemaName,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': LOCAL_BUSINESS_ID },
+    }
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    serviceType: 'Roll shutters',
+    name: page.schemaName,
+    url: pageUrl,
+    provider: { '@id': LOCAL_BUSINESS_ID },
+    areaServed: {
+      '@type': 'City',
+      name: page.areaServedName,
+      containedInPlace: {
+        '@type': 'State',
+        name: 'California',
+      },
+    },
+  }
+}
+
 export function buildStructuredData(pathname: string, seo: PageSeoConfig): JsonLd[] {
+  const areaPage = getServiceAreaPage(pathname)
+  const areaSchema = areaPage ? serviceAreaSchema(pathname) : null
   const schemas: JsonLd[] = [
-    organizationSchema(),
     localBusinessSchema(),
     websiteSchema(),
-    webPage(pathname, seo),
+    areaSchema ?? webPage(pathname, seo),
     breadcrumbList(seo.breadcrumbs),
   ]
+
+  if (areaPage) {
+    schemas.push(faqEntities(areaPage.faqs))
+  }
 
   if (pathname === '/faq') {
     schemas.push(faqPageSchema())

@@ -111,7 +111,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
   seoDescription:
     'Inferno-Roll on why defensible space is not enough in a wildfire zone, and how roll shutters protect windows and doors in fire-prone areas.',
   relatedLinks: [
-    { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
     {
       name: 'Why Windows and Doors Fail First in a Wildfire',
       path: '/blog/why-windows-and-doors-fail-first-in-a-wildfire',
@@ -184,7 +184,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'At Inferno Roll Shutters, we believe wildfire protection should be proactive—not reactive.',
+          text: 'At Inferno-Roll Shutters, we believe wildfire protection should be proactive—not reactive.',
           emphasis: true,
         },
         {
@@ -217,7 +217,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
         },
         {
           type: 'paragraph',
-          text: 'Homeowners also choose Inferno Roll Shutters because they provide year-round benefits, including:',
+          text: 'Homeowners also choose Inferno-Roll Shutters because they provide year-round benefits, including:',
         },
         {
           type: 'list',
@@ -290,7 +290,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
         },
         {
           type: 'paragraph',
-          text: 'Inferno Roll Shutters were created with that mission in mind: providing homeowners with an innovative solution that helps protect what matters most.',
+          text: 'Inferno-Roll Shutters were created with that mission in mind: providing homeowners with an innovative solution that helps protect what matters most.',
         },
       ],
     },
@@ -332,7 +332,7 @@ const WINDOWS_DOORS_ARTICLE: BlogArticle = {
   aiSummary:
     'Guide explaining why windows and doors are the first failure point in wildfires, how embers and radiant heat breach openings, and how Inferno-Roll fire-tested shutters protect them.',
   relatedLinks: [
-    { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
     {
       name: 'Why Every Home in a Wildfire Zone Needs More Than Defensible Space',
       path: '/blog/why-every-home-in-a-wildfire-zone-needs-more-than-defensible-space',
@@ -486,7 +486,7 @@ const INSURANCE_HARDENING_ARTICLE: BlogArticle = {
   aiSummary:
     'Article on rising wildfire insurance costs, non-renewals, and how home hardening credits—including fire-tested shutters on windows and doors—can help homeowners stay insurable.',
   relatedLinks: [
-    { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
     {
       name: 'Why Windows and Doors Fail First in a Wildfire',
       path: '/blog/why-windows-and-doors-fail-first-in-a-wildfire',
@@ -825,7 +825,7 @@ const SECURITY_BREAK_IN_ARTICLE: BlogArticle = {
           title: 'Peace of mind that is not based on hoping',
           text: 'Inferno-Roll makes custom security, fire, and storm shutters, designed and manufactured in California and professionally installed. Book a free property assessment and we will walk your site with you — openings, threats, use case, the works.',
           primary: { label: 'Request a Free Estimate', href: '/quote' },
-          secondary: { label: '(888) 999-8809', href: 'tel:8889998809' },
+          secondary: { label: '(888) 999-8809', href: 'tel:+18889998809' },
         },
       ],
     },
@@ -851,7 +851,7 @@ const PACIFIC_STORM_ARTICLE: BlogArticle = {
     'Explains why West Coast storms threaten windows and doors, the 2x4-at-120-MPH debris test, the Zelda\'s Restaurant Capitola installation, stainless coastal hardware, and why hurricane ratings apply to Pacific storms.',
   relatedLinks: [
     { name: 'Hurricane & Storm Shutters', path: '/products/hurricane-storm' },
-    { name: 'Fire-Resistant Roller Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roller Shutters', path: '/products/fire-resistant' },
     {
       name: 'Where Wildfires Actually Get In',
       path: '/blog/why-windows-and-doors-fail-first-in-a-wildfire',
@@ -1079,7 +1079,7 @@ const PACIFIC_STORM_ARTICLE: BlogArticle = {
           title: 'Protect what the Pacific is coming for',
           text: 'Inferno-Roll makes custom storm, fire, and security shutters, designed and manufactured in California and professionally installed. Book a free property assessment and we will walk your site with you — exposure, debris paths, salt conditions, the works.',
           primary: { label: 'Request a Free Estimate', href: '/quote' },
-          secondary: { label: '(888) 999-8809', href: 'tel:8889998809' },
+          secondary: { label: '(888) 999-8809', href: 'tel:+18889998809' },
           tertiary: { label: 'Read the El Niño Guide', href: '/el-nino-storm-preparation' },
         },
       ],

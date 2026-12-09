@@ -1,5 +1,6 @@
 import { PRODUCT_OVERVIEW_CARDS } from './products'
 import { BLOG_ARTICLES, getBlogArticle } from './blog'
+import { SERVICE_AREA_PAGE_SEO } from './service-areas'
 
 export const SITE_NAME = 'Inferno-Roll Shutters'
 export const SITE_NAME_SHORT = 'Inferno-Roll'
@@ -19,13 +20,10 @@ export const OG_IMAGES = {
 export const LOGO_URL = `${SITE_URL}/images/Logo%20Inferno.png`
 
 export const COMPANY = {
-  legalName: 'Inferno-Roll Shutters',
   description:
-    'Premium fire-resistant, hurricane-rated, and security roll shutter systems for residential and commercial properties across the United States.',
-  phone: '+1-888-999-8809',
+    'Manufacturer of motorized wildfire-resistant, hurricane and storm, and security roll shutters, custom-engineered for each opening. Based in Richmond, CA and serving the nine-county San Francisco Bay Area.',
+  phone: '(888) 999-8809',
   email: 'info@infernoshutters.com',
-  areaServed: 'United States',
-  foundingDate: '2020',
 } as const
 
 export type PageSeoConfig = {
@@ -40,35 +38,35 @@ export type PageSeoConfig = {
 }
 
 const BASE_KEYWORDS =
-  'roll shutters, fire resistant shutters, wildfire protection, hurricane shutters, security shutters, Inferno-Roll, home hardening'
+  'roll shutters, wildfire-resistant shutters, wildfire protection, hurricane shutters, security shutters, Inferno-Roll, home hardening'
 
 export const PAGE_SEO: Record<string, PageSeoConfig> = {
   '/': {
-    title: `${SITE_NAME_SHORT} | ${SITE_TAGLINE}`,
+    title: 'Roll Shutter Manufacturer, Bay Area | Inferno-Roll Shutters',
     description:
-      'Inferno-Roll manufactures fire-resistant, hurricane-rated, and security roll shutters for wildfire zones and storm-prone homes. ASTM-tested protection for windows and doors.',
+      'Wildfire-resistant, storm and security roll shutters designed and built by the manufacturer for Bay Area homes and businesses. Free quote: (888) 999-8809.',
     keywords: `${BASE_KEYWORDS}, CAL FIRE home hardening, defensible space, ember protection`,
     ogImage: OG_IMAGES.home,
     aiSummary:
-      'Inferno-Roll is a U.S. manufacturer of motorized roll shutters engineered for wildfire ember protection, hurricane resistance, and home security.',
+      'Inferno-Roll Shutters designs and builds wildfire-resistant, storm and security roll shutters in Richmond, CA for the San Francisco Bay Area.',
     breadcrumbs: [{ name: 'Home', path: '/' }],
   },
   '/about': {
-    title: `About Inferno-Roll | Certified Roll Shutter Experts`,
+    title: 'About the Manufacturer | Inferno-Roll Shutters',
     description:
-      'Learn about Inferno-Roll — U.S.-made roll shutter experts with CAL FIRE, UL, and Intertek accreditations. Serving residential and commercial properties nationwide.',
-    keywords: `${BASE_KEYWORDS}, about Inferno, roll shutter company, CAL FIRE accredited`,
+      'Inferno-Roll Shutters designs and builds wildfire-resistant, storm and security roll shutters made in the USA. Based in Richmond, CA, serving the Bay Area.',
+    keywords: `${BASE_KEYWORDS}, about Inferno, roll shutter manufacturer, Richmond CA, made in the USA`,
     aiSummary:
-      'Company overview covering Inferno-Roll engineering standards, accreditations, warranty coverage, and nationwide service areas.',
+      'About Inferno-Roll Shutters, a USA manufacturer of wildfire-resistant, storm and security roll shutters based in Richmond, CA and serving the Bay Area.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'About', path: '/about' },
     ],
   },
   '/becomeadealer': {
-    title: `Become a Dealer | ${SITE_NAME_SHORT}`,
+    title: 'Become a Roll Shutter Dealer | Inferno-Roll Shutters',
     description:
-      'Partner with Inferno-Roll as an authorized dealer. Join our network of certified roll shutter installers serving wildfire and storm protection markets.',
+      'Carry roll shutters made by the manufacturer. Tell us about your business and our team will reach out to discuss dealer opportunities.',
     keywords: `${BASE_KEYWORDS}, dealer program, shutter installer partnership`,
     aiSummary:
       'Dealer application page for contractors and installers interested in selling and installing Inferno-Roll shutter systems.',
@@ -78,9 +76,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/contact': {
-    title: `Contact Us | ${SITE_NAME_SHORT}`,
+    title: 'Contact Us in Richmond, CA | Inferno-Roll Shutters',
     description:
-      'Contact Inferno-Roll for roll shutter quotes, installation questions, and wildfire protection consultations. Call (888) 999-8809 or email info@infernoshutters.com.',
+      'Find us at 230 McDonalds Ave, Richmond, CA 94801 or call (888) 999-8809. Open Monday to Saturday, 8 AM to 6 PM. Serving the Bay Area.',
     keywords: `${BASE_KEYWORDS}, contact, quote request, customer support`,
     aiSummary:
       'Contact page with phone, email, and inquiry form for homeowners and businesses seeking roll shutter solutions.',
@@ -90,21 +88,21 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/faq': {
-    title: `FAQ | Roll Shutter Questions Answered | ${SITE_NAME_SHORT}`,
+    title: 'Roll Shutter FAQ and Answers | Inferno-Roll Shutters',
     description:
-      'Answers to common questions about Inferno-Roll fire-resistant shutters — pricing, installation, warranties, maintenance, power outages, and wildfire protection.',
-    keywords: `${BASE_KEYWORDS}, FAQ, shutter warranty, installation permit, wildfire shutters cost`,
+      'Answers on fire testing, permits and self-install, power outages, maximum size, maintenance and how to get a roll shutter quote.',
+    keywords: `${BASE_KEYWORDS}, FAQ, shutter maintenance, installation permit, wildfire shutters`,
     aiSummary:
-      'Comprehensive FAQ covering testing, colors, self-installation, warranties, maintenance, sizing, and insurance considerations.',
+      'FAQ on fire testing, permits, self-install, power outages, shutter size, maintenance, and requesting a quote.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'FAQ', path: '/faq' },
     ],
   },
   '/blog': {
-    title: `Blog | ${SITE_NAME_SHORT} Shutters`,
+    title: 'Wildfire and Shutter Blog | Inferno-Roll Shutters',
     description:
-      'The Inferno-Roll blog: fire-tested roll shutters that protect your windows and doors from wildfire embers, storms, and break-ins. Home defense meets wildfire science.',
+      'Articles on wildfire science, home hardening, wildfire insurance and break-in security for Bay Area homeowners from the Inferno-Roll Shutters team.',
     keywords: `${BASE_KEYWORDS}, wildfire blog, home hardening tips, defensible space, ember protection`,
     aiSummary:
       'Blog index covering wildfire science, home hardening, insurance, and fire-tested roll shutter protection for windows and doors.',
@@ -114,9 +112,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/resources': {
-    title: `Resources | Wildfire, Storm & Shutter Guides | ${SITE_NAME_SHORT}`,
+    title: 'Wildfire, Storm and Shutter Guides | Inferno-Roll Shutters',
     description:
-      'Downloadable guides and resources on wildfire home hardening, roll shutter selection, installation best practices, and building code compliance.',
+      'Guides on El Niño storm preparation, seasonal shutter maintenance and wildfire home defense from the Inferno-Roll Shutters team.',
     keywords: `${BASE_KEYWORDS}, wildfire resources, shutter guides, home hardening checklist`,
     aiSummary:
       'Resource library with guides on wildfire defense layers, shutter specifications, and regulatory compliance for homeowners.',
@@ -126,9 +124,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/el-nino-storm-preparation': {
-    title: 'El Niño Storm Prep for California Homes | Inferno-Roll',
+    title: 'El Niño Storm Prep, California | Inferno-Roll Shutters',
     description:
-      'NOAA expects a very strong El Niño this winter. Protect California windows and doors with Inferno-Roll storm shutters: 2x4 at 120 MPH impact rating, stainless coastal hardware, and financing available.',
+      'NOAA forecasters expect a very strong El Niño this winter. Follow a 3-step plan and see how storm shutters protect Bay Area and coastal homes.',
     keywords: `${BASE_KEYWORDS}, El Niño storm preparation, California storm shutters, atmospheric river, hurricane shutters`,
     ogImage: OG_IMAGES.hurricaneStorm,
     aiSummary:
@@ -139,9 +137,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/investor-info': {
-    title: `Investor Information | ${SITE_NAME_SHORT}`,
+    title: 'Investor Information | Inferno-Roll Shutters',
     description:
-      'Investor highlights and company information for Inferno-Roll — a growing U.S. roll shutter manufacturer focused on wildfire and storm protection markets.',
+      'Investor information for Inferno-Roll Shutters, a Richmond, CA manufacturer of wildfire-resistant, storm and security roll shutters.',
     keywords: `${BASE_KEYWORDS}, investor relations, company growth`,
     aiSummary:
       'Investor-facing overview of Inferno-Roll market position, product innovation, and growth in wildfire protection.',
@@ -151,23 +149,23 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/service': {
-    title: `Installation & Repair Services | ${SITE_NAME_SHORT}`,
+    title: 'Roll Shutter Installation, Repair | Inferno-Roll Shutters',
     description:
-      'Professional roll shutter installation, repair, and maintenance services by Inferno-Roll certified technicians. Commercial and residential coverage nationwide.',
+      'Installation, repair and maintenance services for Inferno-Roll shutters in the Bay Area. Request a service call or a free estimate.',
     keywords: `${BASE_KEYWORDS}, shutter installation, repair service, maintenance plans`,
     ogImage: OG_IMAGES.services,
     aiSummary:
-      'Services page covering certified installation, repair, maintenance programs, and commercial roll shutter solutions.',
+      'Installation, repair, and maintenance services for Inferno-Roll shutters in the San Francisco Bay Area.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Services', path: '/service' },
     ],
   },
   '/products/overview': {
-    title: `Roll Shutter Products | Fire, Storm & Security | ${SITE_NAME_SHORT}`,
+    title: 'Fire, Storm, Security Roll Shutters | Inferno-Roll Shutters',
     description:
-      'Explore Inferno-Roll shutter systems: fire-resistant, hurricane/storm, standard security, and heavy-duty models. Compare slat types, features, and applications.',
-    keywords: `${BASE_KEYWORDS}, product comparison, fire resistant shutter, hurricane shutter`,
+      'Compare wildfire-resistant, hurricane and storm, standard security and heavy-duty roll shutters, designed and built by the manufacturer.',
+    keywords: `${BASE_KEYWORDS}, product comparison, wildfire-resistant shutter, hurricane shutter`,
     aiSummary:
       'Product catalog with four shutter categories, comparison table, and links to detailed specifications for each system.',
     breadcrumbs: [
@@ -176,9 +174,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/products/details': {
-    title: `Product Specifications & Slat Models | ${SITE_NAME_SHORT}`,
+    title: 'Roll Shutter Slat Specifications | Inferno-Roll Shutters',
     description:
-      'Detailed slat model specifications for Inferno-Roll shutter systems — I4000 through I5600 series with material, construction, and application details.',
+      'Slat model specs for the I 4000 to I 5620 series aluminum slats and the SAS RC3 SS stainless steel slat, for fire, storm and security use.',
     keywords: `${BASE_KEYWORDS}, slat specifications, I4500, I5600, aluminum shutter models`,
     aiSummary:
       'Technical specifications page listing all Inferno-Roll slat models with construction details and performance characteristics.',
@@ -189,9 +187,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/privacy': {
-    title: `Privacy Policy | ${SITE_NAME_SHORT}`,
+    title: 'Privacy Policy | Inferno-Roll Shutters',
     description:
-      'Inferno-Roll privacy policy — how we collect, use, and protect your personal information when you visit our website or request a quote.',
+      'How Inferno-Roll Shutters collects, uses and protects personal information on this website, including your California CCPA and CPRA privacy rights.',
     aiSummary:
       'Legal privacy policy describing data collection, cookies, and personal information handling for Inferno-Roll website visitors and quote requests.',
     breadcrumbs: [
@@ -200,20 +198,20 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/terms-and-conditions': {
-    title: 'Terms & Conditions | Inferno Shutters',
+    title: 'Terms and Conditions | Inferno-Roll Shutters',
     description:
-      'Review the Terms & Conditions governing the use of the Inferno Shutters website, product information, professional quotes, installation services, and customer inquiries.',
+      'Website and service terms for Inferno-Roll Shutters, the Richmond, CA roll shutter manufacturer. Please read them before requesting a quote or service.',
     aiSummary:
-      'Terms and conditions for the Inferno Shutters website covering roller shutter products, professional quote requests, installation assessment requests, pricing, orders, warranty, and customer inquiries.',
+      'Terms and conditions for the Inferno-Roll Shutters website, a Richmond, CA roll shutter manufacturer.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Terms & Conditions', path: '/terms-and-conditions' },
     ],
   },
   '/quote': {
-    title: `Request a Quote | ${SITE_NAME_SHORT}`,
+    title: 'Request a Free Roll Shutter Quote | Inferno-Roll Shutters',
     description:
-      'Request a free roll shutter quote from Inferno-Roll. Provide window and door measurements for a detailed estimate on fire-resistant, hurricane and storm, and security shutter systems.',
+      'Request a free quote on wildfire-resistant, storm or security roll shutters from the manufacturer. Call (888) 999-8809 or send your zip and opening sizes.',
     keywords: `${BASE_KEYWORDS}, free quote, shutter pricing, estimate`,
     aiSummary:
       'Quote request form for homeowners and businesses to receive customized roll shutter pricing.',
@@ -223,8 +221,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/quote/received': {
-    title: `Quote Request Received | ${SITE_NAME_SHORT}`,
-    description: 'Your Inferno-Roll quote request has been received. Our team will contact you shortly.',
+    title: 'Quote Request Received | Inferno-Roll Shutters',
+    description:
+      'Your quote request reached Inferno-Roll Shutters in Richmond, CA. We follow up on wildfire-resistant, storm, or security shutters. Call (888) 999-8809.',
     noindex: true,
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -232,8 +231,9 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/newsletter/confirmed': {
-    title: `Newsletter Confirmed | ${SITE_NAME_SHORT}`,
-    description: 'Your Inferno-Roll newsletter subscription is confirmed.',
+    title: 'Newsletter Confirmed | Inferno-Roll Shutters',
+    description:
+      'Your Inferno-Roll Shutters newsletter subscription is confirmed. Watch for notes on wildfire science, home hardening, and shutter care from Richmond, CA.',
     noindex: true,
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -241,49 +241,93 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     ],
   },
   '/newsletter/confirm-failed': {
-    title: `Newsletter Confirmation Failed | ${SITE_NAME_SHORT}`,
-    description: 'This Inferno-Roll newsletter confirmation link is invalid or has expired.',
+    title: 'Newsletter Confirmation Failed | Inferno-Roll Shutters',
+    description:
+      'This Inferno-Roll Shutters newsletter link is invalid or has expired. Subscribe again from the site, or call (888) 999-8809 on Monday to Saturday.',
     noindex: true,
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Newsletter confirmation', path: '/newsletter/confirm-failed' },
     ],
   },
+  ...Object.fromEntries(
+    Object.entries(SERVICE_AREA_PAGE_SEO).map(([path, seo]) => [
+      path,
+      {
+        title: seo.title,
+        description: seo.description,
+        aiSummary: seo.aiSummary,
+        breadcrumbs: seo.breadcrumbs.map((crumb) => ({ name: crumb.name, path: crumb.path })),
+      },
+    ]),
+  ),
+}
+
+const BLOG_SEO: Record<string, { title: string; description: string }> = {
+  'why-windows-and-doors-fail-first-in-a-wildfire': {
+    title: 'Why Windows Fail First in Wildfire | Inferno-Roll Shutters',
+    description:
+      'Embers and radiant heat can break ordinary glass before flames arrive. See why windows and doors fail first and what protects them.',
+  },
+  'wildfire-insurance-home-hardening': {
+    title: 'Wildfire Insurance and Hardening | Inferno-Roll Shutters',
+    description:
+      'Wildfire insurance is getting harder to keep. Learn how home hardening, including protecting windows and doors, fits into your plan.',
+  },
+  'why-every-home-in-a-wildfire-zone-needs-more-than-defensible-space': {
+    title: 'Beyond Defensible Space | Inferno-Roll Shutters',
+    description:
+      'Defensible space matters, but homes in wildfire zones need more. Learn which parts of a house to harden beyond the yard, starting with windows and doors.',
+  },
+  'what-actually-stops-a-break-in': {
+    title: 'What Actually Stops a Break-In | Inferno-Roll Shutters',
+    description:
+      'A practical look at what actually stops a break-in at your windows and doors, and where standard and heavy-duty security roll shutters fit in.',
+  },
+  'when-the-pacific-comes-for-your-home': {
+    title: 'Pacific Storms and Your Home | Inferno-Roll Shutters',
+    description:
+      'West Coast storm protection: how wind, surf and debris threaten windows and doors, and how to prepare your home before the next storm.',
+  },
 }
 
 const PRODUCT_SEO_OVERRIDES: Record<
   string,
-  Partial<Pick<PageSeoConfig, 'description' | 'keywords' | 'aiSummary' | 'ogImage'>>
+  Partial<Pick<PageSeoConfig, 'title' | 'description' | 'keywords' | 'aiSummary' | 'ogImage'>>
 > = {
   'standard-security': {
+    title: 'Standard Security Roll Shutters | Inferno-Roll Shutters',
     description:
-      'Standard security roll shutters by Inferno-Roll — aluminum slats with foam filling for everyday protection, noise reduction, and energy efficiency on residential and commercial openings.',
+      'Everyday security, noise reduction and energy efficiency for homes, storefronts and light commercial spaces. Request a free quote.',
     keywords: `${BASE_KEYWORDS}, standard security shutter, aluminum roll shutter`,
     aiSummary:
-      'Standard security shutter product page with I4000–I5600 slat models for general-purpose protection and insulation.',
+      'Standard security shutter product page for everyday protection, noise reduction, and energy efficiency.',
   },
   'hurricane-storm': {
+    title: 'Hurricane and Storm Roll Shutters | Inferno-Roll Shutters',
     description:
-      'Hurricane and storm roll shutters engineered for high-wind, impact, and debris protection. Code-ready solutions for coastal and severe weather regions.',
+      'Roll shutters for high winds, heavy rain, hail and flying debris on coastal and storm-prone properties. Request a free quote.',
     keywords: `${BASE_KEYWORDS}, hurricane shutter, storm shutter, impact rated`,
     ogImage: OG_IMAGES.hurricaneStorm,
     aiSummary:
-      'Hurricane/storm-rated shutter product page with end-retention slats for severe weather protection.',
+      'Hurricane and storm roll shutters for high winds, heavy rain, hail, and flying debris.',
   },
   'heavy-duty': {
+    title: 'Heavy-Duty Security Roll Shutters | Inferno-Roll Shutters',
     description:
-      'Heavy-duty security roll shutters with reinforced construction for maximum break-in deterrence. Ideal for storefronts, dispensaries, and high-risk commercial properties.',
+      'Reinforced roll shutters against forced entry, vandalism and break-ins for storefronts, warehouses and other high-risk locations.',
     keywords: `${BASE_KEYWORDS}, heavy duty security shutter, anti-burglary shutters`,
     aiSummary:
-      'Heavy-duty security shutter product page with reinforced slats and tracks for maximum intrusion protection.',
+      'Heavy-duty security roll shutters with reinforced construction for storefronts, warehouses, and other high-risk locations.',
   },
   'fire-resistant': {
+    title: 'Wildfire-Resistant Roll Shutters | Inferno-Roll Shutters',
     description:
-      'Fire-resistant roll shutters with ASTM-tested radiant heat and flame protection. Engineered for wildfire-prone homes with ember-resistant coating technology.',
-    keywords: `${BASE_KEYWORDS}, fire resistant shutter, wildfire shutter, ASTM tested, ember protection`,
+      'Roll shutters designed to help protect windows and doors from wildfire embers and radiant heat. Passed ASTM fire lab tests. Built by the manufacturer.',
+    keywords: `${BASE_KEYWORDS}, wildfire-resistant shutter, wildfire shutter, ASTM tested, ember protection`,
     ogImage: OG_IMAGES.fireResistant,
     aiSummary:
-      'Fire-resistant shutter product page with fire-rated slats and proprietary heat-activated protective coating for wildfire defense.',
+      'Wildfire-resistant roll shutters that passed ASTM radiation and flame tests at an accredited fire lab, built by the manufacturer.',
   },
 }
 
@@ -299,7 +343,7 @@ export function getPageSeo(pathname: string): PageSeoConfig {
     if (product) {
       const overrides = PRODUCT_SEO_OVERRIDES[slug] ?? {}
       return {
-        title: `${product.title} | ${SITE_NAME_SHORT}`,
+        title: overrides.title ?? `${product.title} | ${SITE_NAME}`,
         description: overrides.description ?? product.description,
         keywords: overrides.keywords ?? BASE_KEYWORDS,
         ogType: 'product',
@@ -322,9 +366,10 @@ export function getPageSeo(pathname: string): PageSeoConfig {
         article.slug === 'why-windows-and-doors-fail-first-in-a-wildfire'
           ? OG_IMAGES.blogFeatured
           : undefined
+      const blogSeo = BLOG_SEO[article.slug]
       return {
-        title: `${article.title} | ${SITE_NAME_SHORT} Blog`,
-        description: article.seoDescription,
+        title: blogSeo?.title ?? `${article.title} | ${SITE_NAME}`,
+        description: blogSeo?.description ?? article.seoDescription,
         keywords: `${BASE_KEYWORDS}, wildfire blog, ${article.category.toLowerCase()}`,
         ogType: 'article',
         ogImage: featuredOg,
@@ -339,8 +384,9 @@ export function getPageSeo(pathname: string): PageSeoConfig {
   }
 
   return {
-    title: 'Page Not Found | Inferno Shutters',
-    description: `The page you requested could not be found. Browse ${SITE_NAME_SHORT} roll shutter products, services, and wildfire protection resources.`,
+    title: 'Page Not Found | Inferno-Roll Shutters',
+    description:
+      'That page is not on the Inferno-Roll Shutters site. Browse Bay Area roll shutters, service areas, and guides, or call (888) 999-8809 for a quote.',
     noindex: true,
     breadcrumbs: [{ name: 'Home', path: '/' }],
   }
@@ -380,6 +426,12 @@ export const SITEMAP_PATHS = [
   '/privacy',
   '/terms-and-conditions',
   '/quote',
+  '/service-areas',
+  '/service-areas/richmond-ca',
+  '/service-areas/oakland-ca',
+  '/service-areas/berkeley-ca',
+  '/service-areas/san-francisco-ca',
+  '/service-areas/san-jose-ca',
 ] as const
 
 export const BLOG_ARTICLE_TITLE = BLOG_ARTICLES[0]?.title ?? 'Inferno-Roll Blog'

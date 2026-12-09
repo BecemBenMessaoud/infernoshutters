@@ -52,7 +52,7 @@ export function ResourcesPage() {
           <GuideArticle
             hideHeader
             title="Seasonal Maintenance Guide for your shutters:"
-            intro="Regular maintenance keeps your Inferno fire-resistant roll shutters operating smoothly, extends their life, and helps preserve the proprietary intumescent coating that activates in high heat. Follow these simple steps:"
+            intro="Regular maintenance keeps your Inferno wildfire-resistant roll shutters operating smoothly, extends their life, and helps preserve the proprietary intumescent coating that activates in high heat. Follow these simple steps:"
             footer="Proper care ensures your Inferno shutters remain ready to protect against embers, flames, and wind - and helps maintain your warranty. For location-specific advice (especially coastal or high-wildfire zones), contact your Inferno dealer or our support team."
           >
             <GuideSection title="Recommended Schedule" tone="orange">
@@ -75,7 +75,7 @@ export function ResourcesPage() {
                   'Pay special attention to the ends of the slats and inside the tracks to remove sand, salt, debris, pollen, or insects.',
                   'Rinse completely with clean water while raising and lowering the shutter in small increments to flush hidden areas.',
                   'Allow the shutters to dry fully in the open position before closing.',
-                  'Important: Use only mild detergents. Avoid abrasive pads, harsh chemicals, or solvents that could damage the fire-resistant coating.',
+                  'Important: Use only mild detergents. Avoid abrasive pads, harsh chemicals, or solvents that could damage the wildfire-resistant coating.',
                 ]}
               />
             </GuideSection>
@@ -135,7 +135,7 @@ export function ResourcesPage() {
           <GuideArticle
             hideHeader
             title="Wildfire Preparedness: How to Protect Your Home"
-            intro={'Wildfires are unpredictable, but your home doesn\'t have to be. A comprehensive wildfire preparedness plan combines defensible space (clearing vegetation around your home) with home hardening (making the structure itself more ignition-resistant).\n\nNo single measure guarantees survival, but addressing these two areas together dramatically improves your home\'s chances. Inferno fire-resistant roll shutters are a critical part of hardening the most vulnerable openings - windows and doors - while the rest of your property and building envelope must also be protected.'}
+            intro={'Wildfires are unpredictable, but your home doesn\'t have to be. A comprehensive wildfire preparedness plan combines defensible space (clearing vegetation around your home) with home hardening (making the structure itself more ignition-resistant).\n\nNo single measure guarantees survival, but addressing these two areas together dramatically improves your home\'s chances. Inferno wildfire-resistant roll shutters are a critical part of hardening the most vulnerable openings - windows and doors - while the rest of your property and building envelope must also be protected.'}
             footer={'Protect what matters most. Inferno roll shutters give you peace of mind - but true wildfire resilience comes from a complete plan.\n\nReady to harden your home? Contact Inferno today for a personalized wildfire protection assessment and quote.'}
             footerVariant="navy"
           >
@@ -198,7 +198,7 @@ export function ResourcesPage() {
                   Eave & Soffit Vents Install ember-resistant vents (listed by the California State Fire Marshal or tested to ASTM standards) or cover openings with 1/8-inch corrosion-resistant metal mesh.
                 </GuideParagraph>
                 <GuideParagraph>
-                  Windows, Doors & Other Openings This is where Inferno fire-resistant roll shutters make the biggest difference.
+                  Windows, Doors & Other Openings This is where Inferno wildfire-resistant roll shutters make the biggest difference.
                 </GuideParagraph>
                 <GuideList
                   items={[
@@ -231,7 +231,7 @@ export function ResourcesPage() {
                 items={[
                   'Assess your property - start with Zone 0 and the four critical building areas.',
                   'Schedule a free evaluation with Inferno\'s wildfire protection experts.',
-                  'Get a custom quote for Inferno fire-resistant roll shutters tailored to your home\'s windows and doors.',
+                  'Get a custom quote for Inferno wildfire-resistant roll shutters tailored to your home\'s windows and doors.',
                 ]}
               />
             </GuideSection>

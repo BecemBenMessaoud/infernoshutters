@@ -29,6 +29,12 @@ export function ServicesPage() {
             >
               View shutter systems
             </Link>
+            <Link
+              to="/service-areas"
+              className="inline-flex rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:border-white"
+            >
+              Service areas
+            </Link>
           </div>
         </div>
       </section>

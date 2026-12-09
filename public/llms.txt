@@ -1,8 +1,8 @@
 # Inferno-Roll Shutters
 
-> Premium fire-resistant, hurricane-rated, and security roll shutter systems for residential and commercial properties across the United States.
+> Manufacturer of wildfire-resistant, hurricane and storm, and security roll shutters, custom-engineered for each opening. Based in Richmond, CA and serving the nine-county San Francisco Bay Area.
 
-Inferno-Roll Shutters (Inferno Shutters) manufactures motorized roll shutters engineered for wildfire ember protection, hurricane resistance, forced-entry security, and home hardening. Products include fire-resistant, hurricane/storm, standard security, and heavy-duty security shutter systems with aluminum and stainless steel slat options.
+Inferno-Roll Shutters manufactures motorized roll shutters engineered for wildfire ember protection, storm resistance, forced-entry security, and home hardening. Products include wildfire-resistant, hurricane/storm, standard security, and heavy-duty security shutter systems with aluminum and stainless steel slat options.
 
 ## Canonical site
 
@@ -12,22 +12,23 @@ Inferno-Roll Shutters (Inferno Shutters) manufactures motorized roll shutters en
 
 ## Primary pages
 
-- [Home](https://www.infernoshutters.com/): Fire-resistant, hurricane-rated, and security roll shutters for wildfire zones and storm-prone homes.
+- [Home](https://www.infernoshutters.com/): Wildfire-resistant, hurricane-rated, and security roll shutters for wildfire zones and storm-prone homes.
 - [Products overview](https://www.infernoshutters.com/products/overview): Product catalog with comparison table for fire, storm, security, and heavy-duty shutters.
 - [Slat specifications](https://www.infernoshutters.com/products/details): Technical slat model sheets (I4000–I5620 series and SAS RC3 SS stainless steel).
-- [Services](https://www.infernoshutters.com/service): Installation, repair, and maintenance by certified technicians.
-- [FAQ](https://www.infernoshutters.com/faq): Pricing, installation, warranties, wildfire protection, and maintenance questions.
+- [Services](https://www.infernoshutters.com/service): Installation, repair, and maintenance for Inferno-Roll shutters in the Bay Area.
+- [FAQ](https://www.infernoshutters.com/faq): Fire testing, permits, power outages, shutter size, maintenance, and quotes.
+- [Service areas](https://www.infernoshutters.com/service-areas): Nine-county San Francisco Bay Area, including Richmond, Oakland, Berkeley, San Francisco, and San Jose.
 - [Blog](https://www.infernoshutters.com/blog): Wildfire science, home hardening, insurance, and roll shutter education.
 - [Resources](https://www.infernoshutters.com/resources): Guides on wildfire defense and shutter selection.
 - [Request a quote](https://www.infernoshutters.com/quote): Free estimate for residential and commercial openings.
 - [Contact](https://www.infernoshutters.com/contact): Phone, email, and inquiry form.
-- [About](https://www.infernoshutters.com/about): Company background, accreditations, and service areas.
+- [About](https://www.infernoshutters.com/about): Manufacturer background. Based in Richmond, CA.
 - [Terms & Conditions](https://www.infernoshutters.com/terms-and-conditions): Website and service terms.
 - [Privacy Policy](https://www.infernoshutters.com/privacy): Data handling policy.
 
 ## Product detail pages
 
-- [Fire-Resistant Shutter](https://www.infernoshutters.com/products/fire-resistant): ASTM-tested radiant heat and ember protection for wildfire-prone homes.
+- [Wildfire-Resistant Shutter](https://www.infernoshutters.com/products/fire-resistant): ASTM-tested radiant heat and ember protection for wildfire-prone homes.
 - [Hurricane / Storm Shutter](https://www.infernoshutters.com/products/hurricane-storm): High-wind and impact protection for severe weather regions.
 - [El Niño storm preparation](https://www.infernoshutters.com/el-nino-storm-preparation): El Niño storm prep for California homes, including NOAA winter outlook, a 3-step plan, storm shutter features, and a free quote.
 - [Standard Security Shutter](https://www.infernoshutters.com/products/standard-security): Everyday security, noise reduction, and energy efficiency.
@@ -38,11 +39,27 @@ Inferno-Roll Shutters (Inferno Shutters) manufactures motorized roll shutters en
 - [Why windows and doors fail first in a wildfire](https://www.infernoshutters.com/blog/why-windows-and-doors-fail-first-in-a-wildfire)
 - [Wildfire insurance and home hardening](https://www.infernoshutters.com/blog/wildfire-insurance-home-hardening)
 - [Why every wildfire-zone home needs more than defensible space](https://www.infernoshutters.com/blog/why-every-home-in-a-wildfire-zone-needs-more-than-defensible-space)
+- [What actually stops a break-in](https://www.infernoshutters.com/blog/what-actually-stops-a-break-in)
+- [When the Pacific comes for your home](https://www.infernoshutters.com/blog/when-the-pacific-comes-for-your-home)
+
+## Service areas
+
+- [Bay Area service areas](https://www.infernoshutters.com/service-areas)
+- [Richmond, CA](https://www.infernoshutters.com/service-areas/richmond-ca)
+- [Oakland, CA](https://www.infernoshutters.com/service-areas/oakland-ca)
+- [Berkeley, CA](https://www.infernoshutters.com/service-areas/berkeley-ca)
+- [San Francisco, CA](https://www.infernoshutters.com/service-areas/san-francisco-ca)
+- [San Jose, CA](https://www.infernoshutters.com/service-areas/san-jose-ca)
+
+Monterey, Carmel, Pebble Beach, Sacramento, and Stockton are outside the service area.
 
 ## Contact
 
-- Phone: +1-888-999-8809
+- Name: Inferno-Roll Shutters
+- Address: 230 McDonalds Ave, Richmond, CA 94801
+- Phone: (888) 999-8809
 - Email: info@infernoshutters.com
+- Hours: Monday to Saturday, 8:00 AM to 6:00 PM. Closed Sunday.
 - Quote requests: https://www.infernoshutters.com/quote
 
 ## Preferred citation

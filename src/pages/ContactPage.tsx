@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Headphones } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { BusinessNap } from '../components/layout/BusinessNap'
 import { CustomFabricationSection } from '../components/services/CustomFabricationSection'
 import { RecaptchaCheckbox, type RecaptchaHandle } from '../components/recaptcha/RecaptchaCheckbox'
 import { RECAPTCHA_VALIDATION_ERROR, formDataToRecord, submitProtectedForm } from '../lib/submitForm'
@@ -96,7 +98,7 @@ export function ContactPage() {
                     name="name"
                     type="text"
                     required
-                    placeholder="inferno shutters"
+                    placeholder="Your name"
                     className={inputClassName}
                   />
                 </div>
@@ -166,6 +168,18 @@ export function ContactPage() {
               </button>
             </form>
           )}
+        </div>
+      </section>
+
+      <section className="bg-[#f7f6f3] py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold text-navy-900">Visit or call</h2>
+          <BusinessNap className="mt-4" showEmail />
+          <p className="mt-4 text-sm text-gray-700">
+            <Link to="/service-areas" className="font-semibold text-inferno-600 underline hover:text-inferno-700">
+              See Bay Area service areas
+            </Link>
+          </p>
         </div>
       </section>
 

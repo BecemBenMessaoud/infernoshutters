@@ -17,7 +17,7 @@ export function ProductsDetailsPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <Link to="/products/fire-resistant" className="text-inferno-400 hover:text-inferno-300">
-              Fire-resistant shutters
+              Wildfire-resistant shutters
             </Link>
             <Link to="/products/hurricane-storm" className="text-inferno-400 hover:text-inferno-300">
               Hurricane and storm shutters
@@ -27,6 +27,9 @@ export function ProductsDetailsPage() {
             </Link>
             <Link to="/products/heavy-duty" className="text-inferno-400 hover:text-inferno-300">
               Heavy-duty security shutters
+            </Link>
+            <Link to="/service-areas" className="text-white underline hover:text-inferno-300">
+              Service areas
             </Link>
             <Link to="/quote" className="text-white underline hover:text-inferno-300">
               Request a quote

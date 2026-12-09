@@ -295,11 +295,22 @@ async function main() {
       console.log('Prerender complete.')
       writeFileSync(join(dist, '.prerender-complete'), new Date().toISOString(), 'utf8')
     } finally {
-      await browser.close()
+      // browser.close() blocks the event loop on serverless Chromium, so kill the process.
+      const pid = browser.process()?.pid
+      if (pid) {
+        try {
+          process.kill(pid, 'SIGKILL')
+        } catch {
+          // The browser may already be gone.
+        }
+      }
     }
   } finally {
     stopPreview(preview)
   }
+
+  // Puppeteer's browser connection can keep the event loop alive after the HTML is written.
+  process.exit(0)
 }
 
 function stopPreview(proc) {

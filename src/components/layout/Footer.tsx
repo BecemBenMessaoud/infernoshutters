@@ -16,14 +16,13 @@ import {
 
   FOOTER_LINKS_TERTIARY,
 
-  PHONE,
-
   POWERED_BY,
 
   SOCIAL_LINKS,
 
 } from '../../data/site'
 
+import { BusinessNap } from './BusinessNap'
 import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '../ui/SocialIcons'
 
 
@@ -201,19 +200,7 @@ export function Footer({ withOverlapSpacing = false }: FooterProps) {
 
             <p className="mt-2 text-sm text-gray-600">Powered by {POWERED_BY}</p>
 
-            <p className="mt-6 text-sm font-semibold text-navy-900">Phone Number:</p>
-
-            <a
-
-              href={`tel:${PHONE.replace(/\D/g, '')}`}
-
-              className="mt-1 inline-block text-sm text-gray-700 underline transition hover:text-inferno-500"
-
-            >
-
-              {PHONE}
-
-            </a>
+            <BusinessNap className="mt-6" />
 
           </div>
 

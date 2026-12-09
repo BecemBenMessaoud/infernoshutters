@@ -5,7 +5,7 @@ import { NotFoundHero } from '../components/layout/NotFoundHero'
 const QUICK_LINKS = [
   {
     label: 'Products',
-    description: 'Fire-resistant, hurricane, and security roll shutters',
+    description: 'Wildfire-resistant, hurricane, and security roll shutters',
     href: '/products/overview',
     icon: Package,
   },

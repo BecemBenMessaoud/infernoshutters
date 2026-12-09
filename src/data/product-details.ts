@@ -166,16 +166,16 @@ export const PRODUCT_DETAIL_CONTENT: Record<string, ProductDetailContent> = {
     models: heavyDutyModels,
   },
   'fire-resistant': {
-    heroTitle: 'Fire-Resistant Shutter',
+    heroTitle: 'Wildfire-Resistant Shutter',
     features: [
       { icon: 'flame', title: 'Fire Protection', description: 'Proven ember and heat resistance.' },
       { icon: 'wildfire', title: 'Wildfire Defense', description: 'Helps protect vulnerable openings.' },
       { icon: 'security', title: 'Advanced Security', description: 'Reinforced against intruders.' },
       { icon: 'shield', title: 'Durable & Reliable', description: 'Built for long-term performance.' },
     ],
-    bannerLabel: 'Fire-Resistant Shutter',
+    bannerLabel: 'Wildfire-Resistant Shutter',
     description:
-      'Fire-resistant shutters are designed to help protect your property against wildfire exposure, radiant heat, flames, and ember intrusion. They support home hardening strategies in wildfire-prone communities while providing security and peace of mind.',
+      'Wildfire-resistant shutters are designed to help protect your property against wildfire exposure, radiant heat, flames, and ember intrusion. They support home hardening strategies in wildfire-prone communities while providing security and peace of mind.',
     models: fireResistantModels,
   },
 }

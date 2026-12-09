@@ -93,15 +93,23 @@ export function AboutPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-white sm:text-3xl lg:text-4xl">Service Areas</h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
-            Inferno shutters is expanding. Discover opportunities in fire and security home
+            Inferno-Roll Shutters is expanding. Discover opportunities in wildfire and security home
             protection.
           </p>
-          <Link
-            to="/quote"
-            className="mt-8 inline-block rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
-          >
-            Request a Quote
-          </Link>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              to="/service-areas"
+              className="inline-block rounded-lg border border-white/40 px-8 py-3 text-sm font-bold text-white transition hover:border-white"
+            >
+              Service areas
+            </Link>
+            <Link
+              to="/quote"
+              className="inline-block rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
+            >
+              Request a Quote
+            </Link>
+          </div>
         </div>
       </section>
     </main>

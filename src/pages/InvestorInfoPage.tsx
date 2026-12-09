@@ -15,7 +15,7 @@ export function InvestorInfoPage() {
               Investor Highlights
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
-              Explore growth opportunities with Inferno Roll Shutters and learn why investors are
+              Explore growth opportunities with Inferno-Roll Shutters and learn why investors are
               partnering with us to scale fire-resilient home protection nationwide.
             </p>
           </div>

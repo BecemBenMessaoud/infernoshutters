@@ -9,7 +9,8 @@ import {
   Tag,
   Wrench,
 } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { BUSINESS_ADDRESS } from '../../data/site'
 import { RecaptchaCheckbox, type RecaptchaHandle } from '../recaptcha/RecaptchaCheckbox'
 import {
   RECAPTCHA_VALIDATION_ERROR,
@@ -144,16 +145,17 @@ export function Reservation() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-inferno-500" />
               <div className="text-sm leading-relaxed text-navy-900">
                 <p>
-                  <span className="font-bold text-inferno-500">locations:</span>
+                  <span className="font-bold text-inferno-500">Address</span>
                 </p>
-                <p>230 MCDONALDS AVE</p>
-                <p>RICHMOND, CA 94801</p>
-                <p className="mt-2">Pebble Beach, CA 93953</p>
+                <p>{BUSINESS_ADDRESS.streetAddress}</p>
+                <p>
+                  {BUSINESS_ADDRESS.addressLocality}, {BUSINESS_ADDRESS.addressRegion}{' '}
+                  {BUSINESS_ADDRESS.postalCode}
+                </p>
                 <p className="mt-2">
-                  <span className="font-bold text-inferno-500">
-                    Corporate mailing office:
-                  </span>{' '}
-                  The Nevada address
+                  <Link to="/service-areas" className="font-semibold text-inferno-500 underline">
+                    Service areas
+                  </Link>
                 </p>
               </div>
             </div>

@@ -152,8 +152,7 @@ if (!hasApexRedirect) {
 // 7. Verify structured data file exports key schemas
 const structuredData = read(join(srcDir, 'components', 'seo', 'structuredData.ts'))
 const requiredSchemas = [
-  'Organization',
-  'LocalBusiness',
+  'HomeAndConstructionBusiness',
   'WebSite',
   'WebPage',
   'BreadcrumbList',
@@ -168,6 +167,11 @@ for (const schema of requiredSchemas) {
 }
 if (structuredData.includes('SearchAction')) {
   errors.push('structuredData.ts should not include SearchAction (no site search implemented)')
+}
+for (const forbidden of ['Ocean Pines', '93953', '36.5665', '988-7178', '8889887178', 'The Nevada address']) {
+  if (structuredData.includes(forbidden) || seoTs.includes(forbidden)) {
+    errors.push(`SEO source still contains "${forbidden}"`)
+  }
 }
 if (!structuredData.includes('slatSeriesListSchema')) {
   errors.push('structuredData.ts missing slatSeriesListSchema for /products/details')
@@ -216,6 +220,7 @@ const prerenderComplete = existsSync(join(distDir, '.prerender-complete'))
 if (existsSync(distDir) && prerenderComplete) {
   const sampleRoutes = ['/', '/faq', '/products/fire-resistant', '/blog', '/terms-and-conditions']
   const titles = new Set()
+  const descriptions = new Set()
 
   for (const route of sampleRoutes) {
     const file = routeToDistFile(route)
@@ -257,16 +262,31 @@ if (existsSync(distDir) && prerenderComplete) {
       )
     }
 
-    const titleMatch = html.match(/<title>([^<]+)<\/title>/)
-    if (!titleMatch) {
-      errors.push(`Prerendered ${route} missing <title>`)
+    const titleMatches = [...html.matchAll(/<title>([^<]+)<\/title>/g)]
+    if (titleMatches.length !== 1) {
+      errors.push(`Prerendered ${route} has ${titleMatches.length} <title> tags (expected 1)`)
     } else {
-      titles.add(titleMatch[1])
+      titles.add(titleMatches[0][1])
+    }
+
+    const descriptionMatches = [
+      ...html.matchAll(/<meta[^>]+name=["']description["'][^>]*>/gi),
+    ]
+    if (descriptionMatches.length !== 1) {
+      errors.push(
+        `Prerendered ${route} has ${descriptionMatches.length} meta descriptions (expected 1)`,
+      )
+    } else {
+      const content = descriptionMatches[0][0].match(/content=["']([^"']+)["']/i)?.[1]
+      if (content) descriptions.add(content)
     }
   }
 
   if (titles.size < sampleRoutes.length) {
     errors.push('Prerendered pages share identical titles — route-specific SEO may be broken')
+  }
+  if (descriptions.size < sampleRoutes.length) {
+    errors.push('Prerendered pages share identical meta descriptions — route-specific SEO may be broken')
   }
 
   const prerenderedCount = PRERENDER_ROUTES.filter((route) =>
@@ -289,7 +309,7 @@ if (existsSync(distDir) && prerenderComplete) {
     if (!html.includes('noindex')) {
       errors.push('dist/404.html must include noindex robots directive')
     }
-    if (!html.includes('<title>Page Not Found | Inferno Shutters</title>')) {
+    if (!html.includes('<title>Page Not Found | Inferno-Roll Shutters</title>')) {
       warnings.push('dist/404.html may be missing the expected page title')
     }
   }

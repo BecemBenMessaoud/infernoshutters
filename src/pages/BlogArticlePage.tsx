@@ -4,10 +4,10 @@ import { ChevronDown, Newspaper } from 'lucide-react'
 import { getBlogArticle, type BlogRelatedLink } from '../data/blog'
 import { BlogContentBlocks } from '../components/blog/BlogContentBlocks'
 import { HeroAccentBar } from '../components/ui/HeroAccentBar'
-import { PHONE } from '../data/site'
+import { PHONE, PHONE_HREF } from '../data/site'
 
 const DEFAULT_RELATED_LINKS: BlogRelatedLink[] = [
-  { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+  { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
   { name: 'Frequently Asked Questions', path: '/faq' },
   { name: 'Wildfire Protection Guides', path: '/resources' },
   { name: 'Request a Free Quote', path: '/quote' },
@@ -179,7 +179,7 @@ export function BlogArticlePage() {
                       Request a Free Estimate
                     </Link>
                     <a
-                      href={`tel:${PHONE.replace(/\D/g, '')}`}
+                      href={PHONE_HREF}
                       className="font-bold text-inferno-400"
                     >
                       {PHONE}

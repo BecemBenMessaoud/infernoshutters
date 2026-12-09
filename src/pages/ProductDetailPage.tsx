@@ -20,6 +20,28 @@ import { PRODUCT_DETAIL_CONTENT } from '../data/product-details'
 import type { ProductFeatureIconId } from '../data/product-details'
 import { PRODUCT_IMAGES, PRODUCT_OVERVIEW_CARDS, type ProductDetailSlug } from '../data/products'
 
+const PRODUCT_SERVICE_AREAS: Record<ProductDetailSlug, { href: string; label: string }[]> = {
+  'fire-resistant': [
+    { href: '/service-areas/berkeley-ca', label: 'Berkeley' },
+    { href: '/service-areas/oakland-ca', label: 'Oakland' },
+    { href: '/service-areas/richmond-ca', label: 'Richmond' },
+    { href: '/service-areas/san-jose-ca', label: 'San Jose' },
+  ],
+  'hurricane-storm': [
+    { href: '/service-areas/richmond-ca', label: 'Richmond' },
+    { href: '/service-areas/san-francisco-ca', label: 'San Francisco' },
+  ],
+  'heavy-duty': [
+    { href: '/service-areas/san-francisco-ca', label: 'San Francisco' },
+    { href: '/service-areas/oakland-ca', label: 'Oakland' },
+  ],
+  'standard-security': [
+    { href: '/service-areas/san-francisco-ca', label: 'San Francisco' },
+    { href: '/service-areas/san-jose-ca', label: 'San Jose' },
+    { href: '/service-areas/oakland-ca', label: 'Oakland' },
+  ],
+}
+
 const PRODUCT_ARTICLES: Record<ProductDetailSlug, { href: string; label: string }[]> = {
   'fire-resistant': [
     {
@@ -184,6 +206,21 @@ export function ProductDetailPage() {
             ))}
           </ul>
           <div className="mt-6 flex flex-col items-center gap-3">
+            <p className="text-sm font-semibold text-white">Bay Area service areas</p>
+            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              {PRODUCT_SERVICE_AREAS[slug].map((area) => (
+                <li key={area.href}>
+                  <Link to={area.href} className="text-sm font-semibold text-inferno-400 underline hover:text-inferno-300">
+                    {area.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/service-areas" className="text-sm font-semibold text-white underline hover:text-inferno-300">
+                  All service areas
+                </Link>
+              </li>
+            </ul>
             <Link
               to="/quote"
               className="inline-block rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"

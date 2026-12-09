@@ -45,6 +45,12 @@ const ResourcesPage = lazy(() =>
   import('./pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage })),
 )
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })))
+const ServiceAreasPage = lazy(() =>
+  import('./pages/ServiceAreaPage').then((m) => ({ default: m.ServiceAreasPage })),
+)
+const CityServiceAreaPage = lazy(() =>
+  import('./pages/ServiceAreaPage').then((m) => ({ default: m.CityServiceAreaPage })),
+)
 const TermsConditionsPage = lazy(() =>
   import('./pages/TermsConditionsPage').then((m) => ({ default: m.TermsConditionsPage })),
 )
@@ -79,6 +85,8 @@ function App() {
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/investor-info" element={<InvestorInfoPage />} />
             <Route path="/service" element={<ServicesPage />} />
+            <Route path="/service-areas" element={<ServiceAreasPage />} />
+            <Route path="/service-areas/:citySlug" element={<CityServiceAreaPage />} />
             <Route path="/products/overview" element={<ProductsOverviewPage />} />
             <Route path="/products/details" element={<ProductsDetailsPage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />

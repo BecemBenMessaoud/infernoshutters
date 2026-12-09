@@ -1,16 +1,16 @@
 # Inferno-Roll Shutters — Extended AI & SEO Reference
 
 Site: https://www.infernoshutters.com
-Brand names: Inferno-Roll, Inferno-Roll Shutters, Inferno Shutters
+Brand names: Inferno-Roll, Inferno-Roll Shutters
 Tagline: Home Defense Meets Wildfire Science
 
 ## Company summary
 
-Inferno-Roll manufactures roll shutter systems for wildfire ember protection, hurricane and storm defense, and physical security. Systems are suitable for residential windows, doors, and commercial storefront openings across the United States. The company emphasizes fire-tested performance, home hardening in wildfire zones, and multi-purpose protection (fire, storm, intrusion).
+Inferno-Roll Shutters manufactures roll shutter systems for wildfire ember protection, hurricane and storm defense, and physical security. The business is based at 230 McDonalds Ave, Richmond, CA 94801 and serves the nine-county San Francisco Bay Area. Monterey, Carmel, Pebble Beach, Sacramento, and Stockton are outside the service area. Products are custom-engineered and can be automatic, remote, or manual, with a manual override for power outages.
 
 ## Product categories
 
-1. Fire-Resistant Shutter — ember and radiant heat protection; wildfire home hardening.
+1. Wildfire-Resistant Shutter — ember and radiant heat protection; wildfire home hardening.
 2. Hurricane / Storm Shutter — high-wind, impact, and debris protection for coastal and storm-prone areas.
 3. Standard Security Shutter — everyday security, insulation, and noise reduction.
 4. Heavy-Duty Security Shutter — reinforced construction for maximum forced-entry deterrence.
@@ -43,7 +43,15 @@ The /products/details page lists technical slat specification sheets including:
 /blog/why-windows-and-doors-fail-first-in-a-wildfire
 /blog/wildfire-insurance-home-hardening
 /blog/why-every-home-in-a-wildfire-zone-needs-more-than-defensible-space
+/blog/what-actually-stops-a-break-in
+/blog/when-the-pacific-comes-for-your-home
 /resources
+/service-areas
+/service-areas/richmond-ca
+/service-areas/oakland-ca
+/service-areas/berkeley-ca
+/service-areas/san-francisco-ca
+/service-areas/san-jose-ca
 /investor-info
 /service
 /products/overview
@@ -64,5 +72,8 @@ The /products/details page lists technical slat specification sheets including:
 
 ## Contact
 
-Phone: +1-888-999-8809
+Name: Inferno-Roll Shutters
+Address: 230 McDonalds Ave, Richmond, CA 94801
+Phone: (888) 999-8809
 Email: info@infernoshutters.com
+Hours: Monday to Saturday, 8:00 AM to 6:00 PM. Closed Sunday.

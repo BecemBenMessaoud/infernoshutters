@@ -6,7 +6,7 @@ import { BlogSectionLabel } from '../components/blog/BlogSectionLabel'
 import { FireTestProofSection } from '../components/blog/FireTestProofSection'
 import { FeaturedArticleArt } from '../components/blog/FeaturedArticleArt'
 import { HeroAccentBar } from '../components/ui/HeroAccentBar'
-import { PHONE } from '../data/site'
+import { PHONE, PHONE_HREF } from '../data/site'
 
 export function BlogIndexPage() {
   const featured = getFeaturedBlogArticle()
@@ -67,7 +67,7 @@ export function BlogIndexPage() {
 
           <div className="mb-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <Link to="/products/fire-resistant" className="text-inferno-600 hover:text-inferno-700">
-              Fire-resistant shutters
+              Wildfire-resistant shutters
             </Link>
             <Link to="/products/hurricane-storm" className="text-inferno-600 hover:text-inferno-700">
               Hurricane and storm shutters
@@ -134,7 +134,7 @@ export function BlogIndexPage() {
               >
                 Request a Free Estimate
               </Link>
-              <a href={`tel:${PHONE.replace(/\D/g, '')}`} className="text-lg font-bold text-white">
+              <a href={PHONE_HREF} className="text-lg font-bold text-white">
                 {PHONE}
               </a>
             </div>

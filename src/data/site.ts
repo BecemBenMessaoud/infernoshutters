@@ -14,7 +14,7 @@ export const NAV_LINKS = [
 export const FOOTER_LINKS_PRIMARY = [
   { label: 'Products Overview', href: '/products/overview' },
   { label: 'Product Specifications', href: '/products/details' },
-  { label: 'Fire-Resistant Shutters', href: '/products/fire-resistant' },
+  { label: 'Wildfire-Resistant Shutters', href: '/products/fire-resistant' },
   { label: 'Hurricane & Storm Shutters', href: '/products/hurricane-storm' },
   { label: 'Standard Security Shutters', href: '/products/standard-security' },
   { label: 'Heavy-Duty Security Shutters', href: '/products/heavy-duty' },
@@ -33,22 +33,34 @@ export const FOOTER_LINKS_SECONDARY = [
 export const FOOTER_LINKS_TERTIARY = [
   { label: 'Contact', href: '/contact' },
   { label: 'Investor Info', href: '/investor-info' },
-  { label: 'Service Areas', href: '/about' },
+  { label: 'Service Areas', href: '/service-areas' },
 ] as const
 
 export const PHONE = '(888) 999-8809'
+export const PHONE_HREF = 'tel:+18889998809'
 export const EMAIL = 'info@infernoshutters.com'
 export const POWERED_BY = 'Sun & Security'
 
 export const BUSINESS_ADDRESS = {
-  streetAddress: '57 Ocean Pines Lane',
-  addressLocality: 'Pebble Beach',
+  streetAddress: '230 McDonalds Ave',
+  addressLocality: 'Richmond',
   addressRegion: 'CA',
-  postalCode: '93953',
+  postalCode: '94801',
   addressCountry: 'US',
 } as const
 
-export const LEGAL_ENTITY_NAME = 'Sun and Security LLC'
+export const BUSINESS_ADDRESS_LINE = '230 McDonalds Ave, Richmond, CA 94801'
+
+export const BUSINESS_HOURS = 'Monday to Saturday, 8:00 AM to 6:00 PM. Closed Sunday.'
+
+/**
+ * Census Bureau Public Address Ranges geocode for 230 Macdonald Ave, Richmond, CA 94801.
+ * The owner-confirmed street spelling on the site is "230 McDonalds Ave".
+ */
+export const BUSINESS_GEO = {
+  latitude: 37.93564,
+  longitude: -122.367336,
+} as const
 
 export const SOCIAL_LINKS = [
   {
@@ -56,15 +68,15 @@ export const SOCIAL_LINKS = [
     label: 'Facebook',
   },
   {
-    href: 'https://x.com/Infernoshutters?s=11',
+    href: 'https://x.com/Infernoshutters',
     label: 'X',
   },
   {
-    href: 'https://www.linkedin.com/company/infernorollshutters/?viewAsMember=true',
+    href: 'https://www.linkedin.com/company/infernorollshutters/',
     label: 'LinkedIn',
   },
   {
-    href: 'https://www.instagram.com/infernorollshutters/?hl=en',
+    href: 'https://www.instagram.com/infernorollshutters/',
     label: 'Instagram',
   },
 ] as const
@@ -88,7 +100,7 @@ export const CONTACT_FAQ_ITEMS = [
   {
     question: 'What sort of warranty do you offer?',
     answer:
-      'Inferno offers a strong, tiered warranty on our fire-resistant shutters:\n\nMotors: 5-year warranty\n\nFire-resistant products (shutters, components, etc.): 3-year warranty\n\nIn coastal areas, the warranty on the fire-resistant products may be reduced (sometimes to as little as 1 year) depending on exposure to salt spray, ocean mist, or direct wave splash. Heavy salt-air environments are very corrosive, so the warranty is adjusted accordingly to reflect the harsher conditions.\n\nWe also incorporate the manufacturer\'s warranty from our motor and component suppliers (such as FireFree), similar to how Rolla-Shield structures their coverage. Full warranty details, including any regional exceptions, are provided with your quote and in the final warranty documentation.\n\nWe recommend discussing your specific location with us so we can clearly outline the exact warranty terms that will apply to your installation.',
+      'Inferno offers a strong, tiered warranty on our wildfire-resistant shutters:\n\nMotors: 5-year warranty\n\nWildfire-resistant products (shutters, components, etc.): 3-year warranty\n\nIn coastal areas, the warranty on the wildfire-resistant products may be reduced (sometimes to as little as 1 year) depending on exposure to salt spray, ocean mist, or direct wave splash. Heavy salt-air environments are very corrosive, so the warranty is adjusted accordingly to reflect the harsher conditions.\n\nWe also incorporate the manufacturer\'s warranty from our motor and component suppliers (such as FireFree), similar to how Rolla-Shield structures their coverage. Full warranty details, including any regional exceptions, are provided with your quote and in the final warranty documentation.\n\nWe recommend discussing your specific location with us so we can clearly outline the exact warranty terms that will apply to your installation.',
   },
   {
     question: 'Do I need to maintain my shutters once they are installed?',
