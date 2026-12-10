@@ -40,7 +40,6 @@ export const EL_NINO_PROOF_POINTS = [
   '2x4 at 120 MPH debris impact rating',
   'Stainless steel coastal hardware',
   'Deploys in seconds, not hours',
-  'Financing available',
 ] as const
 
 export const EL_NINO_THREATS = [

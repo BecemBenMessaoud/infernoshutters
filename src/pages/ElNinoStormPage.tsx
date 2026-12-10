@@ -36,7 +36,7 @@ export function ElNinoStormPage() {
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,26,61,0.88)_0%,rgba(0,26,61,0.62)_46%,rgba(0,26,61,0.28)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,26,61,0.88)_0%,rgba(0,26,61,0.55)_55%,rgba(0,26,61,0.32)_100%)] lg:bg-[linear-gradient(90deg,rgba(0,26,61,0.9)_0%,rgba(0,26,61,0.74)_30%,rgba(0,26,61,0.1)_58%,rgba(0,26,61,0)_74%)]"
           aria-hidden
         />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
@@ -55,6 +55,16 @@ export function ElNinoStormPage() {
             NOAA forecasters expect a very strong El Niño this winter. Inferno-Roll storm shutters seal
             your windows and doors against wind-driven rain, flying debris and storm surge, and deploy
             at the push of a button.
+          </p>
+          <p className="mt-3 max-w-3xl text-xs leading-relaxed text-gray-300 sm:text-sm">
+            <a
+              href="https://www.noaa.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-white/40 underline-offset-2 transition hover:text-white"
+            >
+              NOAA: National Oceanic and Atmospheric Administration Home
+            </a>
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
@@ -76,11 +86,11 @@ export function ElNinoStormPage() {
           >
             No time for a visit? Send photos and window sizes for preliminary pricing →
           </Link>
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {EL_NINO_PROOF_POINTS.map((point) => (
               <li
                 key={point}
-                className="rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white"
+                className="rounded-full border border-inferno-400 bg-navy-900/45 px-4 py-2.5 text-center text-sm font-semibold text-white"
               >
                 {point}
               </li>

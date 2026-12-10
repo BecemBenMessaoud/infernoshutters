@@ -211,6 +211,16 @@ export function Footer({ withOverlapSpacing = false }: FooterProps) {
 
             </a>
 
+            <img
+              src="/images/RBA_Member_Badge.svg"
+              alt="Member of the Resilient Building Alliance"
+              width={420}
+              height={92}
+              loading="lazy"
+              decoding="async"
+              className="mt-6 block h-auto w-[200px] max-w-full"
+            />
+
           </div>
 
 
