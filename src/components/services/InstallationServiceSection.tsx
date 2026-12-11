@@ -13,14 +13,14 @@ export function InstallationServiceSection() {
           <div>
             <div className="flex items-center gap-2">
               <span className="h-px w-6 bg-inferno-500" aria-hidden />
-              <p className="text-sm font-medium text-inferno-400">Inferno Roll Shutter</p>
+              <p className="text-sm font-medium text-inferno-400">Inferno-Roll Shutters</p>
             </div>
 
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
               Installation Service
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
-              Our certified team ensures every Inferno Roll Shutter installation meets the highest
+              Our certified team ensures every Inferno-Roll shutter installation meets the highest
               standards of safety, precision, and structural integrity for maximum wildfire and
               security protection.
             </p>

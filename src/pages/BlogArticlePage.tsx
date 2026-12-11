@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ChevronDown, Newspaper } from 'lucide-react'
 import { getBlogArticle, type BlogRelatedLink } from '../data/blog'
+import { ArticleByline, ArticleFaq, KeyTakeaways } from '../components/blog/ArticleFacts'
 import { BlogContentBlocks } from '../components/blog/BlogContentBlocks'
 import { HeroAccentBar } from '../components/ui/HeroAccentBar'
-import { PHONE } from '../data/site'
+import { PHONE, PHONE_HREF } from '../data/site'
 
 const DEFAULT_RELATED_LINKS: BlogRelatedLink[] = [
-  { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+  { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
   { name: 'Frequently Asked Questions', path: '/faq' },
   { name: 'Wildfire Protection Guides', path: '/resources' },
   { name: 'Request a Free Quote', path: '/quote' },
@@ -25,6 +26,8 @@ export function BlogArticlePage() {
 
   const isProse = article.layout === 'prose'
   const relatedLinks = article.relatedLinks ?? DEFAULT_RELATED_LINKS
+  const keyTakeaways = article.keyTakeaways ?? []
+  const articleFaq = article.faq ?? []
 
   const toggleSection = (id: string) => {
     setOpenSections((current) => {
@@ -37,17 +40,6 @@ export function BlogArticlePage() {
       return next
     })
   }
-
-  const publishedLabel = isProse
-    ? new Date(article.publishedDate).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-      })
-    : new Date(article.publishedDate).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
 
   return (
     <main>
@@ -70,11 +62,12 @@ export function BlogArticlePage() {
                   •
                 </span>
                 {article.categoryDetail}
-                <span className="mx-2 text-gray-300" aria-hidden>
-                  •
-                </span>
-                Published {publishedLabel}
               </p>
+              <ArticleByline
+                publishedDate={article.publishedDate}
+                modifiedDate={article.modifiedDate}
+                tone="light"
+              />
             </div>
           </div>
         </section>
@@ -98,9 +91,12 @@ export function BlogArticlePage() {
               <span>{article.readTime}</span>
               <span className="h-1 w-1 rounded-full bg-inferno-500" aria-hidden />
               <span>{article.categoryDetail}</span>
-              <span className="h-1 w-1 rounded-full bg-inferno-500" aria-hidden />
-              <span>Published {publishedLabel}</span>
             </div>
+            <ArticleByline
+              publishedDate={article.publishedDate}
+              modifiedDate={article.modifiedDate}
+              tone="dark"
+            />
           </div>
           <HeroAccentBar />
         </section>
@@ -109,6 +105,11 @@ export function BlogArticlePage() {
       <section className={`bg-white ${isProse ? 'pb-12 lg:pb-16' : 'py-12 lg:py-16'}`}>
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <article className={isProse ? 'pt-8' : undefined}>
+            {keyTakeaways.length > 0 ? (
+              <div className="mb-10">
+                <KeyTakeaways items={keyTakeaways} />
+              </div>
+            ) : null}
             {isProse ? (
               <>
                 <BlogContentBlocks blocks={article.intro} variant="prose" />
@@ -179,7 +180,7 @@ export function BlogArticlePage() {
                       Request a Free Estimate
                     </Link>
                     <a
-                      href={`tel:${PHONE.replace(/\D/g, '')}`}
+                      href={PHONE_HREF}
                       className="font-bold text-inferno-400"
                     >
                       {PHONE}
@@ -188,6 +189,8 @@ export function BlogArticlePage() {
                 </aside>
               </>
             )}
+
+            <ArticleFaq items={articleFaq} />
 
             <aside className={`mt-8 ${isProse ? 'border-t border-gray-200 pt-8' : 'rounded-xl border border-gray-200 bg-gray-50 p-6'}`}>
               <h2 className="text-lg font-bold text-navy-900">Explore Related Resources</h2>

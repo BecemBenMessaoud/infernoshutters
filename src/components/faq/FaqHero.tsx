@@ -10,7 +10,7 @@ export function FaqHero() {
           <span>FAQ</span>
         </div>
         <h1 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-          Roll Shutter Questions Answered
+          Inferno-Roll Shutters FAQ
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
           Answers to common questions to help you understand our wildfire protection and security

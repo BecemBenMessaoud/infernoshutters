@@ -28,9 +28,9 @@ export const PRODUCT_OVERVIEW_CARDS = [
   },
   {
     id: 'fire-resistant',
-    title: 'Fire-Resistant Shutter',
+    title: 'Wildfire-Resistant Shutter',
     description:
-      'Engineered for fire resistance and ember protection, helping create a defensible perimeter while offering security and insulation benefits.',
+      'Engineered for wildfire resistance and ember protection, helping create a defensible perimeter while offering security and insulation benefits.',
     image: '/images/products/overview-fire-resistant.png',
     illustration: '/images/products/fire-resistant.png',
     detailHref: '/products/fire-resistant',
@@ -65,7 +65,7 @@ export const PRODUCT_COMPARISON_ROWS = [
       'Depending on the model and application, the shutter may need to meet specific hurricane, impact, or local code requirements',
   },
   {
-    shutterType: 'Fire-Resistant Shutter',
+    shutterType: 'Wildfire-Resistant Shutter',
     slatType: 'Fire-rated slat I4400, I4000, I4500, I5500, I5600',
     mainPurpose: 'Helps protect glass from breaking, fire exposure and radiant heat',
     bestFor: 'Wildfire-prone homes, commercial buildings, exterior openings',

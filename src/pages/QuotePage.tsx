@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { QuoteRequestForm } from '../components/quote/QuoteRequestForm'
 import { submitProtectedForm } from '../lib/submitForm'
@@ -39,14 +38,14 @@ export function QuotePage() {
       <section className="bg-[#3a3a3a] pb-10 pt-10 lg:pb-12 lg:pt-14">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
-            Request a Professional Quote.
+            Request a Quote from Inferno-Roll Shutters
           </h1>
           <p className="mt-3 text-base text-white/90 sm:text-lg">
             Secure Your Home Before the Next Threat.
           </p>
           <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-semibold">
             <Link to="/products/fire-resistant" className="text-white underline hover:text-inferno-400">
-              Fire-resistant shutters
+              Wildfire-resistant shutters
             </Link>
             <Link to="/products/hurricane-storm" className="text-white underline hover:text-inferno-400">
               Hurricane and storm shutters
@@ -56,14 +55,6 @@ export function QuotePage() {
             </Link>
           </p>
 
-          <div className="mx-auto mt-8 flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full bg-navy-900 px-4 py-2.5 sm:gap-3 sm:px-6">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-inferno-500">
-              <Check className="h-4 w-4 text-white" strokeWidth={3} />
-            </span>
-            <span className="text-center text-xs font-medium text-white sm:text-left sm:text-sm">
-              Licensed &bull; bonded &bull; Insured &bull; Warranty Backed
-            </span>
-          </div>
         </div>
       </section>
 

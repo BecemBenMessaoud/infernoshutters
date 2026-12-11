@@ -6,7 +6,7 @@ import { BlogSectionLabel } from '../components/blog/BlogSectionLabel'
 import { FireTestProofSection } from '../components/blog/FireTestProofSection'
 import { FeaturedArticleArt } from '../components/blog/FeaturedArticleArt'
 import { HeroAccentBar } from '../components/ui/HeroAccentBar'
-import { PHONE } from '../data/site'
+import { PHONE, PHONE_HREF } from '../data/site'
 
 export function BlogIndexPage() {
   const featured = getFeaturedBlogArticle()
@@ -21,11 +21,11 @@ export function BlogIndexPage() {
             <span>Inferno-Roll Blog</span>
           </div>
           <h1 className="text-balance text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
-            Home Defense Meets <span className="text-inferno-400">Wildfire Science</span>
+            The Inferno-Roll Shutters Blog
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
-            Straight talk on protecting your home from embers, storms, and break-ins, from the
-            team that fire-tests its own shutters instead of just talking about it.
+            Home defense meets wildfire science. Straight talk on protecting your home from embers,
+            storms, and break-ins, from the manufacturer.
           </p>
         </div>
         <HeroAccentBar />
@@ -67,7 +67,7 @@ export function BlogIndexPage() {
 
           <div className="mb-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <Link to="/products/fire-resistant" className="text-inferno-600 hover:text-inferno-700">
-              Fire-resistant shutters
+              Wildfire-resistant shutters
             </Link>
             <Link to="/products/hurricane-storm" className="text-inferno-600 hover:text-inferno-700">
               Hurricane and storm shutters
@@ -134,7 +134,7 @@ export function BlogIndexPage() {
               >
                 Request a Free Estimate
               </Link>
-              <a href={`tel:${PHONE.replace(/\D/g, '')}`} className="text-lg font-bold text-white">
+              <a href={PHONE_HREF} className="text-lg font-bold text-white">
                 {PHONE}
               </a>
             </div>

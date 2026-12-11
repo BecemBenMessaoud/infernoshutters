@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { BlogArticle, BlogComingSoonCard } from '../../data/blog'
-import { PHONE } from '../../data/site'
+import { PHONE_HREF } from '../../data/site'
 
 const CARD_ART_CLASSES = {
   ember: 'bg-gradient-to-br from-[#e0400f] to-[#ff6a1a]',
@@ -79,7 +79,7 @@ export function BlogComingSoonCard({ card }: BlogComingSoonCardProps) {
         <p className="mt-4 text-[0.82rem] font-bold uppercase tracking-[0.08em] text-gray-500">
           Guides coming soon ·{' '}
           <a
-            href={`tel:${PHONE.replace(/\D/g, '')}`}
+            href={PHONE_HREF}
             className="normal-case tracking-normal text-inferno-600 hover:text-inferno-700"
           >
             ask us now →

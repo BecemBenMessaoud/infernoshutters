@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Headphones } from 'lucide-react'
+import { BusinessNap } from '../components/layout/BusinessNap'
 import { CustomFabricationSection } from '../components/services/CustomFabricationSection'
 import { RecaptchaCheckbox, type RecaptchaHandle } from '../components/recaptcha/RecaptchaCheckbox'
 import { RECAPTCHA_VALIDATION_ERROR, formDataToRecord, submitProtectedForm } from '../lib/submitForm'
@@ -60,7 +61,7 @@ export function ContactPage() {
           </div>
 
           <h1 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-            Make it easy to reach Inferno
+            Contact Inferno-Roll Shutters
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
             Have questions about wildfire protection, installation, or pricing?
@@ -96,7 +97,7 @@ export function ContactPage() {
                     name="name"
                     type="text"
                     required
-                    placeholder="inferno shutters"
+                    placeholder="Your name"
                     className={inputClassName}
                   />
                 </div>
@@ -166,6 +167,13 @@ export function ContactPage() {
               </button>
             </form>
           )}
+        </div>
+      </section>
+
+      <section className="bg-[#f7f6f3] py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold text-navy-900">Visit or call</h2>
+          <BusinessNap className="mt-4" showEmail />
         </div>
       </section>
 

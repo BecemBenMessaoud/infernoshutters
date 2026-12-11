@@ -157,7 +157,7 @@ export const EL_NINO_RELATED_LINKS = [
     href: '/resources',
   },
   {
-    label: 'Fire-Resistant Shutters',
+    label: 'Wildfire-Resistant Shutters',
     detail: 'The same system for wildfire season',
     href: '/products/fire-resistant',
   },

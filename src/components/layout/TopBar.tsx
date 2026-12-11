@@ -1,5 +1,5 @@
 import { Mail, MapPin } from 'lucide-react'
-import { EMAIL, POWERED_BY, SOCIAL_LINKS } from '../../data/site'
+import { EMAIL, PUBLIC_BRAND_NAME, SOCIAL_LINKS } from '../../data/site'
 import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '../ui/SocialIcons'
 
 const SOCIAL_ICONS = {
@@ -19,7 +19,7 @@ export function TopBar() {
         style={{ clipPath: BADGE_CLIP_PATH }}
       >
         <MapPin className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" strokeWidth={2.5} />
-        <span className="truncate font-semibold">{POWERED_BY}</span>
+        <span className="truncate font-semibold">{PUBLIC_BRAND_NAME}</span>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-nowrap items-center justify-end gap-0.5 py-1.5 pr-1.5 sm:gap-2 sm:py-2.5 sm:pr-6 lg:gap-3 lg:pr-8">

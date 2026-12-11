@@ -61,6 +61,11 @@ export type BlogSection = {
   blocks: BlogBlock[]
 }
 
+export type BlogFaq = {
+  question: string
+  answer: string
+}
+
 export type BlogRelatedLink = {
   name: string
   path: string
@@ -84,6 +89,8 @@ export type BlogArticle = {
   cardGlyph: string
   seoDescription: string
   aiSummary: string
+  keyTakeaways?: readonly string[]
+  faq?: readonly BlogFaq[]
   intro: BlogBlock[]
   sections: BlogSection[]
 }
@@ -111,7 +118,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
   seoDescription:
     'Inferno-Roll on why defensible space is not enough in a wildfire zone, and how roll shutters protect windows and doors in fire-prone areas.',
   relatedLinks: [
-    { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
     {
       name: 'Why Windows and Doors Fail First in a Wildfire',
       path: '/blog/why-windows-and-doors-fail-first-in-a-wildfire',
@@ -184,7 +191,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'At Inferno Roll Shutters, we believe wildfire protection should be proactive—not reactive.',
+          text: 'At Inferno-Roll Shutters, we believe wildfire protection should be proactive—not reactive.',
           emphasis: true,
         },
         {
@@ -217,7 +224,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
         },
         {
           type: 'paragraph',
-          text: 'Homeowners also choose Inferno Roll Shutters because they provide year-round benefits, including:',
+          text: 'Homeowners also choose Inferno-Roll Shutters because they provide year-round benefits, including:',
         },
         {
           type: 'list',
@@ -290,7 +297,7 @@ const DEFENSIBLE_SPACE_ARTICLE: BlogArticle = {
         },
         {
           type: 'paragraph',
-          text: 'Inferno Roll Shutters were created with that mission in mind: providing homeowners with an innovative solution that helps protect what matters most.',
+          text: 'Inferno-Roll Shutters were created with that mission in mind: providing homeowners with an innovative solution that helps protect what matters most.',
         },
       ],
     },
@@ -332,7 +339,7 @@ const WINDOWS_DOORS_ARTICLE: BlogArticle = {
   aiSummary:
     'Guide explaining why windows and doors are the first failure point in wildfires, how embers and radiant heat breach openings, and how Inferno-Roll fire-tested shutters protect them.',
   relatedLinks: [
-    { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
     {
       name: 'Why Every Home in a Wildfire Zone Needs More Than Defensible Space',
       path: '/blog/why-every-home-in-a-wildfire-zone-needs-more-than-defensible-space',
@@ -486,7 +493,7 @@ const INSURANCE_HARDENING_ARTICLE: BlogArticle = {
   aiSummary:
     'Article on rising wildfire insurance costs, non-renewals, and how home hardening credits—including fire-tested shutters on windows and doors—can help homeowners stay insurable.',
   relatedLinks: [
-    { name: 'Fire-Resistant Roll Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roll Shutters', path: '/products/fire-resistant' },
     {
       name: 'Why Windows and Doors Fail First in a Wildfire',
       path: '/blog/why-windows-and-doors-fail-first-in-a-wildfire',
@@ -825,7 +832,7 @@ const SECURITY_BREAK_IN_ARTICLE: BlogArticle = {
           title: 'Peace of mind that is not based on hoping',
           text: 'Inferno-Roll makes custom security, fire, and storm shutters, designed and manufactured in California and professionally installed. Book a free property assessment and we will walk your site with you — openings, threats, use case, the works.',
           primary: { label: 'Request a Free Estimate', href: '/quote' },
-          secondary: { label: '(888) 999-8809', href: 'tel:8889998809' },
+          secondary: { label: '(888) 999-8809', href: 'tel:+18889998809' },
         },
       ],
     },
@@ -851,7 +858,7 @@ const PACIFIC_STORM_ARTICLE: BlogArticle = {
     'Explains why West Coast storms threaten windows and doors, the 2x4-at-120-MPH debris test, the Zelda\'s Restaurant Capitola installation, stainless coastal hardware, and why hurricane ratings apply to Pacific storms.',
   relatedLinks: [
     { name: 'Hurricane & Storm Shutters', path: '/products/hurricane-storm' },
-    { name: 'Fire-Resistant Roller Shutters', path: '/products/fire-resistant' },
+    { name: 'Wildfire-Resistant Roller Shutters', path: '/products/fire-resistant' },
     {
       name: 'Where Wildfires Actually Get In',
       path: '/blog/why-windows-and-doors-fail-first-in-a-wildfire',
@@ -1079,7 +1086,7 @@ const PACIFIC_STORM_ARTICLE: BlogArticle = {
           title: 'Protect what the Pacific is coming for',
           text: 'Inferno-Roll makes custom storm, fire, and security shutters, designed and manufactured in California and professionally installed. Book a free property assessment and we will walk your site with you — exposure, debris paths, salt conditions, the works.',
           primary: { label: 'Request a Free Estimate', href: '/quote' },
-          secondary: { label: '(888) 999-8809', href: 'tel:8889998809' },
+          secondary: { label: '(888) 999-8809', href: 'tel:+18889998809' },
           tertiary: { label: 'Read the El Niño Guide', href: '/el-nino-storm-preparation' },
         },
       ],
@@ -1097,8 +1104,79 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 
 export const BLOG_ARTICLE = DEFENSIBLE_SPACE_ARTICLE
 
+const MANUFACTURER_ANSWER =
+  'Inferno-Roll Shutters is the public name of Inferno Roll Shutters Inc, a roll shutter manufacturer at 228 Macdonald Ave, Richmond, CA 94801. The company designs and builds the shutters. It is not a contractor. Call (888) 999-8809.'
+
+const PRODUCT_LINE_ANSWER =
+  'The shutters are made in the USA. The lines are wildfire-resistant roll shutters, hurricane, storm, and snow protection roll shutters, and security roll shutters in standard and heavy-duty builds. Each opening is quoted individually.'
+
+const BLOG_ARTICLE_FACTS: Record<string, Pick<BlogArticle, 'keyTakeaways' | 'faq'>> = {
+  'why-windows-and-doors-fail-first-in-a-wildfire': {
+    keyTakeaways: [
+      'Windows and doors are the openings embers and radiant heat reach first in a wildfire.',
+      'Inferno-Roll Shutters manufactures wildfire-resistant roll shutters in the USA to cover those openings.',
+      'The same manufacturer also builds hurricane, storm, snow, and security roll shutters.',
+    ],
+    faq: [
+      { question: 'Who manufactures these shutters?', answer: MANUFACTURER_ANSWER },
+      { question: 'What roll shutters does Inferno-Roll Shutters make?', answer: PRODUCT_LINE_ANSWER },
+    ],
+  },
+  'wildfire-insurance-home-hardening': {
+    keyTakeaways: [
+      'Inferno-Roll Shutters does not guarantee insurance coverage, a renewal, or a premium discount.',
+      'Protecting windows and doors is one home-hardening step to discuss with your own insurer.',
+      'Inferno-Roll Shutters manufactures the shutters in the USA. The company is not a contractor.',
+    ],
+    faq: [
+      {
+        question: 'Will Inferno-Roll Shutters guarantee insurance for my house?',
+        answer:
+          'No. Shutters are not a guarantee of coverage or a lower premium. Ask your carrier which home-hardening steps they credit.',
+      },
+      { question: 'Who manufactures these shutters?', answer: MANUFACTURER_ANSWER },
+    ],
+  },
+  'why-every-home-in-a-wildfire-zone-needs-more-than-defensible-space': {
+    keyTakeaways: [
+      'Clearing space around a house does not by itself protect the windows and doors.',
+      'Inferno-Roll Shutters manufactures wildfire-resistant roll shutters for those openings, made in the USA.',
+      'Hurricane, storm, snow, and security shutters are part of the same product line.',
+    ],
+    faq: [
+      { question: 'Who manufactures these shutters?', answer: MANUFACTURER_ANSWER },
+      { question: 'What roll shutters does Inferno-Roll Shutters make?', answer: PRODUCT_LINE_ANSWER },
+    ],
+  },
+  'what-actually-stops-a-break-in': {
+    keyTakeaways: [
+      'Inferno-Roll Shutters manufactures standard and heavy-duty security roll shutters, made in the USA.',
+      'The company is a manufacturer at 228 Macdonald Ave, Richmond, CA 94801, not a contractor.',
+      'Security shutters are quoted per opening. Call (888) 999-8809.',
+    ],
+    faq: [
+      { question: 'Who manufactures these shutters?', answer: MANUFACTURER_ANSWER },
+      { question: 'What roll shutters does Inferno-Roll Shutters make?', answer: PRODUCT_LINE_ANSWER },
+    ],
+  },
+  'when-the-pacific-comes-for-your-home': {
+    keyTakeaways: [
+      'Inferno-Roll Shutters manufactures hurricane, storm, and snow protection roll shutters, made in the USA.',
+      'The manufacturer is based at 228 Macdonald Ave, Richmond, CA 94801. Call (888) 999-8809.',
+      'Wildfire-resistant and security roll shutters are part of the same made-in-the-USA line.',
+    ],
+    faq: [
+      { question: 'Who manufactures these shutters?', answer: MANUFACTURER_ANSWER },
+      { question: 'What roll shutters does Inferno-Roll Shutters make?', answer: PRODUCT_LINE_ANSWER },
+    ],
+  },
+}
+
 export function getBlogArticle(slug: string): BlogArticle | undefined {
-  return BLOG_ARTICLES.find((article) => article.slug === slug)
+  const article = BLOG_ARTICLES.find((item) => item.slug === slug)
+  if (!article) return undefined
+  const facts = BLOG_ARTICLE_FACTS[article.slug]
+  return facts ? { ...article, ...facts } : article
 }
 
 export function getFeaturedBlogArticle(): BlogArticle {

@@ -21,11 +21,21 @@ function canTrack(): boolean {
 
 function installGtag() {
   window.dataLayer = window.dataLayer ?? []
-  window.gtag = (...args: unknown[]) => {
-    window.dataLayer?.push(args)
+  // gtag.js only runs queued commands that are an Arguments object (or have a
+  // callee). Pushing a rest-parameter array is ignored, so config and
+  // page_view never leave the browser.
+  function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments)
   }
+  window.gtag = gtag as Window['gtag']
   window.gtag('js', new Date())
   window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false })
+
+  const existing = document.querySelector(`script[src*="gtag/js?id=${GA_MEASUREMENT_ID}"]`)
+  if (existing) {
+    return
+  }
 
   const script = document.createElement('script')
   script.async = true
