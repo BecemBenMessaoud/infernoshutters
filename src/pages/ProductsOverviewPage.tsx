@@ -11,7 +11,7 @@ export function ProductsOverviewPage() {
       <section className="relative min-h-[420px] overflow-hidden sm:min-h-[480px] lg:min-h-[540px]">
         <OptimizedImage
           src="/images/products-hero.png"
-          alt="Modern home with Inferno-Roll fire-resistant roll shutters installed on windows and doors"
+          alt="Modern home with Inferno-Roll wildfire-resistant roll shutters installed on windows and doors"
           width={1920}
           height={1080}
           priority
@@ -21,7 +21,7 @@ export function ProductsOverviewPage() {
         <div className="relative z-10 mx-auto flex h-full min-h-[420px] max-w-7xl items-center px-4 py-16 sm:min-h-[480px] sm:px-6 lg:min-h-[540px] lg:px-8">
           <div className="max-w-2xl">
             <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-              Fire, Storm &amp; Security Roll Shutters
+              Inferno-Roll Shutters for Wildfire, Storm, and Security
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-gray-200 sm:text-base lg:text-lg">
               Inferno-Roll shutters are engineered to protect your home and business from

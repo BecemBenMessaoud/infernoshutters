@@ -207,7 +207,7 @@ export function ResourcesHero() {
           <span>Resources</span>
         </div>
         <h1 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-          Wildfire, Storm &amp; Shutter Guides
+          Inferno-Roll Shutters Guides
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
           Expert guides to help you maintain your shutters and protect your home against wildfires and

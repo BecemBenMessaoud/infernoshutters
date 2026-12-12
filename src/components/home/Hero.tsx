@@ -168,7 +168,7 @@ export function Hero() {
             Protecting What Matters Most.
           </p>
           <h1 className="text-balance text-[1.35rem] font-bold leading-snug text-white sm:text-4xl sm:leading-tight lg:text-5xl">
-            Home Defense Meets Wildfire Science.
+            Inferno-Roll Shutters: Home Defense Meets Wildfire Science.
           </h1>
           <Link
             to="/quote"

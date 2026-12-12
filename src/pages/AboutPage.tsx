@@ -9,7 +9,7 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl">
             <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-              About Inferno | Certified Roll Shutter Experts
+              About Inferno-Roll Shutters
             </h1>
             <p className="mt-6 max-w-5xl text-sm leading-relaxed text-gray-200 sm:text-base lg:text-lg">
               Inferno provides premium protection for homes and businesses through the design and
@@ -93,7 +93,7 @@ export function AboutPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-white sm:text-3xl lg:text-4xl">Service Areas</h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
-            Inferno shutters is expanding. Discover opportunities in fire and security home
+            Inferno-Roll Shutters is expanding. Discover opportunities in wildfire and security home
             protection.
           </p>
           <Link

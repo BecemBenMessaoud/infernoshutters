@@ -20,7 +20,7 @@ export const QUOTE_INSTALLATION_TYPE_OPTIONS = [
 ] as const
 
 export const QUOTE_PRODUCT_INTEREST_OPTIONS = [
-  { value: 'fire-resistant-shutter', label: 'Fire-Resistant Shutter' },
+  { value: 'fire-resistant-shutter', label: 'Wildfire-Resistant Shutter' },
   { value: 'standard-security-shutter', label: 'Standard Security Shutter' },
   { value: 'hurricane-storm-shutter', label: 'Hurricane & Storm Shutter' },
   { value: 'heavy-duty-shutter', label: 'Heavy-Duty Shutter' },

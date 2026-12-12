@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /quote/received
 
 User-agent: GPTBot
 Allow: /
@@ -18,8 +19,6 @@ Allow: /
 
 User-agent: PerplexityBot
 Allow: /
-
-Disallow: /quote/received
 
 Sitemap: https://www.infernoshutters.com/sitemap.xml
 

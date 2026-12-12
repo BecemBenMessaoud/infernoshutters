@@ -49,7 +49,7 @@ export function ElNinoStormPage() {
             </p>
           </div>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-            El Niño storm preparation for California homes
+            El Niño storm preparation with Inferno-Roll Shutters
           </h1>
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-gray-200 sm:text-base">
             NOAA forecasters expect a very strong El Niño this winter. Inferno-Roll storm shutters seal
@@ -74,7 +74,7 @@ export function ElNinoStormPage() {
               Get a Free Quote
             </Link>
             <a
-              href="tel:8889998809"
+              href="tel:+18889998809"
               className="inline-flex rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:border-white"
             >
               Call (888) 999-8809
@@ -161,7 +161,7 @@ export function ElNinoStormPage() {
           </Link>
           <p className="mt-4 text-sm text-gray-300">
             or call{' '}
-            <a href="tel:8889998809" className="font-semibold text-inferno-400 underline hover:text-inferno-300">
+            <a href="tel:+18889998809" className="font-semibold text-inferno-400 underline hover:text-inferno-300">
               (888) 999-8809
             </a>
           </p>
@@ -340,7 +340,7 @@ export function ElNinoStormPage() {
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
               <a
-                href="tel:8889998809"
+                href="tel:+18889998809"
                 className="inline-flex rounded-lg border border-navy-900/20 px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-navy-900"
               >
                 Call (888) 999-8809
@@ -374,7 +374,7 @@ export function ElNinoStormPage() {
           </p>
           <p className="mt-3 text-sm text-gray-300">
             Prefer to talk? Call{' '}
-            <a href="tel:8889998809" className="font-semibold text-inferno-400 underline hover:text-inferno-300">
+            <a href="tel:+18889998809" className="font-semibold text-inferno-400 underline hover:text-inferno-300">
               (888) 999-8809
             </a>
           </p>

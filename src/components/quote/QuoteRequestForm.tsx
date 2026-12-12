@@ -2,7 +2,7 @@ import type { FormEvent } from 'react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { RecaptchaCheckbox, type RecaptchaHandle } from '../recaptcha/RecaptchaCheckbox'
-import { PHONE } from '../../data/site'
+import { PHONE, PHONE_HREF } from '../../data/site'
 import {
   QUOTE_INSTALLATION_TYPE_OPTIONS,
   QUOTE_PRODUCT_INTEREST_OPTIONS,
@@ -74,7 +74,7 @@ export function QuoteRequestForm({
           Call for a free Quote
         </p>
         <a
-          href={`tel:${PHONE.replace(/\D/g, '')}`}
+          href={PHONE_HREF}
           className="mt-2 inline-block text-2xl font-bold text-inferno-500 transition hover:text-inferno-600 sm:text-3xl"
         >
           {PHONE}

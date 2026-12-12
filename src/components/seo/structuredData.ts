@@ -1,6 +1,14 @@
 import { getBlogArticle } from '../../data/blog'
 import { EL_NINO_FAQ } from '../../data/el-nino'
-import { CONTACT_FAQ_ITEMS, EMAIL, PHONE, SOCIAL_LINKS, BUSINESS_ADDRESS, LEGAL_ENTITY_NAME } from '../../data/site'
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_GEO,
+  CONTACT_FAQ_ITEMS,
+  EMAIL,
+  LEGAL_ENTITY_NAME,
+  PHONE,
+  SOCIAL_LINKS,
+} from '../../data/site'
 import { CURTAIN_SERIES_ARTICLES } from '../../data/curtain-series'
 import { PRODUCT_DETAIL_CONTENT } from '../../data/product-details'
 import { PRODUCT_OVERVIEW_CARDS, PRODUCT_IMAGES, type ProductDetailSlug } from '../../data/products'
@@ -27,7 +35,7 @@ function breadcrumbList(breadcrumbs: PageSeoConfig['breadcrumbs']): JsonLd {
       '@type': 'ListItem',
       position: index + 1,
       name: crumb.name,
-      item: absoluteUrl(crumb.path),
+      item: canonicalUrl(crumb.path),
     })),
   }
 }
@@ -42,69 +50,77 @@ function webPage(pathname: string, seo: PageSeoConfig): JsonLd {
     name: seo.title,
     description: seo.description,
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    about: { '@id': `${SITE_URL}/#organization` },
+    about: { '@id': `${SITE_URL}/#localbusiness` },
     inLanguage: 'en-US',
     ...(seo.aiSummary ? { abstract: seo.aiSummary } : {}),
   }
 }
 
-export function organizationSchema(): JsonLd {
+const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`
+
+const BAY_AREA_COUNTIES = [
+  'Sonoma County, California',
+  'Napa County, California',
+  'Solano County, California',
+  'Marin County, California',
+  'San Francisco City and County, California',
+  'San Mateo County, California',
+  'Contra Costa County, California',
+  'Alameda County, California',
+  'Santa Clara County, California',
+] as const
+
+const BAY_AREA_CITIES = ['Richmond', 'Oakland', 'Berkeley', 'San Francisco', 'San Jose'] as const
+
+function postalAddress(): JsonLd {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
-    name: SITE_NAME,
-    legalName: LEGAL_ENTITY_NAME,
-    alternateName: SITE_NAME_SHORT,
-    url: SITE_URL,
-    logo: LOGO_URL,
-    description: COMPANY.description,
-    email: EMAIL,
-    telephone: PHONE,
-    foundingDate: COMPANY.foundingDate,
-    areaServed: COMPANY.areaServed,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: BUSINESS_ADDRESS.streetAddress,
-      addressLocality: BUSINESS_ADDRESS.addressLocality,
-      addressRegion: BUSINESS_ADDRESS.addressRegion,
-      postalCode: BUSINESS_ADDRESS.postalCode,
-      addressCountry: BUSINESS_ADDRESS.addressCountry,
-    },
-    sameAs: SOCIAL_LINKS.map((link) => link.href),
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS_ADDRESS.streetAddress,
+    addressLocality: BUSINESS_ADDRESS.addressLocality,
+    addressRegion: BUSINESS_ADDRESS.addressRegion,
+    postalCode: BUSINESS_ADDRESS.postalCode,
+    addressCountry: BUSINESS_ADDRESS.addressCountry,
   }
+}
+
+function bayAreaServed(): JsonLd[] {
+  return [
+    ...BAY_AREA_COUNTIES.map((name) => ({
+      '@type': 'AdministrativeArea',
+      name,
+    })),
+    ...BAY_AREA_CITIES.map((name) => ({
+      '@type': 'City',
+      name,
+      containedInPlace: {
+        '@type': 'State',
+        name: 'California',
+      },
+    })),
+  ]
 }
 
 export function localBusinessSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/#localbusiness`,
+    '@type': ['LocalBusiness', 'Manufacturer'],
+    '@id': LOCAL_BUSINESS_ID,
     name: SITE_NAME,
-    image: LOGO_URL,
+    legalName: LEGAL_ENTITY_NAME,
     url: SITE_URL,
+    logo: LOGO_URL,
+    image: LOGO_URL,
+    description: COMPANY.description,
     telephone: PHONE,
     email: EMAIL,
-    description: COMPANY.description,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: BUSINESS_ADDRESS.streetAddress,
-      addressLocality: BUSINESS_ADDRESS.addressLocality,
-      addressRegion: BUSINESS_ADDRESS.addressRegion,
-      postalCode: BUSINESS_ADDRESS.postalCode,
-      addressCountry: BUSINESS_ADDRESS.addressCountry,
-    },
+    address: postalAddress(),
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 36.5665,
-      longitude: -121.9486,
+      latitude: BUSINESS_GEO.latitude,
+      longitude: BUSINESS_GEO.longitude,
     },
-    areaServed: {
-      '@type': 'Country',
-      name: 'United States',
-    },
-    priceRange: '$$$',
-    parentOrganization: { '@id': `${SITE_URL}/#organization` },
+    areaServed: bayAreaServed(),
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
   }
 }
 
@@ -117,7 +133,7 @@ export function websiteSchema(): JsonLd {
     name: SITE_NAME_SHORT,
     alternateName: 'Inferno Shutters',
     description: COMPANY.description,
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': LOCAL_BUSINESS_ID },
     inLanguage: 'en-US',
   }
 }
@@ -160,11 +176,8 @@ export function servicePageSchema(): JsonLd {
     name: 'Roll Shutter Installation, Repair & Maintenance',
     description:
       'Professional roll shutter installation, repair, and maintenance services by Inferno-Roll certified technicians for residential and commercial properties.',
-    provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: {
-      '@type': 'Country',
-      name: 'United States',
-    },
+    provider: { '@id': LOCAL_BUSINESS_ID },
+    areaServed: bayAreaServed(),
     url: absoluteUrl('/service'),
   }
 }
@@ -183,19 +196,40 @@ export function productSchema(slug: ProductDetailSlug): JsonLd | null {
     image: absoluteUrl(PRODUCT_IMAGES[slug]),
     brand: {
       '@type': 'Brand',
-      name: SITE_NAME_SHORT,
+      name: SITE_NAME,
     },
-    manufacturer: { '@id': `${SITE_URL}/#organization` },
+    manufacturer: { '@id': LOCAL_BUSINESS_ID },
     url: absoluteUrl(`/products/${slug}`),
     category: 'Roll Shutters',
     offers: {
       '@type': 'Offer',
       url: absoluteUrl('/quote'),
-      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      seller: { '@id': `${SITE_URL}/#organization` },
+      seller: { '@id': LOCAL_BUSINESS_ID },
     },
   }
+}
+
+function slatId(model: string): string {
+  return model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+export function slatProductSchemas(): JsonLd[] {
+  return CURTAIN_SERIES_ARTICLES.map((model) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${absoluteUrl('/products/details')}#${slatId(model.model)}`,
+    name: `${SITE_NAME} ${model.model}`,
+    description: model.subtitle,
+    ...(model.sheetImage ? { image: absoluteUrl(model.sheetImage) } : {}),
+    brand: {
+      '@type': 'Brand',
+      name: SITE_NAME,
+    },
+    manufacturer: { '@id': LOCAL_BUSINESS_ID },
+    url: absoluteUrl('/products/details'),
+    category: 'Roll shutter slat',
+  }))
 }
 
 export function productListSchema(): JsonLd {
@@ -203,7 +237,8 @@ export function productListSchema(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Inferno-Roll Shutter Products',
-    description: 'Complete catalog of fire-resistant, hurricane, security, and heavy-duty roll shutter systems.',
+    description:
+      'Catalog of wildfire-resistant, hurricane and storm, standard security, and heavy-duty roll shutters.',
     numberOfItems: PRODUCT_OVERVIEW_CARDS.length,
     itemListElement: PRODUCT_OVERVIEW_CARDS.map((product, index) => ({
       '@type': 'ListItem',
@@ -243,9 +278,22 @@ function blogArticleSchema(pathname: string, seo: PageSeoConfig): JsonLd | null 
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: article.title,
-    description: article.seoDescription,
-    author: { '@id': `${SITE_URL}/#organization` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    description: seo.description,
+    author: {
+      '@type': 'Organization',
+      '@id': LOCAL_BUSINESS_ID,
+      name: SITE_NAME,
+      url: absoluteUrl('/about'),
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: LOGO_URL,
+      },
+    },
     mainEntityOfPage: canonicalUrl(pathname),
     url: canonicalUrl(pathname),
     image: article.featured ? OG_IMAGES.blogFeatured : DEFAULT_OG_IMAGE,
@@ -256,9 +304,23 @@ function blogArticleSchema(pathname: string, seo: PageSeoConfig): JsonLd | null 
   }
 }
 
+function faqEntities(items: ReadonlyArray<{ question: string; answer: string }>): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  }
+}
+
 export function buildStructuredData(pathname: string, seo: PageSeoConfig): JsonLd[] {
   const schemas: JsonLd[] = [
-    organizationSchema(),
     localBusinessSchema(),
     websiteSchema(),
     webPage(pathname, seo),
@@ -280,18 +342,32 @@ export function buildStructuredData(pathname: string, seo: PageSeoConfig): JsonL
   const blogArticleLd = blogArticleSchema(pathname, seo)
   if (blogArticleLd) {
     schemas.push(blogArticleLd)
+    const blogMatch = pathname.match(/^\/blog\/([^/]+)$/)
+    const article = blogMatch ? getBlogArticle(blogMatch[1]) : undefined
+    if (article?.faq?.length) {
+      schemas.push(faqEntities(article.faq))
+    }
   }
 
   if (pathname === '/products/overview') {
     schemas.push(productListSchema())
+    for (const product of PRODUCT_OVERVIEW_CARDS) {
+      const productLd = productSchema(product.id)
+      if (productLd) schemas.push(productLd)
+    }
   }
 
   if (pathname === '/products/details') {
-    schemas.push(slatSeriesListSchema())
+    schemas.push(slatSeriesListSchema(), ...slatProductSchemas())
   }
 
   const productMatch = pathname.match(/^\/products\/([^/]+)$/)
-  if (productMatch && productMatch[1] in PRODUCT_DETAIL_CONTENT) {
+  if (
+    productMatch &&
+    productMatch[1] !== 'overview' &&
+    productMatch[1] !== 'details' &&
+    productMatch[1] in PRODUCT_DETAIL_CONTENT
+  ) {
     const productLd = productSchema(productMatch[1] as ProductDetailSlug)
     if (productLd) schemas.push(productLd)
   }

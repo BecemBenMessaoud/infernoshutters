@@ -152,8 +152,8 @@ if (!hasApexRedirect) {
 // 7. Verify structured data file exports key schemas
 const structuredData = read(join(srcDir, 'components', 'seo', 'structuredData.ts'))
 const requiredSchemas = [
-  'Organization',
   'LocalBusiness',
+  'Manufacturer',
   'WebSite',
   'WebPage',
   'BreadcrumbList',
@@ -166,8 +166,47 @@ for (const schema of requiredSchemas) {
     errors.push(`structuredData.ts missing ${schema} schema`)
   }
 }
+if (structuredData.includes('HomeAndConstructionBusiness')) {
+  errors.push(
+    'structuredData.ts must not use HomeAndConstructionBusiness (the business is a manufacturer)',
+  )
+}
+for (const claim of ['aggregateRating', 'priceCurrency', 'openingHours', 'reviewCount']) {
+  if (structuredData.includes(claim)) {
+    errors.push(`structuredData.ts must not include unverified claim field "${claim}"`)
+  }
+}
 if (structuredData.includes('SearchAction')) {
   errors.push('structuredData.ts should not include SearchAction (no site search implemented)')
+}
+const CONTENT_SITE_URL = 'https://www.content.infernoshutters.com'
+const CONTENT_CANONICAL_ROUTES = new Set(['/el-nino-storm-preparation'])
+if (!seoTs.includes(CONTENT_SITE_URL)) {
+  errors.push(`seo.ts must canonicalize content landing pages to ${CONTENT_SITE_URL}`)
+}
+if (!seoTs.includes("'/el-nino-storm-preparation'")) {
+  errors.push('seo.ts must list /el-nino-storm-preparation as a content canonical path')
+}
+for (const forbidden of [
+  'Ocean Pines',
+  '93953',
+  '36.5665',
+  '988-7178',
+  '8889887178',
+  'The Nevada address',
+  '230 McDonald',
+  'McDonalds Ave',
+  'Sun and Security',
+  'Sun & Security',
+]) {
+  if (structuredData.includes(forbidden) || seoTs.includes(forbidden)) {
+    errors.push(`SEO source still contains "${forbidden}"`)
+  }
+}
+
+function expectedCanonical(route) {
+  if (CONTENT_CANONICAL_ROUTES.has(route)) return `${CONTENT_SITE_URL}${route}`
+  return route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`
 }
 if (!structuredData.includes('slatSeriesListSchema')) {
   errors.push('structuredData.ts missing slatSeriesListSchema for /products/details')
@@ -214,8 +253,19 @@ if (redirects.some((redirect) => redirect.source === '/favicon.ico')) {
 // 10. Prerender output checks (when prerender completed)
 const prerenderComplete = existsSync(join(distDir, '.prerender-complete'))
 if (existsSync(distDir) && prerenderComplete) {
-  const sampleRoutes = ['/', '/faq', '/products/fire-resistant', '/blog', '/terms-and-conditions']
+  const sampleRoutes = [
+    '/',
+    '/about',
+    '/faq',
+    '/products/overview',
+    '/products/details',
+    '/products/fire-resistant',
+    '/el-nino-storm-preparation',
+    '/blog',
+    '/terms-and-conditions',
+  ]
   const titles = new Set()
+  const descriptions = new Set()
 
   for (const route of sampleRoutes) {
     const file = routeToDistFile(route)
@@ -232,7 +282,7 @@ if (existsSync(distDir) && prerenderComplete) {
       warnings.push(`Prerendered ${route} missing JSON-LD scripts`)
     }
 
-    const expectedCanonical = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`
+    const expectedCanonicalUrl = expectedCanonical(route)
     const canonicalMatches = [...html.matchAll(/<link[^>]+rel=["']canonical["'][^>]*>/gi)]
     if (canonicalMatches.length === 0) {
       errors.push(`Prerendered ${route} missing canonical link`)
@@ -241,9 +291,9 @@ if (existsSync(distDir) && prerenderComplete) {
     } else {
       const hrefMatch = canonicalMatches[0][0].match(/href=["']([^"']+)["']/i)
       const href = hrefMatch?.[1]
-      if (href !== expectedCanonical) {
+      if (href !== expectedCanonicalUrl) {
         errors.push(
-          `Prerendered ${route} canonical is "${href}" (expected "${expectedCanonical}")`,
+          `Prerendered ${route} canonical is "${href}" (expected "${expectedCanonicalUrl}")`,
         )
       }
     }
@@ -251,22 +301,70 @@ if (existsSync(distDir) && prerenderComplete) {
     const ogUrlMatches = [...html.matchAll(/property=["']og:url["'][^>]*content=["']([^"']+)["']/gi)]
     if (ogUrlMatches.length > 1) {
       errors.push(`Prerendered ${route} has ${ogUrlMatches.length} og:url tags (expected 1)`)
-    } else if (ogUrlMatches.length === 1 && ogUrlMatches[0][1] !== expectedCanonical) {
+    } else if (ogUrlMatches.length === 1 && ogUrlMatches[0][1] !== expectedCanonicalUrl) {
       errors.push(
-        `Prerendered ${route} og:url is "${ogUrlMatches[0][1]}" (expected "${expectedCanonical}")`,
+        `Prerendered ${route} og:url is "${ogUrlMatches[0][1]}" (expected "${expectedCanonicalUrl}")`,
       )
     }
 
-    const titleMatch = html.match(/<title>([^<]+)<\/title>/)
-    if (!titleMatch) {
-      errors.push(`Prerendered ${route} missing <title>`)
+    if (route === '/about') {
+      const h1Count = html.match(/<h1\b/gi)?.length ?? 0
+      if (h1Count !== 1) {
+        errors.push(`Prerendered /about has ${h1Count} <h1> tags (expected 1)`)
+      }
+    }
+
+    if (route === '/products/overview' || route === '/products/details') {
+      if (!html.includes('"@type":"Product"')) {
+        errors.push(`Prerendered ${route} is missing Product JSON-LD`)
+      }
+    }
+
+    if (route === '/products/details') {
+      const levels = [...html.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]))
+      let previous = 0
+      for (const level of levels) {
+        if (previous > 0 && level > previous + 1) {
+          errors.push(
+            `Prerendered /products/details skips from h${previous} to h${level}`,
+          )
+          break
+        }
+        previous = level
+      }
+    }
+
+    for (const stale of ['230 McDonald', 'Ocean Pines', '57 Ocean Pines', 'Sun and Security']) {
+      if (html.includes(stale)) {
+        errors.push(`Prerendered ${route} still contains "${stale}"`)
+      }
+    }
+
+    const titleMatches = [...html.matchAll(/<title>([^<]+)<\/title>/g)]
+    if (titleMatches.length !== 1) {
+      errors.push(`Prerendered ${route} has ${titleMatches.length} <title> tags (expected 1)`)
     } else {
-      titles.add(titleMatch[1])
+      titles.add(titleMatches[0][1])
+    }
+
+    const descriptionMatches = [
+      ...html.matchAll(/<meta[^>]+name=["']description["'][^>]*>/gi),
+    ]
+    if (descriptionMatches.length !== 1) {
+      errors.push(
+        `Prerendered ${route} has ${descriptionMatches.length} meta descriptions (expected 1)`,
+      )
+    } else {
+      const content = descriptionMatches[0][0].match(/content=["']([^"']+)["']/i)?.[1]
+      if (content) descriptions.add(content)
     }
   }
 
   if (titles.size < sampleRoutes.length) {
     errors.push('Prerendered pages share identical titles — route-specific SEO may be broken')
+  }
+  if (descriptions.size < sampleRoutes.length) {
+    errors.push('Prerendered pages share identical meta descriptions — route-specific SEO may be broken')
   }
 
   const prerenderedCount = PRERENDER_ROUTES.filter((route) =>
@@ -289,7 +387,7 @@ if (existsSync(distDir) && prerenderComplete) {
     if (!html.includes('noindex')) {
       errors.push('dist/404.html must include noindex robots directive')
     }
-    if (!html.includes('<title>Page Not Found | Inferno Shutters</title>')) {
+    if (!html.includes('<title>Page Not Found | Inferno-Roll Shutters</title>')) {
       warnings.push('dist/404.html may be missing the expected page title')
     }
   }

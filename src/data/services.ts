@@ -23,7 +23,6 @@ export const REPAIR_SERVICE_CARDS = [
     title: 'Emergency Repairs',
     description:
       'Fast-response service for storm damage, motor failure, and stuck shutters when protection cannot wait.',
-    price: 'Starting at $150',
     tone: 'brown' as const,
     iconSrc: '/images/services/repair-emergency.png',
   },
@@ -31,7 +30,6 @@ export const REPAIR_SERVICE_CARDS = [
     title: 'Annual Maintenance Plans',
     description:
       'Scheduled tune-ups, lubrication, and system checks to keep shutters operating smoothly year-round.',
-    price: 'Starting at $300',
     tone: 'blue' as const,
     iconSrc: '/images/services/repair-annual.png',
   },
@@ -39,7 +37,6 @@ export const REPAIR_SERVICE_CARDS = [
     title: 'Preventive Inspections',
     description:
       'Detailed inspections before fire and storm season to catch wear, corrosion, or alignment issues early.',
-    price: 'Starting at $200',
     tone: 'olive' as const,
     iconSrc: '/images/services/repair-prevention.png',
   },

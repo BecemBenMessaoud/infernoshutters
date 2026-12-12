@@ -45,7 +45,6 @@ export function RepairMaintenanceSection() {
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-white/90">
                   {card.description}
                 </p>
-                <p className="mt-5 text-sm font-bold">{card.price}</p>
               </article>
             ))}
           </div>

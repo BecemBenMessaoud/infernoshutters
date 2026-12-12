@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { KeyTakeaways } from '../components/blog/ArticleFacts'
 import { FaqHero } from '../components/faq/FaqHero'
-import { CONTACT_FAQ_ITEMS } from '../data/site'
+import { CONTACT_FAQ_ITEMS, FAQ_KEY_TAKEAWAYS } from '../data/site'
 
 export function FaqPage() {
   const [openItems, setOpenItems] = useState<Set<number>>(new Set())
@@ -25,6 +26,8 @@ export function FaqPage() {
 
       <section className="bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <KeyTakeaways items={FAQ_KEY_TAKEAWAYS} />
+          <h2 className="mb-6 mt-10 text-2xl font-bold text-navy-900">Questions</h2>
           <div className="space-y-3">
             {CONTACT_FAQ_ITEMS.map((item, index) => {
               const isOpen = openItems.has(index)

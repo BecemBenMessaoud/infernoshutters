@@ -15,7 +15,7 @@ const selectClass =
   'w-full border border-gray-900 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none'
 
 const PRODUCT_FOCUS_OPTIONS = [
-  'Fire-Resistant Shutter',
+  'Wildfire-Resistant Shutter',
   'Standard Security Shutter',
   'Hurricane & Storm Shutter',
   'Heavy-Duty Shutter',

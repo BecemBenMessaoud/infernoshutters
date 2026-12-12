@@ -127,7 +127,7 @@ const fireResistantModels: ProductModelData[] = [
 
 export const PRODUCT_DETAIL_CONTENT: Record<string, ProductDetailContent> = {
   'standard-security': {
-    heroTitle: 'Standard Security Shutter',
+    heroTitle: 'Inferno-Roll Shutters Standard Security',
     features: [
       { icon: 'home', title: 'Everyday Security', description: 'Helps protect windows and doors.' },
       { icon: 'volume', title: 'Noise Reduction', description: 'Reduces outside noise for added comfort.' },
@@ -140,7 +140,7 @@ export const PRODUCT_DETAIL_CONTENT: Record<string, ProductDetailContent> = {
     models: standardModels,
   },
   'hurricane-storm': {
-    heroTitle: 'Hurricane / Storm Shutter',
+    heroTitle: 'Inferno-Roll Shutters Hurricane and Storm',
     features: [
       { icon: 'storm', title: 'Storm Protection', description: 'Built for severe weather conditions.' },
       { icon: 'impact', title: 'Impact Resistance', description: 'Helps protect against flying debris.' },
@@ -153,7 +153,7 @@ export const PRODUCT_DETAIL_CONTENT: Record<string, ProductDetailContent> = {
     models: stormModels,
   },
   'heavy-duty': {
-    heroTitle: 'Heavy-Duty Security Shutter',
+    heroTitle: 'Inferno-Roll Shutters Heavy-Duty Security',
     features: [
       { icon: 'lock', title: 'Maximum Security', description: 'Designed for strong protection.' },
       { icon: 'shield', title: 'Forced-Entry Resistance', description: 'Reinforced against break-ins.' },
@@ -166,16 +166,16 @@ export const PRODUCT_DETAIL_CONTENT: Record<string, ProductDetailContent> = {
     models: heavyDutyModels,
   },
   'fire-resistant': {
-    heroTitle: 'Fire-Resistant Shutter',
+    heroTitle: 'Inferno-Roll Shutters Wildfire-Resistant',
     features: [
       { icon: 'flame', title: 'Fire Protection', description: 'Proven ember and heat resistance.' },
       { icon: 'wildfire', title: 'Wildfire Defense', description: 'Helps protect vulnerable openings.' },
       { icon: 'security', title: 'Advanced Security', description: 'Reinforced against intruders.' },
       { icon: 'shield', title: 'Durable & Reliable', description: 'Built for long-term performance.' },
     ],
-    bannerLabel: 'Fire-Resistant Shutter',
+    bannerLabel: 'Wildfire-Resistant Shutter',
     description:
-      'Fire-resistant shutters are designed to help protect your property against wildfire exposure, radiant heat, flames, and ember intrusion. They support home hardening strategies in wildfire-prone communities while providing security and peace of mind.',
+      'Wildfire-resistant shutters are designed to help protect your property against wildfire exposure, radiant heat, flames, and ember intrusion. They support home hardening strategies in wildfire-prone communities while providing security and peace of mind.',
     models: fireResistantModels,
   },
 }

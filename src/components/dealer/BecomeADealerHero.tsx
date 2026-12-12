@@ -25,7 +25,7 @@ export function BecomeADealerHero() {
           </div>
 
           <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-            Partner with Inferno
+            Partner with Inferno-Roll Shutters
           </h1>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-200 sm:text-base lg:text-lg">

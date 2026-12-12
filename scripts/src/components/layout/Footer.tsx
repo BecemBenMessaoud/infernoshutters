@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <img src="/images/Logo Inferno.png" alt="Inferno-Roll" className="h-16 w-auto object-contain" />
-            <p className="mt-2 text-sm text-gray-500">Powered by Sun & Security</p>
+            <p className="mt-2 text-sm text-gray-500">Powered by Inferno-Roll Shutters</p>
             <div className="mt-4 flex gap-3">
               <a href="#" aria-label="Facebook" className="text-gray-600 transition hover:text-inferno-500"><Facebook className="h-4 w-4" /></a>
               <a href="#" aria-label="Twitter" className="text-gray-600 transition hover:text-inferno-500"><Twitter className="h-4 w-4" /></a>

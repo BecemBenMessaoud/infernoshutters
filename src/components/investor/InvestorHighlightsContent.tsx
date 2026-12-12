@@ -20,8 +20,8 @@ const HIGHLIGHT_POINTS = [
     body: (
       <>
         With <span className="font-bold text-red-400">15% growth</span> in installations
-        year-over-year, Inferno Shutters is scaling from California to high-risk regions nationwide,
-        building brand equity and a reputation for premium fire-resistant, energy-efficient, and
+        year-over-year, Inferno-Roll Shutters is scaling from California to high-risk regions nationwide,
+        building brand equity and a reputation for premium wildfire-resistant, energy-efficient, and
         security.
       </>
     ),
@@ -34,7 +34,7 @@ const HIGHLIGHT_POINTS = [
     title: 'Investor Opportunity:',
     body: (
       <>
-        With strong demand, strategic partnerships, and a clear go-to-market plan, Inferno Shutters
+        With strong demand, strategic partnerships, and a clear go-to-market plan, Inferno-Roll Shutters
         presents a compelling investment case with{' '}
         <span className="font-bold text-red-400">projected ROI of 6–10%</span> and national
         scalability.
@@ -54,7 +54,7 @@ export function InvestorHighlightsContent() {
 
       <p className="mt-4 text-sm leading-relaxed text-gray-200 sm:text-base">
         Wildfires and extreme weather events are reshaping housing markets and insurance coverage
-        across the country. Inferno Shutters is positioned at the intersection of home protection,
+        across the country. Inferno-Roll Shutters is positioned at the intersection of home protection,
         energy efficiency, and long-term property value.
       </p>
 
