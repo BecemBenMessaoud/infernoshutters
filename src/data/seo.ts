@@ -7,10 +7,6 @@ export const SITE_TAGLINE = 'Home Defense Meets Wildfire Science'
 export const SITE_URL =
   import.meta.env.VITE_SITE_URL?.replace(/\/$/, '') ?? 'https://www.infernoshutters.com'
 
-/** Preferred host for content landing pages. Core site pages stay on SITE_URL. */
-export const CONTENT_SITE_URL = 'https://www.content.infernoshutters.com'
-
-const CONTENT_CANONICAL_PATHS = new Set(['/el-nino-storm-preparation'])
 export const TWITTER_HANDLE = '@Infernoshutters'
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/home.jpg`
@@ -397,14 +393,11 @@ export function absoluteUrl(path: string): string {
 
 /**
  * Canonical URL for a route.
- * Content landing pages such as /el-nino-storm-preparation point at CONTENT_SITE_URL.
- * Every other public page is self-referencing on SITE_URL.
+ * Every public page on this site is self-referencing on SITE_URL.
+ * The HubSpot El Niño draft is unpublished, so it is not the canonical.
  */
 export function canonicalUrl(pathname: string): string {
   const path = normalizePathname(pathname)
-  if (CONTENT_CANONICAL_PATHS.has(path)) {
-    return `${CONTENT_SITE_URL}${path}`
-  }
   return path === '/' ? `${SITE_URL}/` : absoluteUrl(path)
 }
 

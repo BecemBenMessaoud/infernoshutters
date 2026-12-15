@@ -52,7 +52,7 @@ The /products/details page lists technical slat specification sheets including:
 /products/details
 /products/standard-security
 /products/hurricane-storm
-https://www.content.infernoshutters.com/el-nino-storm-preparation
+/el-nino-storm-preparation
 /products/heavy-duty
 /products/fire-resistant
 /privacy

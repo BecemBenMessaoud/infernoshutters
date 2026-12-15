@@ -180,12 +180,8 @@ if (structuredData.includes('SearchAction')) {
   errors.push('structuredData.ts should not include SearchAction (no site search implemented)')
 }
 const CONTENT_SITE_URL = 'https://www.content.infernoshutters.com'
-const CONTENT_CANONICAL_ROUTES = new Set(['/el-nino-storm-preparation'])
-if (!seoTs.includes(CONTENT_SITE_URL)) {
-  errors.push(`seo.ts must canonicalize content landing pages to ${CONTENT_SITE_URL}`)
-}
-if (!seoTs.includes("'/el-nino-storm-preparation'")) {
-  errors.push('seo.ts must list /el-nino-storm-preparation as a content canonical path')
+if (seoTs.includes(`${CONTENT_SITE_URL}/el-nino-storm-preparation`)) {
+  errors.push('seo.ts must not canonicalize El Niño to the unpublished HubSpot page')
 }
 for (const forbidden of [
   'Ocean Pines',
@@ -205,7 +201,6 @@ for (const forbidden of [
 }
 
 function expectedCanonical(route) {
-  if (CONTENT_CANONICAL_ROUTES.has(route)) return `${CONTENT_SITE_URL}${route}`
   return route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`
 }
 if (!structuredData.includes('slatSeriesListSchema')) {
