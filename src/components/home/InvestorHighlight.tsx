@@ -1,14 +1,20 @@
 import { Link } from 'react-router-dom'
 
-const PARTNER_LOGOS = [
-  { src: '/images/partners/pentagon.png', alt: 'Pentagon Security Shutters' },
+type PartnerLogo = {
+  src: string
+  alt: string
+  wide?: boolean
+}
+
+const PARTNER_LOGOS: PartnerLogo[] = [
   { src: '/images/partners/gaposa.png', alt: 'GAPOSA Motors and Control Systems' },
   { src: '/images/partners/somfy.png', alt: 'Somfy' },
-  { src: '/images/partners/roll-a-shield.png', alt: 'Roll-A-Shield' },
-  { src: '/images/partners/alpha.png', alt: 'Alpha Motor Corporation' },
+  {
+    src: '/images/partners/alpha-motors.jpg',
+    alt: 'Alpha Tubular Motors',
+    wide: true,
+  },
   { src: '/images/partners/heroal.png', alt: 'heroal' },
-  { src: '/images/partners/alutech.png', alt: 'Alutech United, Inc' },
-  { src: '/images/partners/qmi.png', alt: 'QMi Security Innovations' },
 ]
 
 const SCROLLING_LOGOS = [...PARTNER_LOGOS, ...PARTNER_LOGOS]
@@ -54,7 +60,11 @@ export function InvestorHighlight() {
                       height={64}
                       loading="lazy"
                       decoding="async"
-                      className="max-h-14 w-auto max-w-[140px] object-contain sm:max-h-16 sm:max-w-[160px]"
+                      className={
+                        logo.wide
+                          ? 'max-h-12 w-auto max-w-[220px] object-contain sm:max-h-14 sm:max-w-[260px]'
+                          : 'max-h-14 w-auto max-w-[140px] object-contain sm:max-h-16 sm:max-w-[160px]'
+                      }
                     />
                   </div>
                 ))}

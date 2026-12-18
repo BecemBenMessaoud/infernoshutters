@@ -6,7 +6,7 @@ Tagline: Home Defense Meets Wildfire Science
 
 ## Company summary
 
-Inferno-Roll Shutters manufactures roll shutter systems for wildfire ember protection, hurricane and storm defense, and physical security. The business is based at 228 Macdonald Ave, Richmond, CA 94801 and serves the nine-county San Francisco Bay Area. Monterey, Carmel, Pebble Beach, Sacramento, and Stockton are outside the service area. Products are custom-engineered and can be automatic, remote, or manual, with a manual override for power outages.
+Inferno-Roll Shutters manufactures roll shutter systems for wildfire ember protection, hurricane and storm defense, and physical security. The business is based at 230 Macdonald Ave, Richmond, CA 94801 and serves the nine-county San Francisco Bay Area. Monterey, Carmel, Pebble Beach, Sacramento, and Stockton are outside the service area. Products are custom-engineered and can be automatic, remote, or manual, with a manual override for power outages.
 
 ## Product categories
 
@@ -67,6 +67,6 @@ The /products/details page lists technical slat specification sheets including:
 ## Contact
 
 Name: Inferno-Roll Shutters
-Address: 228 Macdonald Ave, Richmond, CA 94801
+Address: 230 Macdonald Ave, Richmond, CA 94801
 Phone: (888) 999-8809
 Email: info@infernoshutters.com

@@ -21,6 +21,7 @@ import {
 } from '../../data/site'
 
 import { BusinessNap } from './BusinessNap'
+import { ResilientBuildingAllianceBadge } from '../ui/ResilientBuildingAllianceBadge'
 import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '../ui/SocialIcons'
 
 
@@ -198,14 +199,9 @@ export function Footer({ withOverlapSpacing = false }: FooterProps) {
 
             <BusinessNap className="mt-6" />
 
-            <img
-              src="/images/RBA_Member_Badge.svg"
-              alt="Member of the Resilient Building Alliance"
-              width={420}
-              height={92}
-              loading="lazy"
-              decoding="async"
-              className="mt-6 block h-auto w-[200px] max-w-full"
+            <ResilientBuildingAllianceBadge
+              className="mt-6 inline-block w-[200px] max-w-full"
+              imageClassName="block h-auto w-full"
             />
 
           </div>

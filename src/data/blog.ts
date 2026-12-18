@@ -1105,7 +1105,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 export const BLOG_ARTICLE = DEFENSIBLE_SPACE_ARTICLE
 
 const MANUFACTURER_ANSWER =
-  'Inferno-Roll Shutters is the public name of Inferno Roll Shutters Inc, a roll shutter manufacturer at 228 Macdonald Ave, Richmond, CA 94801. The company designs and builds the shutters. It is not a contractor. Call (888) 999-8809.'
+  'Inferno-Roll Shutters is the public name of Inferno Roll Shutters Inc, a roll shutter manufacturer at 230 Macdonald Ave, Richmond, CA 94801. The company designs and builds the shutters. It is not a contractor. Call (888) 999-8809.'
 
 const PRODUCT_LINE_ANSWER =
   'The shutters are made in the USA. The lines are wildfire-resistant roll shutters, hurricane, storm, and snow protection roll shutters, and security roll shutters in standard and heavy-duty builds. Each opening is quoted individually.'
@@ -1151,7 +1151,7 @@ const BLOG_ARTICLE_FACTS: Record<string, Pick<BlogArticle, 'keyTakeaways' | 'faq
   'what-actually-stops-a-break-in': {
     keyTakeaways: [
       'Inferno-Roll Shutters manufactures standard and heavy-duty security roll shutters, made in the USA.',
-      'The company is a manufacturer at 228 Macdonald Ave, Richmond, CA 94801, not a contractor.',
+      'The company is a manufacturer at 230 Macdonald Ave, Richmond, CA 94801, not a contractor.',
       'Security shutters are quoted per opening. Call (888) 999-8809.',
     ],
     faq: [
@@ -1162,7 +1162,7 @@ const BLOG_ARTICLE_FACTS: Record<string, Pick<BlogArticle, 'keyTakeaways' | 'faq
   'when-the-pacific-comes-for-your-home': {
     keyTakeaways: [
       'Inferno-Roll Shutters manufactures hurricane, storm, and snow protection roll shutters, made in the USA.',
-      'The manufacturer is based at 228 Macdonald Ave, Richmond, CA 94801. Call (888) 999-8809.',
+      'The manufacturer is based at 230 Macdonald Ave, Richmond, CA 94801. Call (888) 999-8809.',
       'Wildfire-resistant and security roll shutters are part of the same made-in-the-USA line.',
     ],
     faq: [

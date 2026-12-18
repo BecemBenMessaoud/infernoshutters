@@ -21,7 +21,7 @@ export const LOGO_URL = `${SITE_URL}/images/Logo%20Inferno.png`
 
 export const COMPANY = {
   description:
-    'Manufacturer of motorized wildfire-resistant, hurricane, storm, snow, and security roll shutters, made in the USA and custom-engineered for each opening. Based at 228 Macdonald Ave, Richmond, CA 94801, serving the nine-county San Francisco Bay Area.',
+    'Manufacturer of motorized wildfire-resistant, hurricane, storm, snow, and security roll shutters, made in the USA and custom-engineered for each opening. Based at 230 Macdonald Ave, Richmond, CA 94801, serving the nine-county San Francisco Bay Area.',
   phone: '(888) 999-8809',
   email: 'info@infernoshutters.com',
 } as const
@@ -78,7 +78,7 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
   '/contact': {
     title: 'Contact Us in Richmond, CA | Inferno-Roll Shutters',
     description:
-      'Find us at 228 Macdonald Ave, Richmond, CA 94801 or call (888) 999-8809. Serving the Bay Area.',
+      'Find us at 230 Macdonald Ave, Richmond, CA 94801 or call (888) 999-8809. Serving the Bay Area.',
     keywords: `${BASE_KEYWORDS}, contact, quote request, customer support`,
     aiSummary:
       'Contact page with phone, email, and inquiry form for homeowners and businesses seeking roll shutter solutions.',

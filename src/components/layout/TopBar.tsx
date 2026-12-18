@@ -1,5 +1,5 @@
 import { Mail, MapPin } from 'lucide-react'
-import { EMAIL, PUBLIC_BRAND_NAME, SOCIAL_LINKS } from '../../data/site'
+import { EMAIL, PUBLIC_BRAND_NAME, RESILIENT_BUILDING_ALLIANCE_URL, SOCIAL_LINKS } from '../../data/site'
 import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from '../ui/SocialIcons'
 
 const SOCIAL_ICONS = {
@@ -46,6 +46,44 @@ export function TopBar() {
           </a>
           )
         })}
+
+        <a
+          href={RESILIENT_BUILDING_ALLIANCE_URL}
+          aria-label="Resilient Building Alliance"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center transition-colors hover:text-inferno-400 sm:h-9 sm:w-9"
+        >
+          <svg
+            viewBox="18 21 62 52"
+            className="h-3.5 w-3.5 sm:h-4 sm:w-4"
+            fill="none"
+            aria-hidden
+          >
+            <polyline
+              points="21.74,47.52 49.00,25.48 76.26,47.52"
+              stroke="currentColor"
+              strokeWidth="4.35"
+              strokeLinejoin="miter"
+              strokeMiterlimit="10"
+            />
+            <polyline
+              points="32.18,53.90 49.00,40.56 65.82,53.90"
+              stroke="currentColor"
+              strokeWidth="4.35"
+              strokeLinejoin="miter"
+              strokeMiterlimit="10"
+            />
+            <polyline
+              points="39.14,60.86 49.00,53.03 58.86,60.86"
+              stroke="currentColor"
+              strokeWidth="4.35"
+              strokeLinejoin="miter"
+              strokeMiterlimit="10"
+            />
+            <rect x="22.90" y="66.08" width="52.20" height="4.64" fill="currentColor" />
+          </svg>
+        </a>
       </div>
     </div>
   )

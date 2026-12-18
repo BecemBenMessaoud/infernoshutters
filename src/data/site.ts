@@ -41,20 +41,21 @@ export const EMAIL = 'info@infernoshutters.com'
 export const PUBLIC_BRAND_NAME = 'Inferno-Roll Shutters'
 export const LEGAL_ENTITY_NAME = 'Inferno Roll Shutters Inc'
 export const COMPANY_LINKEDIN_URL = 'https://www.linkedin.com/company/infernorollshutters/'
+export const RESILIENT_BUILDING_ALLIANCE_URL = 'https://www.resilientbuildingalliance.com'
 
 export const BUSINESS_ADDRESS = {
-  streetAddress: '228 Macdonald Ave',
+  streetAddress: '230 Macdonald Ave',
   addressLocality: 'Richmond',
   addressRegion: 'CA',
   postalCode: '94801',
   addressCountry: 'US',
 } as const
 
-export const BUSINESS_ADDRESS_LINE = '228 Macdonald Ave, Richmond, CA 94801'
+export const BUSINESS_ADDRESS_LINE = '230 Macdonald Ave, Richmond, CA 94801'
 
 /**
- * Census Bureau Public Address Ranges geocode for 228 Macdonald Ave, Richmond, CA 94801
- * (matched address: 228 MACDONALD AVE, RICHMOND, CA, 94801).
+ * Census Bureau Public Address Ranges geocode for 230 Macdonald Ave, Richmond, CA 94801
+ * (matched address: 230 MACDONALD AVE, RICHMOND, CA, 94801).
  */
 export const BUSINESS_GEO = {
   latitude: 37.93564,
@@ -63,7 +64,7 @@ export const BUSINESS_GEO = {
 
 export const FAQ_KEY_TAKEAWAYS = [
   'Inferno-Roll Shutters is the public name of Inferno Roll Shutters Inc, a roll shutter manufacturer. The company is not a contractor.',
-  'The address is 228 Macdonald Ave, Richmond, CA 94801. The phone number is (888) 999-8809.',
+  'The address is 230 Macdonald Ave, Richmond, CA 94801. The phone number is (888) 999-8809.',
   'Products are made in the USA: wildfire-resistant roll shutters, hurricane, storm, and snow protection roll shutters, and security roll shutters in standard and heavy-duty builds.',
 ] as const
 

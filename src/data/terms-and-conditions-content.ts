@@ -79,5 +79,5 @@ export const TERMS_AND_CONDITIONS_HTML = `<p><strong>Last Updated:</strong> Augu
 <p>This section is a temporary placeholder and does not constitute final legal information. It should be reviewed and approved by Inferno-Roll Shutters management or legal counsel before publication as a definitive statement.</p>
 <h2>Contact Inferno-Roll Shutters</h2>
 <p>If you have questions about these Terms &amp; Conditions, our products, services, or website, please contact us:</p>
-<p>Inferno Roll Shutters Inc, doing business as Inferno-Roll Shutters<br>228 Macdonald Ave, Richmond, CA 94801<br>Phone: <a href="tel:+18889998809">(888) 999-8809</a><br>Email: <a href="mailto:info@infernoshutters.com">info@infernoshutters.com</a></p>
+<p>Inferno Roll Shutters Inc, doing business as Inferno-Roll Shutters<br>230 Macdonald Ave, Richmond, CA 94801<br>Phone: <a href="tel:+18889998809">(888) 999-8809</a><br>Email: <a href="mailto:info@infernoshutters.com">info@infernoshutters.com</a></p>
 <p>You may also visit our <a href="/contact">contact page</a> for additional ways to reach Inferno-Roll Shutters.</p>` as const
