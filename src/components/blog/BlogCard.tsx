@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { BlogArticle, BlogComingSoonCard } from '../../data/blog'
 import { PHONE_HREF } from '../../data/site'
@@ -17,34 +18,30 @@ export function BlogCard({ article }: BlogCardProps) {
   const excerpt = article.cardExcerpt ?? article.excerpt
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[15px] border border-gray-200 bg-white shadow-[0_4px_16px_rgba(11,29,61,0.09)] transition hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(11,29,61,0.13)]">
-      <div
-        className={`relative h-[118px] ${CARD_ART_CLASSES[article.cardAccent]}`}
-        aria-hidden
-      >
-        <span className="absolute bottom-2 right-3.5 text-[2.5rem] leading-none opacity-90">
-          {article.cardGlyph}
-        </span>
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white">
+      <div className={`relative h-28 ${CARD_ART_CLASSES[article.cardAccent]}`} aria-hidden>
+        <span className="absolute bottom-2 right-3 text-4xl leading-none">{article.cardGlyph}</span>
       </div>
 
-      <div className="flex flex-1 flex-col px-[22px] pb-6 pt-5">
-        <span className="inline-flex w-fit rounded-full bg-[#eef2f7] px-2.5 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.08em] text-navy-900">
+      <div className="flex flex-1 flex-col p-5">
+        <span className="inline-flex w-fit rounded-full bg-[#fde8dc] px-3 py-1 text-xs font-semibold text-inferno-600">
           {article.category}
         </span>
 
-        <h2 className="mt-3 text-[1.16rem] font-bold leading-snug text-navy-900">
+        <h2 className="mt-3 text-lg font-bold leading-snug text-navy-900">
           <Link to={`/blog/${article.slug}`} className="hover:text-inferno-500">
             {title}
           </Link>
         </h2>
 
-        <p className="mt-2 flex-1 text-[0.92rem] leading-relaxed text-gray-500">{excerpt}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{excerpt}</p>
 
         <Link
           to={`/blog/${article.slug}`}
-          className="mt-4 inline-flex text-[0.9rem] font-bold text-inferno-600 hover:text-inferno-700"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-inferno-600 hover:text-inferno-700"
         >
-          Read more →
+          Read more
+          <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
     </article>

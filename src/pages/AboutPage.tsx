@@ -7,60 +7,76 @@ export function AboutPage() {
     <main>
       <section className="bg-navy-900 py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl">
-            <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-              About Inferno-Roll Shutters
-            </h1>
-            <p className="mt-6 max-w-5xl text-sm leading-relaxed text-gray-200 sm:text-base lg:text-lg">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-16">
+            <div>
+              <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+                About Inferno-Roll Shutters
+              </h1>
+              <div className="mt-4 h-[3px] w-12 bg-inferno-500" aria-hidden />
+            </div>
+            <p className="text-base leading-relaxed text-white sm:text-lg">
               Inferno provides premium protection for homes and businesses through the design and
               installation of advanced roll shutter systems for residential and commercial
-              properties. Proudly made in the United States, our patent-pending products set a
-              new standard in America, shaped by research and development, precision engineering,
-              and a strong commitment to quality. Thoughtfully designed to safeguard your
-              property and the people who matter most, our shutters offer protection against
-              wildfire, severe weather, snowstorms, and security threats. Through strict
-              production standards and partnerships with certified suppliers, we ensure dependable
-              quality from material selection to final assembly. From the first consultation to
-              final installation, our process is centered on clarity, precision, and professional
-              support. Inferno delivers customizable, long-lasting shutter systems created to meet
-              diverse project needs with confidence, comfort, and peace of mind.
+              properties.
+            </p>
+          </div>
+
+          <p className="mt-8 text-sm leading-relaxed text-gray-300 sm:text-base md:hidden">
+            Proudly made in the United States, our patent-pending products set a new standard in
+            America, shaped by research and development, precision engineering, and a strong
+            commitment to quality. Thoughtfully designed to safeguard your property and the people
+            who matter most, our shutters offer protection against wildfire, severe weather,
+            snowstorms, and security threats. Through strict production standards and partnerships
+            with certified suppliers, we ensure dependable quality from material selection to final
+            assembly. From the first consultation to final installation, our process is centered on
+            clarity, precision, and professional support. Inferno delivers customizable, long-lasting
+            shutter systems created to meet diverse project needs with confidence, comfort, and peace
+            of mind.
+          </p>
+          <div className="mt-8 hidden gap-10 text-sm leading-relaxed text-gray-300 sm:text-base md:grid md:grid-cols-2">
+            <p>
+              Proudly made in the United States, our patent-pending products set a new standard in
+              America, shaped by research and development, precision engineering, and a strong
+              commitment to quality. Thoughtfully designed to safeguard your property and the people
+              who matter most, our shutters offer protection against wildfire, severe weather,
+              snowstorms, and security threats. Through strict production
+            </p>
+            <p>
+              standards and partnerships with certified suppliers, we ensure dependable quality from
+              material selection to final assembly. From the first consultation to final
+              installation, our process is centered on clarity, precision, and professional support.
+              Inferno delivers customizable, long-lasting shutter systems created to meet diverse
+              project needs with confidence, comfort, and peace of mind.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-14 lg:py-20">
+      <section className="bg-white py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center text-2xl font-bold text-navy-900 sm:text-3xl">
             Accreditations &amp; Certifications
           </h2>
 
-          <div className="mt-8 flex justify-center px-4 sm:mt-10">
-            <div className="flex w-full max-w-[52rem] flex-wrap items-center justify-center gap-4 rounded-lg bg-[#ececec] px-4 py-6 sm:gap-6 sm:px-10 sm:py-8 lg:px-14">
-              {ABOUT_ACCREDITATIONS.map((item) => (
-                <span
-                  key={item.label}
-                  className={`text-center text-base font-bold leading-tight sm:text-xl lg:text-[1.35rem] ${
-                    item.tone === 'red'
-                      ? 'text-[#d62828]'
-                      : item.tone === 'green'
-                        ? 'text-[#2a9d3a]'
-                        : 'text-navy-900'
-                  }`}
-                >
-                  {item.label}
-                </span>
-              ))}
-            </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {ABOUT_ACCREDITATIONS.map((item) => (
+              <span
+                key={item.label}
+                className="inline-flex min-h-12 min-w-[7.5rem] items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-bold text-navy-900 shadow-[0_6px_18px_rgba(0,26,61,0.08)] sm:min-w-[8.5rem] sm:text-base"
+              >
+                {item.label === 'intertek' ? 'Intertek' : item.label}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white pb-14 lg:pb-20">
+      <section className="bg-white pb-14 lg:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-center gap-8 rounded-[1.5rem] bg-[#f3f0ea] px-6 py-8 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-10">
             <div>
               <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl">Warranty Overview</h2>
+              <div className="mt-3 h-[3px] w-12 bg-inferno-500" aria-hidden />
               <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base">
                 Inferno-Roll shutter systems are backed by warranty coverage designed to protect
                 your investment. Coverage details vary by product line and installation package,
@@ -68,21 +84,19 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div className="flex min-h-[320px] items-center justify-center rounded-xl bg-gray-100 p-6 sm:min-h-[380px] lg:min-h-[420px]">
-              <div className="text-center">
-                <img
-                  src="/images/statesFinal.png"
-                  alt="Map showing Inferno-Roll roll shutter service coverage across the United States"
-                  width={640}
-                  height={400}
-                  loading="lazy"
-                  decoding="async"
-                  className="mx-auto mb-4 w-full max-w-md object-contain sm:max-w-lg lg:max-h-80 lg:max-w-xl"
-                />
-                <div className="flex items-center justify-center gap-2 text-sm font-medium text-gray-600">
-                  <Map className="h-4 w-4" />
-                  <span>US Coverage Map</span>
-                </div>
+            <div className="rounded-2xl bg-white p-2 shadow-[0_8px_24px_rgba(0,26,61,0.06)] sm:p-3">
+              <img
+                src="/images/statesFinal.png"
+                alt="Map showing Inferno-Roll roll shutter service coverage across the United States"
+                width={640}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="mx-auto h-auto w-full max-h-[17rem] object-contain sm:max-h-[22rem] lg:max-h-[24rem]"
+              />
+              <div className="mt-3 flex items-center justify-center gap-2 text-sm font-medium text-gray-600">
+                <Map className="h-4 w-4" />
+                <span>US Coverage Map</span>
               </div>
             </div>
           </div>
@@ -92,13 +106,14 @@ export function AboutPage() {
       <section className="bg-navy-900 py-16 text-center lg:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-white sm:text-3xl lg:text-4xl">Service Areas</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
+          <div className="mx-auto mt-3 h-[3px] w-12 bg-inferno-500" aria-hidden />
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-gray-300 sm:text-base">
             Inferno-Roll Shutters is expanding. Discover opportunities in wildfire and security home
             protection.
           </p>
           <Link
             to="/quote"
-            className="mt-8 inline-block rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
+            className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
           >
             Request a Quote
           </Link>

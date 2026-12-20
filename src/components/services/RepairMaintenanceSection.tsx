@@ -1,12 +1,16 @@
 import { useState } from 'react'
+import { Calendar, Search, Wrench } from 'lucide-react'
 import { REPAIR_SERVICE_CARDS } from '../../data/services'
 import { RepairServiceCallModal } from './RepairServiceCallModal'
 
-const CARD_TONES = {
-  brown: 'bg-[#8a7355]',
-  blue: 'bg-[#5c6d7a]',
-  olive: 'bg-[#6b6b4e]',
+const REPAIR_ICONS = {
+  wrench: Wrench,
+  calendar: Calendar,
+  search: Search,
 } as const
+
+const serviceButtonClassName =
+  'inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-md bg-inferno-500 px-6 text-sm font-bold text-white transition hover:bg-inferno-600'
 
 export function RepairMaintenanceSection() {
   const [isServiceCallModalOpen, setIsServiceCallModalOpen] = useState(false)
@@ -15,48 +19,40 @@ export function RepairMaintenanceSection() {
     <>
       <section id="services-repair" className="scroll-mt-24 bg-navy-900 py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">Repair &amp; Maintenance</h2>
-            <p className="text-sm leading-relaxed text-gray-300 sm:text-base lg:max-w-xl lg:justify-self-end">
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">Repair &amp; Maintenance</h2>
+          <div className="mt-3 h-[3px] w-12 bg-inferno-500" aria-hidden />
+
+          <div className="mt-4 flex flex-col items-start gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-[40rem] text-sm leading-relaxed text-gray-300 sm:text-base">
               Keep your Inferno-Roll shutters operating reliably with emergency repairs, scheduled
               maintenance plans, and preventive inspections designed for wildfire and storm
               readiness.
             </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {REPAIR_SERVICE_CARDS.map((card) => (
-              <article
-                key={card.title}
-                className={`flex flex-col items-center rounded-lg p-6 text-center text-white ${CARD_TONES[card.tone]}`}
-              >
-                <div className="flex w-full items-center justify-center">
-                  <img
-                    src={card.iconSrc}
-                    alt={`${card.title} service icon`}
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-14 w-14 object-contain sm:h-16 sm:w-16"
-                  />
-                </div>
-                <h3 className="mt-4 text-lg font-bold">{card.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/90">
-                  {card.description}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
             <button
               type="button"
               onClick={() => setIsServiceCallModalOpen(true)}
-              className="inline-block rounded-md bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600 sm:px-10"
+              className={serviceButtonClassName}
             >
               Request Service Call
             </button>
+          </div>
+
+          <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">
+            {REPAIR_SERVICE_CARDS.map((card) => {
+              const Icon = REPAIR_ICONS[card.icon]
+              return (
+                <article
+                  key={card.title}
+                  className="flex h-full flex-col rounded-2xl border border-white/12 bg-[#0d2244] p-6 text-left"
+                >
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#07152e] text-inferno-500">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold text-white">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-300">{card.description}</p>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>

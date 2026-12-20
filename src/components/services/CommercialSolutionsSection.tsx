@@ -1,91 +1,56 @@
 import { useState } from 'react'
+import { Building2, Handshake } from 'lucide-react'
 import { COMMERCIAL_CARDS } from '../../data/services'
 import { RepairServiceCallModal } from './RepairServiceCallModal'
 
-const COMMERCIAL_TONES = {
-  blue: 'bg-[#4a6278]',
-  brown: 'bg-[#8a7355]',
+const COMMERCIAL_ICONS = {
+  building: Building2,
+  handshake: Handshake,
 } as const
 
-function CommercialCard({
-  title,
-  description,
-  iconSrc,
-  tone,
-  className = '',
-}: {
-  title: string
-  description: string
-  iconSrc: string
-  tone: keyof typeof COMMERCIAL_TONES
-  className?: string
-}) {
-  return (
-    <article
-      className={`flex h-full flex-col items-center justify-center rounded-lg px-4 py-5 text-center text-white sm:px-5 ${COMMERCIAL_TONES[tone]} ${className}`}
-    >
-      <div className="flex w-full items-center justify-center">
-        <img src={iconSrc} alt={`${title} icon`} width={56} height={56} loading="lazy" decoding="async" className="h-12 w-12 object-contain sm:h-14 sm:w-14" />
-      </div>
-      <h3 className="mt-3 text-base font-bold sm:text-lg">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-white/90">{description}</p>
-    </article>
-  )
-}
+const wholesaleButtonClassName =
+  'inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-md bg-inferno-500 px-6 text-sm font-bold text-white transition hover:bg-inferno-600'
 
 export function CommercialSolutionsSection() {
   const [isCommercialModalOpen, setIsCommercialModalOpen] = useState(false)
-  const multiSiteCard = COMMERCIAL_CARDS[0]
-  const contractorCard = COMMERCIAL_CARDS[1]
 
   return (
     <>
-      <section
-        id="services-commercial"
-        className="relative scroll-mt-24 bg-navy-900 py-14 lg:py-20"
-      >
+      <section id="services-commercial" className="relative scroll-mt-24 bg-navy-900 py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">Commercial Solutions</h2>
-            <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">Commercial Solutions</h2>
+          <div className="mt-3 h-[3px] w-12 bg-inferno-500" aria-hidden />
+
+          <div className="mt-4 flex flex-col items-start gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <p className="max-w-[40rem] text-sm leading-relaxed text-gray-300 sm:text-base">
               Scalable roll shutter programs for contractors, property managers, and multi-site
               operators with dedicated support, documentation, and volume pricing.
             </p>
+            <button
+              type="button"
+              onClick={() => setIsCommercialModalOpen(true)}
+              className={wholesaleButtonClassName}
+            >
+              Talk to Wholesale Team
+            </button>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
-            <CommercialCard
-              title={multiSiteCard.title}
-              description={multiSiteCard.description}
-              iconSrc={multiSiteCard.iconSrc}
-              tone={multiSiteCard.tone}
-            />
-
-            <CommercialCard
-              title={contractorCard.title}
-              description={contractorCard.description}
-              iconSrc={contractorCard.iconSrc}
-              tone={contractorCard.tone}
-            />
-
-            <div aria-hidden className="min-h-0" />
-
-            <div className="md:col-start-2 lg:col-start-2 lg:row-start-2">
-              <button
-                type="button"
-                onClick={() => setIsCommercialModalOpen(true)}
-                className="min-h-11 w-full rounded-md bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600 sm:px-10"
-              >
-                Talk to Wholesale Team
-              </button>
-            </div>
-
-            <p
-              className="w-full text-balance px-2 text-center text-xl font-bold leading-snug text-white sm:text-3xl lg:col-span-3 lg:col-start-1 lg:row-start-3 lg:text-4xl"
-              style={{ color: '#ffffff' }}
-            >
-              Schedule Your Onsite Estimate Today!
-            </p>
+          <div className="mt-10 grid items-stretch gap-5 md:grid-cols-2">
+            {COMMERCIAL_CARDS.map((card) => {
+              const Icon = COMMERCIAL_ICONS[card.icon]
+              return (
+                <article
+                  key={card.title}
+                  className="flex h-full flex-col rounded-2xl border border-white/12 bg-[#0d2244] p-6 text-left"
+                >
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#07152e] text-inferno-500">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold text-white">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-300">{card.description}</p>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>

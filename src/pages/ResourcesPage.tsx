@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { PHONE, PHONE_HREF } from '../data/site'
 import {
   GuideAccordionItem,
   GuideArticle,
@@ -30,17 +32,25 @@ export function ResourcesPage() {
 
       <section className="bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <article className="mb-8 rounded-xl border border-gray-200 bg-gray-50 p-6">
-            <h2 className="text-xl font-bold text-navy-900">El Niño storm preparation</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700 sm:text-base">
-              Prepare windows and doors before a Pacific storm, then review shutter operation and
-              installation.
-            </p>
+          <article className="mb-8 flex flex-col gap-6 rounded-[1.5rem] bg-navy-900 px-6 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-inferno-500">
+                El Niño Guide
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                El Niño storm preparation
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-gray-300 sm:text-base">
+                Prepare windows and doors before a Pacific storm, then review shutter operation and
+                installation.
+              </p>
+            </div>
             <Link
               to="/el-nino-storm-preparation"
-              className="mt-4 inline-flex text-sm font-semibold text-inferno-600 underline hover:text-inferno-700"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:border-white md:self-center"
             >
-              Read the guide
+              Read the El Niño guide
+              <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </article>
           <div className="space-y-3">
@@ -241,25 +251,32 @@ export function ResourcesPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-inferno-500 py-14 lg:py-16">
-        <div
-          className="absolute bottom-0 left-0 h-0 w-0 border-b-[56px] border-r-[72px] border-b-transparent border-r-navy-900"
-          aria-hidden
-        />
-        <div
-          className="absolute bottom-0 right-0 h-0 w-0 border-b-[56px] border-l-[72px] border-b-transparent border-l-white"
-          aria-hidden
-        />
-        <div className="relative z-10 px-4 text-center">
-          <p className="mb-6 text-lg font-semibold text-white sm:text-xl">
-            Don&apos;t wait until it&apos;s too late!
-          </p>
-          <Link
-            to="/quote"
-            className="inline-block w-full max-w-xs rounded border-2 border-white px-10 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-inferno-500 sm:w-auto sm:text-base"
-          >
-            Request a Free Estimate
-          </Link>
+      <section className="bg-white pb-12 lg:pb-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[1.5rem] bg-navy-900 px-6 py-8 sm:px-8">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              Don&apos;t wait until it&apos;s too late!
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
+              Request a free estimate online, or call and talk with our team.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                to="/quote"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-inferno-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-inferno-600"
+              >
+                Request a Free Estimate
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <a
+                href={PHONE_HREF}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:border-white"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                Call {PHONE}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

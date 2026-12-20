@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronDown, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { KeyTakeaways } from '../components/blog/ArticleFacts'
 import { FaqHero } from '../components/faq/FaqHero'
-import { CONTACT_FAQ_ITEMS, FAQ_KEY_TAKEAWAYS } from '../data/site'
+import { CONTACT_FAQ_ITEMS, FAQ_KEY_TAKEAWAYS, PHONE, PHONE_HREF } from '../data/site'
 
 export function FaqPage() {
   const [openItems, setOpenItems] = useState<Set<number>>(new Set())
@@ -65,18 +65,32 @@ export function FaqPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-inferno-500 py-14 lg:py-16">
-        <div
-          className="absolute bottom-0 left-0 h-0 w-0 border-b-[56px] border-r-[72px] border-b-transparent border-r-navy-900"
-          aria-hidden
-        />
-        <div className="relative z-10 flex justify-center px-4">
-          <Link
-            to="/quote"
-            className="w-full max-w-xs rounded border-2 border-white px-10 py-3 text-center text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white hover:text-inferno-500 sm:w-auto sm:text-base"
-          >
-            Request a Quote
-          </Link>
+      <section className="bg-white pb-12 lg:pb-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[1.5rem] bg-navy-900 px-6 py-8 sm:px-8">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              Don&apos;t wait until it&apos;s too late!
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
+              Request a free estimate online, or call and talk with our team.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                to="/quote"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-inferno-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-inferno-600"
+              >
+                Request a Free Estimate
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <a
+                href={PHONE_HREF}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:border-white"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                Call {PHONE}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

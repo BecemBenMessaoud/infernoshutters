@@ -1,76 +1,83 @@
 import { useState } from 'react'
-import { Star } from 'lucide-react'
+import { ArrowRight, Home, ShieldCheck, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { INSTALLATION_TRUST_BADGES } from '../../data/services'
 import { InstallationAssessmentModal } from './InstallationAssessmentModal'
-import { ServiceImagePlaceholder } from './ServiceImagePlaceholder'
 
-const PROOF_IMAGE_SIZE =
-  'h-[220px] w-full max-w-[340px] shrink-0 md:h-[224px] md:w-[320px] md:max-w-none xl:h-[230px] xl:w-[348px]'
-
-function TrustBadge({ label }: { label: string }) {
-  return (
-    <div className="flex h-[140px] w-full max-w-[130px] shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-navy-900 bg-white px-2.5 text-center sm:h-[148px] sm:w-[136px] lg:h-[152px] lg:w-[142px]">
-      <div className="flex items-end justify-center gap-0.5 text-inferno-500">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <Star
-            key={index}
-            className={`h-2.5 w-2.5 fill-inferno-500 text-inferno-500 ${
-              index === 0 || index === 4
-                ? '-translate-y-0.5'
-                : index === 2
-                  ? 'translate-y-0.5'
-                  : ''
-            }`}
-          />
-        ))}
-      </div>
-      <p className="mt-2 text-[10px] font-bold leading-tight text-navy-900 sm:text-[11px]">
-        {label}
-      </p>
-    </div>
-  )
-}
+const TRUST_ICONS = [Users, Home, ShieldCheck] as const
 
 export function InstallationProofSection() {
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false)
 
   return (
     <>
-      <section className="bg-white py-14 lg:py-16">
+      <section className="bg-white py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-8 lg:gap-10">
-            <div className="flex w-full flex-col items-center gap-6 xl:flex-row xl:flex-nowrap xl:items-center xl:justify-center xl:gap-6">
-              <div className="flex w-full flex-col items-center justify-center gap-4 md:w-auto md:flex-row md:gap-5">
-                <ServiceImagePlaceholder
-                  src="/images/shutter-installation.png"
-                  alt="Roller shutter installation"
-                  label="Shutter Installation"
-                  className={`${PROOF_IMAGE_SIZE} overflow-hidden rounded-xl`}
-                />
-                <ServiceImagePlaceholder
-                  src="/images/installer.png"
-                  alt="Inferno installer mounting rolling shutters"
-                  label="Installer"
-                  className={`${PROOF_IMAGE_SIZE} overflow-hidden rounded-xl`}
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 xl:flex-nowrap">
-                {INSTALLATION_TRUST_BADGES.map((badge) => (
-                  <TrustBadge key={badge} label={badge} />
-                ))}
-              </div>
+          <div className="rounded-[1.5rem] bg-[#f3f0ea] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+            <div className="grid gap-4 md:grid-cols-2">
+              <img
+                src="/images/shutter-installation.png"
+                alt="Roller shutters installed on a home"
+                width={640}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="h-[200px] w-full rounded-2xl object-cover object-center sm:h-[240px] lg:h-[260px]"
+              />
+              <img
+                src="/images/installer.png"
+                alt="Inferno installer mounting rolling shutters"
+                width={640}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="h-[200px] w-full rounded-2xl object-cover object-center sm:h-[240px] lg:h-[260px]"
+              />
             </div>
 
-            <div className="flex w-full justify-center">
+            <div className="mt-4 grid gap-4 rounded-2xl bg-white px-5 py-5 sm:grid-cols-3 sm:items-center sm:gap-6 sm:px-8">
+              {INSTALLATION_TRUST_BADGES.map((badge, index) => {
+                const Icon = TRUST_ICONS[index]
+                return (
+                  <div key={badge} className="flex items-center gap-3">
+                    <Icon className="h-6 w-6 shrink-0 text-inferno-500" strokeWidth={1.75} aria-hidden />
+                    <p className="text-sm font-bold leading-snug text-navy-900">{badge}</p>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="mt-6 flex justify-center">
               <button
                 type="button"
                 onClick={() => setIsAssessmentModalOpen(true)}
-                className="inline-block min-h-11 rounded-md bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600 sm:px-10"
+                className="inline-flex min-h-11 items-center rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
               >
                 Site Assessment
               </button>
             </div>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-6 rounded-[1.5rem] bg-navy-900 px-6 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-inferno-500">
+                El Niño Guide · Step 2
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                Pre-storm shutter inspection
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-gray-300 sm:text-base">
+                Step 2 of the El Niño guide is checking shutter operation before a storm. Review wear,
+                corrosion, and alignment so the shutters close when you need them.
+              </p>
+            </div>
+            <Link
+              to="/el-nino-storm-preparation"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-white/35 px-5 py-3 text-sm font-semibold text-white transition hover:border-white lg:self-center"
+            >
+              Read the El Niño guide
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
           </div>
         </div>
       </section>

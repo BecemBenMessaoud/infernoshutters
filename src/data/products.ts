@@ -7,6 +7,8 @@ export const PRODUCT_OVERVIEW_CARDS = [
     image: '/images/products/overview-standard.png',
     illustration: '/images/products/standard-security.png',
     detailHref: '/products/standard-security',
+    icon: 'lock' as const,
+    tags: ['Residential', 'Small commercial'],
   },
   {
     id: 'hurricane-storm',
@@ -16,6 +18,8 @@ export const PRODUCT_OVERVIEW_CARDS = [
     image: '/images/products/overview-hurricane-storm.png',
     illustration: '/images/products/hurricane-storm.png',
     detailHref: '/products/hurricane-storm',
+    icon: 'wind' as const,
+    tags: ['Severe weather', 'Coastal'],
   },
   {
     id: 'heavy-duty',
@@ -25,6 +29,8 @@ export const PRODUCT_OVERVIEW_CARDS = [
     image: '/images/products/overview-heavy-duty.png',
     illustration: '/images/products/heavy-duty-security.png',
     detailHref: '/products/heavy-duty',
+    icon: 'shield' as const,
+    tags: ['Theft deterrence', 'High-risk areas'],
   },
   {
     id: 'fire-resistant',
@@ -34,6 +40,8 @@ export const PRODUCT_OVERVIEW_CARDS = [
     image: '/images/products/overview-fire-resistant.png',
     illustration: '/images/products/fire-resistant.png',
     detailHref: '/products/fire-resistant',
+    icon: 'flame' as const,
+    tags: ['Ember protection', 'Insulation'],
   },
 ] as const
 

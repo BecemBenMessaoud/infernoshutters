@@ -23,22 +23,19 @@ export const REPAIR_SERVICE_CARDS = [
     title: 'Emergency Repairs',
     description:
       'Fast-response service for storm damage, motor failure, and stuck shutters when protection cannot wait.',
-    tone: 'brown' as const,
-    iconSrc: '/images/services/repair-emergency.png',
+    icon: 'wrench' as const,
   },
   {
     title: 'Annual Maintenance Plans',
     description:
       'Scheduled tune-ups, lubrication, and system checks to keep shutters operating smoothly year-round.',
-    tone: 'blue' as const,
-    iconSrc: '/images/services/repair-annual.png',
+    icon: 'calendar' as const,
   },
   {
     title: 'Preventive Inspections',
     description:
       'Detailed inspections before fire and storm season to catch wear, corrosion, or alignment issues early.',
-    tone: 'olive' as const,
-    iconSrc: '/images/services/repair-prevention.png',
+    icon: 'search' as const,
   },
 ] as const
 
@@ -70,15 +67,13 @@ export const COMMERCIAL_CARDS = [
     title: 'Multi-Site Programs',
     description:
       'Coordinated roll shutter deployment across retail, industrial, and portfolio properties.',
-    iconSrc: '/images/services/commercial-multi-site.png',
-    tone: 'blue' as const,
+    icon: 'building' as const,
   },
   {
     title: 'Contractor Partnerships',
     description:
       'Builder and GC programs with dedicated specs, pricing, and installation support.',
-    iconSrc: '/images/services/commercial-contractor.png',
-    tone: 'brown' as const,
+    icon: 'handshake' as const,
   },
 ] as const
 

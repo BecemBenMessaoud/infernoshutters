@@ -87,10 +87,12 @@ export function BlogIndexPage() {
           </div>
 
           <BlogSectionLabel>Latest Articles</BlogSectionLabel>
-          <div className="grid gap-[26px] sm:grid-cols-2 lg:grid-cols-3">
-            {latestArticles.map((article) => (
-              <BlogCard key={article.slug} article={article} />
-            ))}
+          <div className="rounded-[1.5rem] bg-[#f3f0ea] p-4 sm:p-6">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {latestArticles.map((article) => (
+                <BlogCard key={article.slug} article={article} />
+              ))}
+            </div>
           </div>
 
           <aside className="mt-12 rounded-2xl bg-navy-900 p-6 text-white sm:p-8">
