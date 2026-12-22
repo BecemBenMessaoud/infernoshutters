@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PRERENDER_ROUTES, SITE_URL } from './seo-routes.mjs'
+import { PRERENDER_ROUTES, SITE_URL, SITEMAP_ENTRIES } from './seo-routes.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, '..')
@@ -44,6 +44,31 @@ const sitemap = read(join(root, 'public', 'sitemap.xml'))
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
 if (sitemapUrls.length < 10) {
   errors.push(`Sitemap has only ${sitemapUrls.length} URLs`)
+}
+if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) {
+  errors.push('sitemap.xml must be a urlset sitemap, not a HubSpot or HTML sitemap')
+}
+const expectedSitemapUrls = SITEMAP_ENTRIES.map(({ loc }) =>
+  loc === '/' ? `${SITE_URL}/` : `${SITE_URL}${loc}`,
+)
+if (sitemapUrls.length !== expectedSitemapUrls.length) {
+  errors.push(
+    `Sitemap has ${sitemapUrls.length} URLs (expected ${expectedSitemapUrls.length} from seo-routes.mjs)`,
+  )
+}
+const sitemapUrlSet = new Set(sitemapUrls)
+if (sitemapUrlSet.size !== sitemapUrls.length) {
+  errors.push('sitemap.xml contains duplicate URLs')
+}
+for (const expected of expectedSitemapUrls) {
+  if (!sitemapUrlSet.has(expected)) {
+    errors.push(`sitemap.xml missing ${expected}`)
+  }
+}
+for (const url of sitemapUrls) {
+  if (/hubspot|hs-sites|content\.infernoshutters\.com/i.test(url)) {
+    errors.push(`sitemap.xml must not list a HubSpot URL: ${url}`)
+  }
 }
 
 // 2. Verify robots.txt references sitemap
@@ -175,6 +200,11 @@ for (const claim of ['aggregateRating', 'priceCurrency', 'openingHours', 'review
   if (structuredData.includes(claim)) {
     errors.push(`structuredData.ts must not include unverified claim field "${claim}"`)
   }
+}
+if (/\boffers\s*:/.test(structuredData) && !structuredData.includes('price')) {
+  errors.push(
+    'structuredData.ts must not include Product offers without a real price; quote-based shutters should omit offers',
+  )
 }
 if (structuredData.includes('SearchAction')) {
   errors.push('structuredData.ts should not include SearchAction (no site search implemented)')
@@ -313,6 +343,14 @@ if (existsSync(distDir) && prerenderComplete) {
       if (!html.includes('"@type":"Product"')) {
         errors.push(`Prerendered ${route} is missing Product JSON-LD`)
       }
+    }
+
+    if (
+      (route === '/products/overview' || route.startsWith('/products/')) &&
+      html.includes('"offers"') &&
+      !html.includes('"price"')
+    ) {
+      errors.push(`Prerendered ${route} has Product offers without a price`)
     }
 
     if (route === '/products/details') {

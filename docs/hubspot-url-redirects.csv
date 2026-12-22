@@ -1,0 +1,17 @@
+original url,redirect to,redirect type,redirect style,priority,match query strings,ignore trailing slash,ignore protocol,disable if page exists,note
+https://www.content.infernoshutters.com/roll-shutters-san-francisco-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-los-angeles-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-richmond-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-oakland-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-berkeley-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-san-jose-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-pacific-palisades-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-malibu-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-sacramento-ca,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/roll-shutters-lake-tahoe,https://www.infernoshutters.com/about,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Relate leftover HubSpot city page to the main website
+https://www.content.infernoshutters.com/inferno-beach-protection-guide,https://www.infernoshutters.com/blog/when-the-pacific-comes-for-your-home,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Send unpublished HubSpot beach guide to the matching main-site article
+https://www.content.infernoshutters.com/el-nino-storm-preparation,https://www.infernoshutters.com/el-nino-storm-preparation,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Send unpublished HubSpot El Nino page to the main-site guide
+https://www.content.infernoshutters.com/el-nino-storm-preparation-new-draft,https://www.infernoshutters.com/el-nino-storm-preparation,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Send old HubSpot El Nino draft URL to the main-site guide
+https://www.content.infernoshutters.com/stainless-steel-roll-shutters,https://www.infernoshutters.com/products/details,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Send unpublished HubSpot product page to main-site specifications
+https://www.content.infernoshutters.com/home,https://www.infernoshutters.com/,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Send leftover HubSpot home URL to the main website
+https://www.content.infernoshutters.com/contact-us,https://www.infernoshutters.com/contact,STANDARD,301,10,FALSE,TRUE,TRUE,FALSE,Send leftover HubSpot contact URL to the main website

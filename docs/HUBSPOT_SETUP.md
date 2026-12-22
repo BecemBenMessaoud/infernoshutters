@@ -64,6 +64,8 @@ After adding any of these variables, **redeploy** the Vercel project.
 3. Add / verify domains:
    - `www.infernoshutters.com`
    - `infernoshutters.com`
+4. Keep HubSpot for CRM and tracking only. Do not submit `https://www.content.infernoshutters.com/sitemap.xml` in Search Console. The only sitemap Google should read is `https://www.infernoshutters.com/sitemap.xml`.
+5. Leave leftover HubSpot landing pages unpublished. Permanent redirects send `www.content.infernoshutters.com` URLs to the matching pages on `https://www.infernoshutters.com`. The redirect map is in `docs/hubspot-url-redirects.csv`.
 
 ### 3. Verify CRM sync (after deploy)
 

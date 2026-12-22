@@ -107,9 +107,11 @@ export function AboutPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-white sm:text-3xl lg:text-4xl">Service Areas</h2>
           <div className="mx-auto mt-3 h-[3px] w-12 bg-inferno-500" aria-hidden />
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-gray-300 sm:text-base">
-            Inferno-Roll Shutters is expanding. Discover opportunities in wildfire and security home
-            protection.
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
+            Inferno-Roll Shutters is based at 230 Macdonald Ave, Richmond, CA 94801 and serves the
+            nine-county San Francisco Bay Area: Sonoma, Napa, Solano, Marin, San Francisco, San Mateo,
+            Contra Costa, Alameda, and Santa Clara. Local coverage includes Richmond, Oakland,
+            Berkeley, San Francisco, and San Jose.
           </p>
           <Link
             to="/quote"

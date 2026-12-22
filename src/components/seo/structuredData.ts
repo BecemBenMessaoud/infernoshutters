@@ -201,12 +201,6 @@ export function productSchema(slug: ProductDetailSlug): JsonLd | null {
     manufacturer: { '@id': LOCAL_BUSINESS_ID },
     url: absoluteUrl(`/products/${slug}`),
     category: 'Roll Shutters',
-    offers: {
-      '@type': 'Offer',
-      url: absoluteUrl('/quote'),
-      availability: 'https://schema.org/InStock',
-      seller: { '@id': LOCAL_BUSINESS_ID },
-    },
   }
 }
 

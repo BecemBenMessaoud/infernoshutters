@@ -16,9 +16,12 @@ Run `npm run validate-seo` after every build. The build pipeline runs this autom
 ## Phase 2 — Search Console (manual)
 
 - [ ] Verify domain in [Google Search Console](https://search.google.com/search-console)
-- [ ] Submit `https://www.infernoshutters.com/sitemap.xml`
+- [ ] Submit only `https://www.infernoshutters.com/sitemap.xml`
+- [ ] Remove any HubSpot sitemap, including `https://www.content.infernoshutters.com/sitemap.xml`
 - [ ] Verify in [Bing Webmaster Tools](https://www.bing.com/webmasters)
 - [ ] Monitor indexing, Core Web Vitals, and crawl errors monthly
+
+HubSpot must not publish a second sitemap for this brand. The content subdomain still belongs to HubSpot. Unpublish leftover HubSpot pages, or redirect that host to `https://www.infernoshutters.com`, then delete the HubSpot sitemap from Search Console.
 
 ## Phase 3 — Content (ongoing)
 
