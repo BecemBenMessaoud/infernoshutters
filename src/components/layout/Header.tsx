@@ -122,7 +122,7 @@ export function Header() {
           />
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-end gap-4 lg:flex lg:gap-5 xl:gap-6">
+        <nav aria-label="Main navigation" className="hidden flex-1 items-center justify-end gap-4 xl:flex xl:gap-6">
           {navLinks.map((link) =>
             isDropdownNavLabel(link.label) ? (() => {
               const dropdownLabel = link.label
@@ -189,7 +189,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-gray-200 text-gray-700 lg:hidden"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-gray-200 text-gray-700 xl:hidden"
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen((open) => !open)}
@@ -199,7 +199,7 @@ export function Header() {
       </div>
 
       {mobileMenuOpen ? (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40 xl:hidden">
           <button
             type="button"
             className="absolute inset-0 bg-black/40"

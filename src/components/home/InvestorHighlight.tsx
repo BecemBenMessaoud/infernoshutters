@@ -17,7 +17,38 @@ const PARTNER_LOGOS: PartnerLogo[] = [
   { src: '/images/partners/heroal.png', alt: 'heroal' },
 ]
 
-const SCROLLING_LOGOS = [...PARTNER_LOGOS, ...PARTNER_LOGOS]
+function PartnerLogoRow({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <div
+      className="flex shrink-0 items-center gap-10 pr-10"
+      aria-hidden={hidden || undefined}
+    >
+      {PARTNER_LOGOS.map((logo) => (
+        <div
+          key={logo.src}
+          className={
+            logo.wide
+              ? 'flex h-16 w-[220px] shrink-0 items-center justify-center sm:h-20 sm:w-[260px]'
+              : 'flex h-16 w-[140px] shrink-0 items-center justify-center sm:h-20 sm:w-[160px]'
+          }
+        >
+          <img
+            src={logo.src}
+            alt={hidden ? '' : `${logo.alt} partner logo`}
+            width={logo.wide ? 187 : 160}
+            height={logo.wide ? 67 : 64}
+            decoding="async"
+            className={
+              logo.wide
+                ? 'max-h-12 w-auto max-w-full object-contain sm:max-h-14'
+                : 'max-h-14 w-auto max-w-full object-contain sm:max-h-16'
+            }
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export function InvestorHighlight() {
   return (
@@ -47,27 +78,9 @@ export function InvestorHighlight() {
               Trusted Partners
             </p>
             <div className="overflow-hidden">
-              <div className="partner-scroll-track flex items-center gap-10">
-                {SCROLLING_LOGOS.map((logo, index) => (
-                  <div
-                    key={`${logo.src}-${index}`}
-                    className="flex h-16 shrink-0 items-center justify-center sm:h-20"
-                  >
-                    <img
-                      src={logo.src}
-                      alt={`${logo.alt} partner logo`}
-                      width={logo.wide ? 187 : 160}
-                      height={logo.wide ? 67 : 64}
-                      loading="lazy"
-                      decoding="async"
-                      className={
-                        logo.wide
-                          ? 'max-h-12 w-auto max-w-[220px] object-contain sm:max-h-14 sm:max-w-[260px]'
-                          : 'max-h-14 w-auto max-w-[140px] object-contain sm:max-h-16 sm:max-w-[160px]'
-                      }
-                    />
-                  </div>
-                ))}
+              <div className="partner-scroll-track flex">
+                <PartnerLogoRow />
+                <PartnerLogoRow hidden />
               </div>
             </div>
           </div>
