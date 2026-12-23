@@ -6,6 +6,8 @@ import { GoogleAnalytics } from './components/monitoring/GoogleAnalytics'
 import { HubSpotTracking } from './components/monitoring/HubSpotTracking'
 import { Layout } from './components/layout/Layout'
 import { HomePage } from './pages/HomePage'
+import { HubSpotLandingRedirect } from './components/routing/HubSpotLandingRedirect'
+import { HUBSPOT_LANDING_PATHS } from './data/landingPages'
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
 const BlogIndexPage = lazy(() =>
@@ -70,6 +72,9 @@ function App() {
             <Route path="/products/:slug" element={<ProductDetailPage />} />
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
+            {HUBSPOT_LANDING_PATHS.map((path) => (
+              <Route key={path} path={path} element={<HubSpotLandingRedirect path={path} />} />
+            ))}
             <Route path="/becomeadealer" element={<BecomeADealerPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/el-nino-storm-preparation" element={<ElNinoStormPage />} />

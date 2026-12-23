@@ -18,6 +18,7 @@ export const FOOTER_LINKS_PRIMARY = [
   { label: 'Hurricane & Storm Shutters', href: '/products/hurricane-storm' },
   { label: 'Standard Security Shutters', href: '/products/standard-security' },
   { label: 'Heavy-Duty Security Shutters', href: '/products/heavy-duty' },
+  { label: 'Stainless Steel Shutters', href: '/stainless-steel-roll-shutters' },
   { label: 'Services', href: '/service' },
   { label: 'About Us', href: '/about' },
 ] as const
@@ -198,4 +199,5 @@ export const ABOUT_ACCREDITATIONS = [
 export const PRODUCT_MENU_ITEMS = [
   { label: 'Overview', href: '/products/overview' },
   { label: 'Details', href: '/products/details' },
+  { label: 'Stainless Steel', href: '/stainless-steel-roll-shutters' },
 ] as const

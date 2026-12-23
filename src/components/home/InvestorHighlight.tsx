@@ -10,7 +10,7 @@ const PARTNER_LOGOS: PartnerLogo[] = [
   { src: '/images/partners/gaposa.png', alt: 'GAPOSA Motors and Control Systems' },
   { src: '/images/partners/somfy.png', alt: 'Somfy' },
   {
-    src: '/images/partners/alpha-motors.jpg',
+    src: '/images/partners/alpha-motors.png',
     alt: 'Alpha Tubular Motors',
     wide: true,
   },
@@ -56,8 +56,8 @@ export function InvestorHighlight() {
                     <img
                       src={logo.src}
                       alt={`${logo.alt} partner logo`}
-                      width={160}
-                      height={64}
+                      width={logo.wide ? 187 : 160}
+                      height={logo.wide ? 67 : 64}
                       loading="lazy"
                       decoding="async"
                       className={

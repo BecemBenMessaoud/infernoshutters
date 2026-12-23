@@ -28,6 +28,9 @@ export function ProductsDetailsPage() {
             <Link to="/products/heavy-duty" className="text-inferno-400 hover:text-inferno-300">
               Heavy-duty security shutters
             </Link>
+            <Link to="/stainless-steel-roll-shutters" className="text-inferno-400 hover:text-inferno-300">
+              Stainless steel roll shutters
+            </Link>
             <Link to="/quote" className="text-white underline hover:text-inferno-300">
               Request a quote
             </Link>

@@ -108,6 +108,15 @@ export function ProductsOverviewPage() {
               )
             })}
           </div>
+          <p className="mt-8 text-center text-sm text-gray-600 sm:text-base">
+            Need the fire-tested stainless steel option?{' '}
+            <Link
+              to="/stainless-steel-roll-shutters"
+              className="font-semibold text-inferno-600 hover:text-inferno-700"
+            >
+              See I RC3 SS Stainless Steel Roll Shutters
+            </Link>
+          </p>
         </div>
       </section>
 

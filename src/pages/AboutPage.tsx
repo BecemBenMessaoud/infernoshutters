@@ -1,5 +1,6 @@
 import { Map } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { CITY_LANDING_PAGES } from '../data/landingPages'
 import { ABOUT_ACCREDITATIONS } from '../data/site'
 
 export function AboutPage() {
@@ -113,6 +114,18 @@ export function AboutPage() {
             Contra Costa, Alameda, and Santa Clara. Local coverage includes Richmond, Oakland,
             Berkeley, San Francisco, and San Jose.
           </p>
+          <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+            {CITY_LANDING_PAGES.map((city) => (
+              <li key={city.path}>
+                <Link
+                  to={city.path}
+                  className="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:border-inferno-500 hover:text-inferno-400"
+                >
+                  {city.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <Link
             to="/quote"
             className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-inferno-500 px-8 py-3 text-sm font-bold text-white transition hover:bg-inferno-600"
