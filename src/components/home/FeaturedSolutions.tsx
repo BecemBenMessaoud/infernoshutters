@@ -78,7 +78,7 @@ const SOLUTIONS = [
 
 export function FeaturedSolutions() {
   return (
-    <section id="products" className="bg-navy-900 py-16 lg:py-20">
+    <section id="products" className="bg-navy-900 pt-10 pb-16 sm:pt-12 lg:pt-12 lg:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center sm:mb-12">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Featured Solutions</h2>
