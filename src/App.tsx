@@ -2,8 +2,10 @@ import { Suspense, lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { SeoHead } from './components/seo/SeoHead'
 import { ScrollToTop } from './components/layout/ScrollToTop'
+import { AttributionCapture } from './components/monitoring/AttributionCapture'
 import { GoogleAnalytics } from './components/monitoring/GoogleAnalytics'
 import { HubSpotTracking } from './components/monitoring/HubSpotTracking'
+import { MetaPixel } from './components/monitoring/MetaPixel'
 import { Layout } from './components/layout/Layout'
 import { HomePage } from './pages/HomePage'
 import { HubSpotLandingRedirect } from './components/routing/HubSpotLandingRedirect'
@@ -64,8 +66,10 @@ function App() {
     <BrowserRouter>
       <SeoHead />
       <ScrollToTop />
+      <AttributionCapture />
       <HubSpotTracking />
       <GoogleAnalytics />
+      <MetaPixel />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route element={<Layout />}>

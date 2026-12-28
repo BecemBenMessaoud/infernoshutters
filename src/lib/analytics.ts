@@ -1,4 +1,5 @@
 import { getPageSeo } from '../data/seo'
+import { trackMetaContact, trackMetaLead } from './metaPixel'
 
 /** Public GA4 measurement ID. It is not a secret and is safe in the client bundle. */
 export const GA_MEASUREMENT_ID = 'G-F4G820BMXK'
@@ -86,6 +87,7 @@ export function trackQuoteSubmission() {
   }
   initGoogleAnalytics()
   sendEvent('quote_submit', { form_name: 'quote' })
+  trackMetaLead()
 }
 
 function linkText(element: Element): string {
@@ -119,6 +121,7 @@ function trackClick(event: MouseEvent) {
     const text = linkText(anchor)
     if (href.startsWith('tel:')) {
       sendEvent('phone_click', { link_url: href.slice(0, 100), link_text: text })
+      trackMetaContact()
       return
     }
     if (href.startsWith('mailto:')) {
