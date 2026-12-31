@@ -30,6 +30,8 @@ export const QUOTE_REFERRAL_SOURCE_OPTIONS = [
   { value: 'google-search', label: 'Google Search Result' },
   { value: 'youtube', label: 'Youtube' },
   { value: 'facebook-ads', label: 'Facebook Ads' },
+  { value: 'instagram', label: 'Instagram' },
+  { value: 'linkedin', label: 'LinkedIn' },
   { value: 'referral', label: 'Referral' },
   { value: 'previous-client', label: 'Previous Client' },
   { value: 'online-ad', label: 'Online Ad' },

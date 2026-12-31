@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
-import { defineConfig, type Plugin, type ViteDevServer } from 'vite'
+import { defineConfig, loadEnv, type Plugin, type ViteDevServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -117,22 +117,36 @@ function newsletterDevApi(): Plugin {
   }
 }
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), newsletterDevApi()],
-  build: {
-    emptyOutDir: false,
-    cssCodeSplit: true,
-    modulePreload: {
-      polyfill: true,
+export default defineConfig(({ mode }) => {
+  const fileEnv = loadEnv(mode, process.cwd(), '')
+  const metaPixelId = (
+    process.env.NEXT_PUBLIC_META_PIXEL_ID ??
+    fileEnv.NEXT_PUBLIC_META_PIXEL_ID ??
+    ''
+  ).trim()
+
+  return {
+    plugins: [react(), tailwindcss(), newsletterDevApi()],
+    // Inline the public pixel id so client code can read process.env.NEXT_PUBLIC_META_PIXEL_ID.
+    // An empty string is inlined when the variable is unset, which keeps the pixel off.
+    define: {
+      'process.env.NEXT_PUBLIC_META_PIXEL_ID': JSON.stringify(metaPixelId),
     },
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          helmet: ['react-helmet-async'],
-          icons: ['lucide-react'],
+    build: {
+      emptyOutDir: false,
+      cssCodeSplit: true,
+      modulePreload: {
+        polyfill: true,
+      },
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            vendor: ['react', 'react-dom', 'react-router-dom'],
+            helmet: ['react-helmet-async'],
+            icons: ['lucide-react'],
+          },
         },
       },
     },
-  },
+  }
 })

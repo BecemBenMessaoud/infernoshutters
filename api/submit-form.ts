@@ -30,7 +30,21 @@ type SubmitFormBody = {
   recaptchaToken?: unknown
 }
 
-type HubSpotSyncResult = { ok: true; skipped?: boolean } | { ok: false; error: string }
+type HubSpotSyncResult =
+  | { ok: true; skipped?: boolean; degraded?: boolean }
+  | { ok: false; error: string }
+
+const CUSTOM_CONTACT_PROPERTIES = new Set([
+  'lead_source_self_reported',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'fbclid',
+  'gclid',
+  'landing_url',
+])
 
 function hubspotToken(): string | undefined {
   return process.env.HUBSPOT_PRIVATE_APP_TOKEN?.trim()
@@ -100,7 +114,38 @@ function buildContactProperties(payload: Record<string, string>): Record<string,
     properties.country = payload.country.trim()
   }
 
+  assignProperty(properties, 'lead_source_self_reported', payload.referralSource)
+  assignProperty(properties, 'utm_source', payload.utm_source)
+  assignProperty(properties, 'utm_medium', payload.utm_medium)
+  assignProperty(properties, 'utm_campaign', payload.utm_campaign)
+  assignProperty(properties, 'utm_content', payload.utm_content)
+  assignProperty(properties, 'utm_term', payload.utm_term)
+  assignProperty(properties, 'fbclid', payload.fbclid)
+  assignProperty(properties, 'gclid', payload.gclid)
+  assignProperty(properties, 'landing_url', payload.landing_url)
+
   return properties
+}
+
+function assignProperty(properties: Record<string, string>, key: string, value: string | undefined) {
+  const trimmed = value?.trim()
+  if (trimmed) {
+    properties[key] = trimmed
+  }
+}
+
+function hasCustomContactProperties(properties: Record<string, string>): boolean {
+  return Object.keys(properties).some((key) => CUSTOM_CONTACT_PROPERTIES.has(key))
+}
+
+function withoutCustomContactProperties(properties: Record<string, string>): Record<string, string> {
+  const standard: Record<string, string> = {}
+  for (const [key, value] of Object.entries(properties)) {
+    if (!CUSTOM_CONTACT_PROPERTIES.has(key) && value.trim()) {
+      standard[key] = value
+    }
+  }
+  return standard
 }
 
 function formatNoteBody(form: CrmFormName, payload: Record<string, string>): string {
@@ -141,32 +186,96 @@ async function findContactIdByEmail(email: string): Promise<string | null> {
   return data.results?.[0]?.id ?? null
 }
 
-async function upsertHubSpotContact(properties: Record<string, string>): Promise<string | null> {
-  const email = properties.email
-  if (!email) {
+async function findContactIdByPhone(phone: string): Promise<string | null> {
+  const response = await hubspotApi('/crm/v3/objects/contacts/search', {
+    method: 'POST',
+    body: JSON.stringify({
+      filterGroups: [
+        {
+          filters: [{ propertyName: 'phone', operator: 'EQ', value: phone }],
+        },
+      ],
+      properties: ['phone'],
+      limit: 1,
+    }),
+  })
+
+  if (!response?.ok) {
     return null
   }
 
-  const existingId = await findContactIdByEmail(email)
+  const data = (await response.json()) as { results?: Array<{ id: string }> }
+  return data.results?.[0]?.id ?? null
+}
+
+async function responseErrorText(response: Response): Promise<string> {
+  try {
+    return (await response.text()).slice(0, 1500)
+  } catch {
+    return ''
+  }
+}
+
+async function saveHubSpotContact(
+  existingId: string | null,
+  properties: Record<string, string>,
+): Promise<Response | null> {
   if (existingId) {
-    const patch = await hubspotApi(`/crm/v3/objects/contacts/${existingId}`, {
+    return hubspotApi(`/crm/v3/objects/contacts/${existingId}`, {
       method: 'PATCH',
       body: JSON.stringify({ properties }),
     })
-    return patch?.ok ? existingId : null
   }
 
-  const create = await hubspotApi('/crm/v3/objects/contacts', {
+  return hubspotApi('/crm/v3/objects/contacts', {
     method: 'POST',
     body: JSON.stringify({ properties }),
   })
+}
 
-  if (!create?.ok) {
+async function upsertHubSpotContact(properties: Record<string, string>): Promise<string | null> {
+  const email = properties.email?.trim()
+  const phone = properties.phone?.trim()
+  if (!email && !phone) {
     return null
   }
 
-  const created = (await create.json()) as { id: string }
-  return created.id
+  let existingId: string | null = null
+  if (email) {
+    existingId = await findContactIdByEmail(email)
+  } else if (phone) {
+    existingId = await findContactIdByPhone(phone)
+  }
+
+  let response = await saveHubSpotContact(existingId, properties)
+  if (!response) {
+    return null
+  }
+
+  if (!response.ok && response.status === 400 && hasCustomContactProperties(properties)) {
+    const detail = await responseErrorText(response)
+    console.error(
+      'HubSpot rejected custom contact properties; retrying with standard properties only',
+      response.status,
+      detail,
+    )
+    response = await saveHubSpotContact(existingId, withoutCustomContactProperties(properties))
+    if (!response) {
+      return null
+    }
+  }
+
+  if (!response.ok) {
+    console.error('HubSpot contact upsert failed', response.status, await responseErrorText(response))
+    return null
+  }
+
+  if (existingId) {
+    return existingId
+  }
+
+  const created = (await response.json()) as { id?: string }
+  return created.id ?? null
 }
 
 async function attachHubSpotNote(contactId: string, body: string): Promise<boolean> {
@@ -197,24 +306,44 @@ async function syncLeadToHubSpot(
     return { ok: true, skipped: true }
   }
 
-  const email = payload.email?.trim().toLowerCase()
-  if (!email) {
-    return { ok: false, error: 'Email is required for CRM sync' }
+  const email = payload.email?.trim().toLowerCase() ?? ''
+
+  try {
+    const phone = payload.phone?.trim() ?? ''
+    if (!email && !phone) {
+      console.error(`HubSpot sync skipped for ${form}: no email or phone after Formspree delivery`)
+      return { ok: true, degraded: true }
+    }
+
+    const contactId = await upsertHubSpotContact(buildContactProperties(payload))
+    if (!contactId) {
+      if (!email) {
+        console.error(`HubSpot phone-only sync failed for ${form}; Formspree delivery was kept`)
+        return { ok: true, degraded: true }
+      }
+      return { ok: false, error: 'Unable to create or update contact in HubSpot' }
+    }
+
+    const noteOk = await attachHubSpotNote(contactId, formatNoteBody(form, payload))
+    if (!noteOk) {
+      if (!email) {
+        console.error(`HubSpot note failed for phone-only ${form} contact ${contactId}`)
+        return { ok: true, degraded: true }
+      }
+      return {
+        ok: false,
+        error: 'Contact saved but submission details could not be attached in HubSpot',
+      }
+    }
+
+    return { ok: true }
+  } catch (error) {
+    console.error(`HubSpot sync error for ${form}`, error)
+    if (!email) {
+      return { ok: true, degraded: true }
+    }
+    return { ok: false, error: 'Unable to sync submission to HubSpot' }
   }
-
-  const properties = buildContactProperties(payload)
-
-  const contactId = await upsertHubSpotContact(properties)
-  if (!contactId) {
-    return { ok: false, error: 'Unable to create or update contact in HubSpot' }
-  }
-
-  const noteOk = await attachHubSpotNote(contactId, formatNoteBody(form, payload))
-  if (!noteOk) {
-    return { ok: false, error: 'Contact saved but submission details could not be attached in HubSpot' }
-  }
-
-  return { ok: true }
 }
 
 /** Formspree and HubSpot run only after the newsletter confirmation link is clicked. */
@@ -335,5 +464,8 @@ export default async function handler(
     })
   }
 
-  return res.status(200).json({ ok: true, hubspot: hubspotResult.skipped ? 'skipped' : 'synced' })
+  return res.status(200).json({
+    ok: true,
+    hubspot: hubspotResult.skipped ? 'skipped' : hubspotResult.degraded ? 'degraded' : 'synced',
+  })
 }

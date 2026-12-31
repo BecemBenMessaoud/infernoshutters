@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { RecaptchaCheckbox, type RecaptchaHandle } from '../recaptcha/RecaptchaCheckbox'
 import { PHONE, PHONE_HREF } from '../../data/site'
@@ -9,12 +9,36 @@ import {
   QUOTE_REFERRAL_SOURCE_OPTIONS,
   QUOTE_TYPE_OPTIONS,
 } from '../../data/quote'
+import { ATTRIBUTION_FIELD_NAMES, attributionFormFields } from '../../lib/attribution'
 import { RECAPTCHA_VALIDATION_ERROR, formDataToRecord } from '../../lib/submitForm'
 
 const inputClassName =
   'w-full rounded-lg border border-gray-200 border-t-[3px] border-t-inferno-500 px-4 py-3.5 text-sm text-gray-900 outline-none focus:border-inferno-500 focus:ring-1 focus:ring-inferno-500'
 
 const selectClassName = `${inputClassName} text-gray-600`
+
+function AttributionFields() {
+  const [attribution, setAttribution] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    if (navigator.webdriver) {
+      return
+    }
+    setAttribution(attributionFormFields())
+  }, [])
+
+  return (
+    <>
+      {ATTRIBUTION_FIELD_NAMES.map((name) => {
+        const value = attribution[name]
+        if (!value) {
+          return null
+        }
+        return <input key={name} type="hidden" name={name} defaultValue={value} />
+      })}
+    </>
+  )
+}
 
 function FieldLabel({
   htmlFor,
@@ -62,7 +86,10 @@ export function QuoteRequestForm({
     }
 
     setRecaptchaError(null)
-    const payload = formDataToRecord(new FormData(event.currentTarget))
+    const payload = {
+      ...formDataToRecord(new FormData(event.currentTarget)),
+      ...attributionFormFields(),
+    }
     await onSubmit(payload, recaptchaToken)
     recaptchaRef.current?.reset()
   }
@@ -85,6 +112,7 @@ export function QuoteRequestForm({
       </div>
 
       <form onSubmit={handleSubmit}>
+        <AttributionFields />
         <div className="grid gap-5 md:grid-cols-2">
           <div>
             <FieldLabel htmlFor={`${idPrefix}-type`} required>
